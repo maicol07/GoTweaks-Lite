@@ -452,7 +452,7 @@
   <data name="S_RightTrigger_2.Text" xml:space="preserve"><value>Right Trigger</value></data>
   <data name="S_Right_2.Text" xml:space="preserve"><value>Right</value></data>
   <data name="S_Roll.Content" xml:space="preserve"><value>Roll</value></data>
-  <data name="S_RuloB.Text" xml:space="preserve"><value>RuloB</value></data>
+  <data name="S_RuloB.Text" xml:space="preserve"><value>RuloB, maicol07</value></data>
   <data name="S_RumbleIntensity.Text" xml:space="preserve"><value>Rumble intensity</value></data>
   <data name="S_RunCommand.Content" xml:space="preserve"><value>Run Command</value></data>
   <data name="S_SCROLLWHEEL.Text" xml:space="preserve"><value>SCROLL WHEEL</value></data>

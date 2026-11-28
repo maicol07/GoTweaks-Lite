@@ -452,7 +452,7 @@
   <data name="S_RightTrigger_2.Text" xml:space="preserve"><value>Grilletto destro</value></data>
   <data name="S_Right_2.Text" xml:space="preserve"><value>Destro</value></data>
   <data name="S_Roll.Content" xml:space="preserve"><value>Rollio</value></data>
-  <data name="S_RuloB.Text" xml:space="preserve"><value>RuloB</value></data>
+  <data name="S_RuloB.Text" xml:space="preserve"><value>RuloB, maicol07</value></data>
   <data name="S_RumbleIntensity.Text" xml:space="preserve"><value>Intensità vibrazione</value></data>
   <data name="S_RunCommand.Content" xml:space="preserve"><value>Esegui comando</value></data>
   <data name="S_SCROLLWHEEL.Text" xml:space="preserve"><value>ROTELLA</value></data>
