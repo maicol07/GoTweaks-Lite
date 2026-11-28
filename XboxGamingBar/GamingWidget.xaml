@@ -2035,8 +2035,6 @@
 
                         </StackPanel>
                         <StackPanel x:Name="LegionViiperSection" Spacing="4" Visibility="Collapsed">
-                            <ctk:SettingsCard x:Name="ControllerEmulationCard" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
-                                <StackPanel>
                                     <ctk:SettingsCard Tapped="ToggleRow_Tapped">
                                         <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE7F4;"/></ctk:SettingsCard.HeaderIcon>
                                         <ctk:SettingsCard.Header>
@@ -2047,7 +2045,7 @@
                                         </ctk:SettingsCard.Description>
                                         <ToggleSwitch x:Uid="ControllerEmulationEnabledToggle" x:Name="ControllerEmulationEnabledToggle" AutomationProperties.Name="Enable VIIPER" Style="{StaticResource ModernToggleStyle}" IsEnabled="False" />
                                     </ctk:SettingsCard>
-                                    <StackPanel Margin="0,12,0,0"
+                                    <StackPanel Spacing="4"
                                                 Visibility="{x:Bind ControllerEmulationEnabledToggle.IsOn, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}">
                                         <ctk:SettingsCard x:Uid="S_HideNativeControllerHIDOn" Header="Hide native controller HID on next activation" Description="Requires HidHide. The physical XInput interface can remain visible." Tapped="ToggleRow_Tapped">
                                             <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xED1A;"/></ctk:SettingsCard.HeaderIcon>
@@ -2180,23 +2178,24 @@
                                                 IsEnabled="False"/>
                                     </StackPanel>
                                 </StackPanel>
-                                    <StackPanel x:Name="ViiperEmulationContent" Margin="0,12,0,0">
-                                    <Border Background="#1E2A3E" BorderBrush="#3D5A80" BorderThickness="1" CornerRadius="6" Padding="12">
-                                        <StackPanel>
-                                            <TextBlock x:Uid="S_VIIPERDeviceConfiguration" Text="VIIPER Device Configuration" FontSize="14" FontWeight="SemiBold" Foreground="#4AB3F4" />
-                                            <TextBlock x:Uid="S_ActiveBackendVIIPERUSBIPChanges" Text="Active backend: VIIPER (USBIP). Changes take effect immediately (hot-swap)." FontSize="12" Foreground="#B9C0CC" Margin="0,2,0,10" TextWrapping="Wrap" />
+                                    <StackPanel x:Name="ViiperEmulationContent" Spacing="4">
+                                            <TextBlock x:Uid="S_VIIPERDeviceConfiguration" Text="VIIPER Device Configuration" Style="{StaticResource SectionHeaderStyle}" />
+                                            <TextBlock x:Uid="S_ActiveBackendVIIPERUSBIPChanges" Text="Active backend: VIIPER (USBIP). Changes take effect immediately (hot-swap)." FontSize="12" Foreground="#B9C0CC" Margin="2,0,0,4" TextWrapping="Wrap" />
 
-                                            <TextBlock x:Uid="S_VirtualDevice" Text="Virtual device" FontSize="13" Foreground="#B9C0CC" Margin="0,0,0,4" />
-                                            <ComboBox x:Name="ViiperDeviceTypeComboBox" Style="{StaticResource ModernComboBoxStyle}" HorizontalAlignment="Stretch">
+                                            <ctk:SettingsCard>
+                                                <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE7FC;"/></ctk:SettingsCard.HeaderIcon>
+                                                <ctk:SettingsCard.Header><TextBlock x:Uid="S_VirtualDevice" Text="Virtual device" TextWrapping="Wrap" /></ctk:SettingsCard.Header>
+                                            <ComboBox x:Name="ViiperDeviceTypeComboBox" Style="{StaticResource ModernComboBoxStyle}" Width="200">
                                                 <ComboBoxItem x:Uid="S_Xbox360" Content="Xbox 360" Tag="xbox360" />
                                                 <ComboBoxItem x:Uid="S_Steam" Content="Steam" Tag="steam-generic" />
                                                 <ComboBoxItem x:Uid="S_SonyVirtualDevice" Content="Sony Virtual Device" Tag="sony" />
                                                 <ComboBoxItem x:Uid="S_NintendoVirtualDevice" Content="Nintendo Virtual Device" Tag="nintendo" />
                                             </ComboBox>
+                                            </ctk:SettingsCard>
 
-                                            <StackPanel x:Name="ViiperSteamSubDevicePanel" Visibility="Collapsed" Margin="0,12,0,0">
-                                                <TextBlock x:Uid="S_SteamSubDevice" Text="Steam sub-device" FontSize="13" Foreground="#B9C0CC" Margin="0,0,0,4" />
-                                                <ComboBox x:Name="ViiperSteamSubDeviceComboBox" Style="{StaticResource ModernComboBoxStyle}" HorizontalAlignment="Stretch">
+                                            <ctk:SettingsCard x:Name="ViiperSteamSubDevicePanel" Visibility="Collapsed">
+                                                <ctk:SettingsCard.Header><TextBlock x:Uid="S_SteamSubDevice" Text="Steam sub-device" TextWrapping="Wrap" /></ctk:SettingsCard.Header>
+                                                <ComboBox x:Name="ViiperSteamSubDeviceComboBox" Style="{StaticResource ModernComboBoxStyle}" Width="200">
                                                     <ComboBoxItem x:Uid="S_SteamDeck" Content="Steam Deck" Tag="steam-deck" />
                                                     <ComboBoxItem x:Uid="S_LegionGo" Content="Legion Go" Tag="legion-go" />
                                                     <ComboBoxItem x:Uid="S_LegionGoS" Content="Legion Go S" Tag="legion-go-s" />
@@ -2206,30 +2205,30 @@
                                                     <ComboBoxItem x:Uid="S_ZotacZone" Content="Zotac Zone" Tag="zotac-zone" />
                                                     <ComboBoxItem x:Uid="S_SteamControllerV1Gordon" Content="Steam Controller V1 (Gordon)" Tag="gordon" />
                                                 </ComboBox>
-                                            </StackPanel>
+                                            </ctk:SettingsCard>
 
-                                            <StackPanel x:Name="ViiperSonySubDevicePanel" Visibility="Collapsed" Margin="0,12,0,0">
-                                                <TextBlock x:Uid="S_SonySubDevice" Text="Sony sub-device" FontSize="13" Foreground="#B9C0CC" Margin="0,0,0,4" />
-                                                <ComboBox x:Name="ViiperSonySubDeviceComboBox" Style="{StaticResource ModernComboBoxStyle}" HorizontalAlignment="Stretch">
+                                            <ctk:SettingsCard x:Name="ViiperSonySubDevicePanel" Visibility="Collapsed">
+                                                <ctk:SettingsCard.Header><TextBlock x:Uid="S_SonySubDevice" Text="Sony sub-device" TextWrapping="Wrap" /></ctk:SettingsCard.Header>
+                                                <ComboBox x:Name="ViiperSonySubDeviceComboBox" Style="{StaticResource ModernComboBoxStyle}" Width="200">
                                                     <ComboBoxItem x:Uid="S_DualSense" Content="DualSense" Tag="dualsense" />
                                                     <ComboBoxItem x:Uid="S_DualSenseEdge" Content="DualSense Edge" Tag="dualsense-edge" />
                                                     <ComboBoxItem x:Uid="S_DualShock4" Content="DualShock 4" Tag="dualshock4" />
                                                 </ComboBox>
-                                            </StackPanel>
+                                            </ctk:SettingsCard>
 
-                                            <StackPanel x:Name="ViiperNintendoSubDevicePanel" Visibility="Collapsed" Margin="0,12,0,0">
-                                                <TextBlock x:Uid="S_NintendoSubDevice" Text="Nintendo sub-device" FontSize="13" Foreground="#B9C0CC" Margin="0,0,0,4" />
-                                                <ComboBox x:Name="ViiperNintendoSubDeviceComboBox" Style="{StaticResource ModernComboBoxStyle}" HorizontalAlignment="Stretch">
+                                            <ctk:SettingsCard x:Name="ViiperNintendoSubDevicePanel" Visibility="Collapsed">
+                                                <ctk:SettingsCard.Header><TextBlock x:Uid="S_NintendoSubDevice" Text="Nintendo sub-device" TextWrapping="Wrap" /></ctk:SettingsCard.Header>
+                                                <ComboBox x:Name="ViiperNintendoSubDeviceComboBox" Style="{StaticResource ModernComboBoxStyle}" Width="200">
                                                     <ComboBoxItem x:Uid="S_SwitchPro" Content="Switch Pro" Tag="switchpro" />
                                                     <ComboBoxItem x:Uid="S_SwitchPro2" Content="Switch Pro 2" Tag="switchpro2" />
                                                     <ComboBoxItem x:Uid="S_JoyConLeft" Content="Joy-Con (Left)" Tag="joycon-left" />
                                                     <ComboBoxItem x:Uid="S_JoyConRight" Content="Joy-Con (Right)" Tag="joycon-right" />
                                                     <ComboBoxItem x:Uid="S_JoyConPairLR" Content="Joy-Con Pair (L + R)" Tag="joycon-pair" />
                                                 </ComboBox>
-                                            </StackPanel>
+                                            </ctk:SettingsCard>
 
                                             <!-- Joy-Con Pair: per-half gyro routing (only shown for Joy-Con Pair) -->
-                                            <StackPanel x:Name="ViiperJoyconGyroPerHalfPanel" Visibility="Collapsed" Margin="0,12,0,0">
+                                            <StackPanel x:Name="ViiperJoyconGyroPerHalfPanel" Visibility="Collapsed">
                                                 <ctk:SettingsCard x:Uid="S_PerHalfGyro" Header="Per-half gyro" Description="Each Joy-Con uses its own controller's motion (off = both share the selected source)" Tapped="ToggleRow_Tapped">
                                                     <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE809;"/></ctk:SettingsCard.HeaderIcon>
                                                     <ToggleSwitch x:Name="ViiperJoyconGyroPerHalfToggle"
@@ -2238,27 +2237,33 @@
                                                 </ctk:SettingsCard>
                                             </StackPanel>
 
-                                            <TextBlock x:Uid="S_InputSource" Text="Input source" FontSize="13" Foreground="#B9C0CC" Margin="0,12,0,4" />
-                                            <ComboBox x:Name="ViiperInputSourceComboBox" Style="{StaticResource ModernComboBoxStyle}" HorizontalAlignment="Stretch">
+                                            <ctk:SettingsCard>
+                                                <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE765;"/></ctk:SettingsCard.HeaderIcon>
+                                                <ctk:SettingsCard.Header><TextBlock x:Uid="S_InputSource" Text="Input source" TextWrapping="Wrap" /></ctk:SettingsCard.Header>
+                                            <ComboBox x:Name="ViiperInputSourceComboBox" Style="{StaticResource ModernComboBoxStyle}" Width="200">
                                                 <ComboBoxItem x:Uid="S_XInputAnyController" Content="XInput (any controller)" Tag="XInput" />
                                                 <ComboBoxItem x:Uid="S_LegionGoHIDNative" Content="Legion Go HID (native)" Tag="LegionHid" />
                                             </ComboBox>
+                                            </ctk:SettingsCard>
 
-                                            <TextBlock x:Uid="S_GyroSource" Text="Gyro source" FontSize="13" Foreground="#B9C0CC" Margin="0,12,0,4" />
-                                            <ComboBox x:Name="ViiperGyroSourceComboBox" Style="{StaticResource ModernComboBoxStyle}" HorizontalAlignment="Stretch">
+                                            <ctk:SettingsCard>
+                                                <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE809;"/></ctk:SettingsCard.HeaderIcon>
+                                                <ctk:SettingsCard.Header><TextBlock x:Uid="S_GyroSource" Text="Gyro source" TextWrapping="Wrap" /></ctk:SettingsCard.Header>
+                                            <ComboBox x:Name="ViiperGyroSourceComboBox" Style="{StaticResource ModernComboBoxStyle}" Width="200">
                                                 <ComboBoxItem x:Uid="S_None" Content="None" Tag="None" />
                                                 <ComboBoxItem x:Uid="S_LeftController_2" Content="Left controller" Tag="Left" />
                                                 <ComboBoxItem x:Uid="S_RightController_2" Content="Right controller" Tag="Right" />
                                                 <ComboBoxItem x:Uid="S_MixedLRAveraged" Content="Mixed (L+R averaged)" Tag="Mixed" />
                                                 <ComboBoxItem x:Uid="S_HandheldDeviceIMU" Content="Handheld (device IMU)" Tag="Handheld" />
                                             </ComboBox>
+                                            </ctk:SettingsCard>
 
                                             <!-- Sony-target gyro sign mode. Default off = TOTK-correct
                                                  (yaw=+gz, roll=-gy). When on, reverts to the upstream pattern
                                                  (yaw=-gz, roll=+gy) which Steam Input's gyro-to-mouse mapping
                                                  sometimes prefers. Affects DS4 / DualSense / DualSense Edge —
                                                  Switch Pro and Steam Deck builders are unaffected. -->
-                                            <ctk:SettingsCard x:Uid="S_AlternateGyroConvention" Margin="0,12,0,0" Header="Alternate gyro convention" Description="Flips gyro polarity for DS4/DualSense or rotates 90&#176; for Steam Deck/Switch Pro. Try this if Steam gyro moves the wrong way." Tapped="ToggleRow_Tapped">
+                                            <ctk:SettingsCard x:Uid="S_AlternateGyroConvention" Header="Alternate gyro convention" Description="Flips gyro polarity for DS4/DualSense or rotates 90&#176; for Steam Deck/Switch Pro. Try this if Steam gyro moves the wrong way." Tapped="ToggleRow_Tapped">
                                                 <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE809;"/></ctk:SettingsCard.HeaderIcon>
                                                 <ToggleSwitch x:Uid="ViiperAlternateGyroConventionToggle" x:Name="ViiperAlternateGyroConventionToggle"
                                                 OnContent="On" OffContent="Off"
@@ -2271,34 +2276,25 @@
                                                  samples so any small post-firmware-cal drift gets zeroed across
                                                  every gyro consumer (DS4 / DualSense / Xbox native gyro, stick-gyro,
                                                  legacy CE). Separate from the Legion controller firmware calibration. -->
-                                            <Border Background="#1F1F1F" CornerRadius="6" Padding="10" Margin="0,12,0,0">
-                                                <StackPanel>
-                                                    <TextBlock x:Uid="S_SoftwareGyroBias" Text="Software gyro bias" FontSize="14" Foreground="#B9C0CC" FontWeight="SemiBold" />
-                                                    <TextBlock x:Uid="S_LayTheDeviceFlatOn" Margin="0,4,0,0"
-                                                               FontSize="12" Foreground="#B9C0CC" TextWrapping="Wrap"
-                                                               Text="Lay the device flat on a still surface, then press Calibrate to zero out gyro drift. This is separate from the Legion controller firmware calibration." />
-                                                    <Grid Margin="0,8,0,0">
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="Auto"/>
-                                                            <ColumnDefinition Width="Auto"/>
-                                                            <ColumnDefinition Width="*"/>
-                                                        </Grid.ColumnDefinitions>
-                                                        <Button x:Uid="CalibrateGyroBiasButton" x:Name="CalibrateGyroBiasButton"
-                                                                Grid.Column="0"
-                                                                Content="Calibrate gyro bias"
-                                                                Click="CalibrateGyroBiasButton_Click"
-                                                                Margin="0,0,6,0" />
-                                                        <Button x:Uid="ResetGyroBiasButton" x:Name="ResetGyroBiasButton"
-                                                                Grid.Column="1"
-                                                                Content="Reset"
-                                                                Click="ResetGyroBiasButton_Click" />
-                                                    </Grid>
-                                                    <TextBlock x:Uid="GyroBiasStatusText" x:Name="GyroBiasStatusText"
-                                                               Margin="0,8,0,0"
-                                                               FontSize="12" Foreground="#B9C0CC" TextWrapping="Wrap"
-                                                               Text="Not calibrated" />
+                                            <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Left">
+                                                <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE809;"/></ctk:SettingsCard.HeaderIcon>
+                                                <ctk:SettingsCard.Header><TextBlock x:Uid="S_SoftwareGyroBias" Text="Software gyro bias" TextWrapping="Wrap" /></ctk:SettingsCard.Header>
+                                                <ctk:SettingsCard.Description>
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock x:Uid="S_LayTheDeviceFlatOn" TextWrapping="Wrap"
+                                                                   Text="Lay the device flat on a still surface, then press Calibrate to zero out gyro drift. This is separate from the Legion controller firmware calibration." />
+                                                        <TextBlock x:Uid="GyroBiasStatusText" x:Name="GyroBiasStatusText" TextWrapping="Wrap" Text="Not calibrated" />
+                                                    </StackPanel>
+                                                </ctk:SettingsCard.Description>
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <Button x:Uid="CalibrateGyroBiasButton" x:Name="CalibrateGyroBiasButton"
+                                                            Content="Calibrate gyro bias" Style="{StaticResource ModernButtonStyle}"
+                                                            Click="CalibrateGyroBiasButton_Click" />
+                                                    <Button x:Uid="ResetGyroBiasButton" x:Name="ResetGyroBiasButton"
+                                                            Content="Reset" Style="{StaticResource ModernButtonStyle}"
+                                                            Click="ResetGyroBiasButton_Click" />
                                                 </StackPanel>
-                                            </Border>
+                                            </ctk:SettingsCard>
 
                                             <!-- IMU Axis Mapping — per-axis source selector (with optional flip).
                                                  Only relevant for native-motion target types (DS4, DualSense,
@@ -2306,8 +2302,9 @@
                                                  channels directly. Hidden for xbox360 / xboxelite2 / steam /
                                                  switchpro family which all go through the synthesized stick
                                                  gyro path and ignore IMU bytes. -->
-                                            <StackPanel x:Name="ViiperGyroAxisMappingSection" Visibility="Collapsed">
-                                            <TextBlock x:Uid="S_IMUAxisMapping" Text="IMU axis mapping" FontSize="13" Foreground="#B9C0CC" Margin="0,12,0,4" />
+                                            <ctk:SettingsCard x:Name="ViiperGyroAxisMappingSection" Visibility="Collapsed" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                            <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE809;"/></ctk:SettingsCard.HeaderIcon>
+                                            <ctk:SettingsCard.Header><TextBlock x:Uid="S_IMUAxisMapping" Text="IMU axis mapping" TextWrapping="Wrap" /></ctk:SettingsCard.Header>
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="Auto"/>
@@ -2345,7 +2342,7 @@
                                                     <ComboBoxItem Content="-Z" Tag="-Z"/>
                                                 </ComboBox>
                                             </Grid>
-                                            </StackPanel>
+                                            </ctk:SettingsCard>
 
                                             <!-- Gyro → Right Stick (synthesized).
                                                  Visible only when targetType has no native motion field
@@ -2354,12 +2351,12 @@
                                                  controls below mirror the legacy ControllerEmulation
                                                  stick-gyro controls so the same widget property pushes
                                                  values to the helper; no separate property surface. -->
-                                            <StackPanel x:Name="ViiperStickGyroSection" Visibility="Collapsed" Margin="0,12,0,0">
+                                            <StackPanel x:Name="ViiperStickGyroSection" Visibility="Collapsed">
                                                 <ctk:SettingsExpander x:Name="ViiperStickGyroExpander">
                                                     <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE809;"/></ctk:SettingsExpander.HeaderIcon>
                                                     <ctk:SettingsExpander.Header>
                                                         <TextBlock x:Uid="ViiperStickGyroSectionHeader" x:Name="ViiperStickGyroSectionHeader"
-                                                               Text="Gyro → Right Stick" FontWeight="SemiBold" Foreground="#4AB3F4" />
+                                                               Text="Gyro → Right Stick" />
                                                     </ctk:SettingsExpander.Header>
                                                     <StackPanel Orientation="Horizontal" Spacing="8"><Border x:Name="ViiperStickGyroStatusBadge"
                                                                 Background="#1F2A3D"
@@ -2417,38 +2414,31 @@
                                                 </ctk:SettingsExpander>
                                             </StackPanel>
 
-                                            <TextBlock x:Uid="S_GuideModeButton" Text="Guide/Mode button" FontSize="13" Foreground="#B9C0CC" Margin="0,12,0,4" />
-                                            <ComboBox x:Name="ViiperGuideButtonModeComboBox" Style="{StaticResource ModernComboBoxStyle}" HorizontalAlignment="Stretch">
+                                            <ctk:SettingsCard>
+                                                <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE7FC;"/></ctk:SettingsCard.HeaderIcon>
+                                                <ctk:SettingsCard.Header><TextBlock x:Uid="S_GuideModeButton" Text="Guide/Mode button" TextWrapping="Wrap" /></ctk:SettingsCard.Header>
+                                                <ctk:SettingsCard.Description>
+                                                    <TextBlock x:Uid="ViiperLegionLDisabledHint" x:Name="ViiperLegionLDisabledHint"
+                                                               Text="Legion L is disabled in Special Remapping — set it to &quot;Guide&quot; to route the Xbox button through the emulated device."
+                                                               Foreground="#FFB060" TextWrapping="Wrap" Visibility="Collapsed" />
+                                                </ctk:SettingsCard.Description>
+                                            <ComboBox x:Name="ViiperGuideButtonModeComboBox" Style="{StaticResource ModernComboBoxStyle}" Width="200">
                                                 <ComboBoxItem x:Uid="S_NativeEmulatedDeviceGuidePS" Content="Native (emulated device Guide/PS)" Tag="Native" />
                                                 <ComboBoxItem x:Uid="S_OpenXboxGameBarWin" Content="Open Xbox Game Bar (Win+G)" Tag="GameBar" />
                                             </ComboBox>
-                                            <TextBlock x:Uid="ViiperLegionLDisabledHint" x:Name="ViiperLegionLDisabledHint"
-                                                       Text="Legion L is disabled in Special Remapping — set it to &quot;Guide&quot; to route the Xbox button through the emulated device."
-                                                       FontSize="12"
-                                                       Foreground="#FFB060"
-                                                       TextWrapping="Wrap"
-                                                       Margin="0,6,0,0"
-                                                       Visibility="Collapsed" />
+                                            </ctk:SettingsCard>
 
                                             <!-- Swap rumble motors -->
-                                            <Grid Margin="0,12,0,0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock x:Uid="S_SwapRumbleMotors" Text="Swap rumble motors"
-                                                           Grid.Column="0"
-                                                           VerticalAlignment="Center"
-                                                           FontSize="14"
-                                                           Foreground="#B9C0CC" />
+                                            <ctk:SettingsCard Tapped="ToggleRow_Tapped">
+                                                <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE877;"/></ctk:SettingsCard.HeaderIcon>
+                                                <ctk:SettingsCard.Header><TextBlock x:Uid="S_SwapRumbleMotors" Text="Swap rumble motors" TextWrapping="Wrap" /></ctk:SettingsCard.Header>
                                                 <ToggleSwitch x:Name="ViiperSwapRumbleMotorsToggle"
-                                                              Grid.Column="1"
                                                               Style="{StaticResource ModernToggleStyle}"
                                                               IsOn="False"/>
-                                            </Grid>
+                                            </ctk:SettingsCard>
 
                                             <!-- Mirror emulated lightbar (DS4 / DualSense Edge) onto Legion stick lights -->
-                                            <ctk:SettingsCard x:Uid="S_MirrorEmulatedLightbarToStick" Margin="0,12,0,0" Header="Mirror emulated lightbar to stick lights" Description="DualShock 4 / DualSense Edge only — when on, game-driven LED color overrides the picker color you chose for the Legion Go sticks. Off keeps your saved stick color." Tapped="ToggleRow_Tapped">
+                                            <ctk:SettingsCard x:Uid="S_MirrorEmulatedLightbarToStick" Header="Mirror emulated lightbar to stick lights" Description="DualShock 4 / DualSense Edge only — when on, game-driven LED color overrides the picker color you chose for the Legion Go sticks. Off keeps your saved stick color." Tapped="ToggleRow_Tapped">
                                                 <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE781;"/></ctk:SettingsCard.HeaderIcon>
                                                 <ToggleSwitch x:Name="ViiperMirrorLightbarToStickToggle"
                                                 VerticalAlignment="Center"
@@ -2457,23 +2447,19 @@
                                             </ctk:SettingsCard>
 
                                             <!-- Rumble intensity -->
-                                            <StackPanel Margin="0,8,0,0">
-                                                <Grid>
-                                                    <TextBlock x:Uid="S_RumbleIntensity" Text="Rumble intensity" FontSize="14" Foreground="#B9C0CC" />
-                                                    <TextBlock x:Name="ViiperRumbleIntensityValue"
-                                                               Text="100%"
-                                                               Style="{StaticResource CardValueStyle}"/>
-                                                </Grid>
+                                            <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                                <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE877;"/></ctk:SettingsCard.HeaderIcon>
+                                                <ctk:SettingsCard.Header><TextBlock x:Uid="S_RumbleIntensity" Text="Rumble intensity" TextWrapping="Wrap" /></ctk:SettingsCard.Header>
+                                                <ctk:SettingsCard.Description><TextBlock x:Name="ViiperRumbleIntensityValue" Text="100%"/></ctk:SettingsCard.Description>
                                                 <Slider x:Name="ViiperRumbleIntensitySlider"
                                                         Style="{StaticResource ModernSliderStyle}"
                                                         Minimum="0" Maximum="200"
                                                         Value="100"
                                                         StepFrequency="5"/>
-                                            </StackPanel>
+                                            </ctk:SettingsCard>
 
                                             <!-- =============== Sticks & Triggers (PadForge-inspired shaping) =============== -->
-                                            <StackPanel x:Name="ViiperStickTriggerSection" Margin="0,16,0,0">
-                                                <Border Height="1" Background="#33FFFFFF" Margin="0,0,0,12"/>
+                                            <StackPanel x:Name="ViiperStickTriggerSection" Spacing="4">
                                                 <ctk:SettingsExpander x:Name="ViiperStickTriggerExpander" Expanded="ViiperStickTriggerExpander_Toggled" Collapsed="ViiperStickTriggerExpander_Toggled">
                                                     <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE7FC;"/></ctk:SettingsExpander.HeaderIcon>
                                                     <ctk:SettingsExpander.Header>
@@ -2484,12 +2470,13 @@
                                                     </ctk:SettingsExpander.Items>
                                                 </ctk:SettingsExpander>
 
-                                                <StackPanel x:Name="ViiperStickTriggerContent" Visibility="Collapsed" Margin="0,8,0,0">
+                                                <StackPanel x:Name="ViiperStickTriggerContent" Visibility="Collapsed" Spacing="4">
 
                                                     <!-- ============= LIVE PREVIEW ============= -->
-                                                    <TextBlock x:Uid="S_LivePreview" Text="Live preview" FontSize="13" FontWeight="SemiBold" Foreground="#FFD000" Margin="0,4,0,4" />
-                                                    <TextBlock x:Uid="S_GrayRawYellowShapedMove" Text="Gray = raw, yellow = shaped. Move the sticks/triggers to verify the curve." FontSize="12" Foreground="#B9C0CC" TextWrapping="Wrap" Margin="0,0,0,8" />
-
+                                                    <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                                    <ctk:SettingsCard.Header><TextBlock x:Uid="S_LivePreview" Text="Live preview" TextWrapping="Wrap" /></ctk:SettingsCard.Header>
+                                                    <ctk:SettingsCard.Description><TextBlock x:Uid="S_GrayRawYellowShapedMove" Text="Gray = raw, yellow = shaped. Move the sticks/triggers to verify the curve." TextWrapping="Wrap" /></ctk:SettingsCard.Description>
+                                                    <StackPanel>
                                                     <!-- Two stick boxes side by side -->
                                                     <Grid HorizontalAlignment="Stretch" Margin="0,0,0,8">
                                                         <Grid.ColumnDefinitions>
@@ -2523,7 +2510,7 @@
                                                     </Grid>
 
                                                     <!-- Two trigger bars -->
-                                                    <Grid HorizontalAlignment="Stretch" Margin="0,0,0,12">
+                                                    <Grid HorizontalAlignment="Stretch">
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto"/>
                                                             <ColumnDefinition Width="*"/>
@@ -2549,12 +2536,14 @@
                                                             </Grid>
                                                         </Border>
                                                     </Grid>
+                                                    </StackPanel>
+                                                    </ctk:SettingsCard>
 
                                                     <!-- ============= LEFT STICK ============= -->
                                                     <ctk:SettingsExpander x:Name="ViiperLSExpander">
                                                         <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE7FC;"/></ctk:SettingsExpander.HeaderIcon>
                                                         <ctk:SettingsExpander.Header>
-                                                            <TextBlock x:Uid="S_LeftStick" Text="Left Stick" FontWeight="SemiBold" Foreground="#FFD000" />
+                                                            <TextBlock x:Uid="S_LeftStick" Text="Left Stick" />
                                                         </ctk:SettingsExpander.Header>
                                                         <ctk:SettingsExpander.Items>
                                                             <StackPanel Style="{x:Null}" x:Name="ViiperLSContent"><ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_DeadzoneShape" Text="Deadzone shape" /></ctk:SettingsCard.Header><ComboBox x:Name="ViiperLSShapeComboBox" Style="{StaticResource ModernComboBoxStyle}" FontSize="13"> <ComboBoxItem x:Uid="S_ScaledRadial" Content="Scaled Radial" Tag="0" /> <ComboBoxItem x:Uid="S_Radial" Content="Radial" Tag="1" /> <ComboBoxItem x:Uid="S_Axial" Content="Axial" Tag="2" /> </ComboBox></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_DeadzoneX" Text="Deadzone X" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperLSDXValue" Text="0%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperLSDXSlider" Style="{StaticResource ModernSliderStyle}" Minimum="0" Maximum="50" Value="0" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_DeadzoneY" Text="Deadzone Y" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperLSDYValue" Text="0%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperLSDYSlider" Style="{StaticResource ModernSliderStyle}" Minimum="0" Maximum="50" Value="0" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_AntiDeadzoneX" Text="Anti-deadzone X" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperLSADXValue" Text="0%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperLSADXSlider" Style="{StaticResource ModernSliderStyle}" Minimum="0" Maximum="50" Value="0" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_AntiDeadzoneY" Text="Anti-deadzone Y" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperLSADYValue" Text="0%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperLSADYSlider" Style="{StaticResource ModernSliderStyle}" Minimum="0" Maximum="50" Value="0" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_SensitivityX" Text="Sensitivity X" /></ctk:SettingsCard.Header><ComboBox x:Name="ViiperLSCurveXComboBox" Style="{StaticResource ModernComboBoxStyle}" FontSize="13"> <ComboBoxItem x:Uid="S_Linear" Content="Linear" Tag="0" /> <ComboBoxItem x:Uid="S_Smooth" Content="Smooth" Tag="1" /> <ComboBoxItem x:Uid="S_Aggressive" Content="Aggressive" Tag="2" /> <ComboBoxItem x:Uid="S_Instant" Content="Instant" Tag="3" /> <ComboBoxItem x:Uid="S_SCurve" Content="S-Curve" Tag="4" /> <ComboBoxItem x:Uid="S_Delay" Content="Delay" Tag="5" /> </ComboBox></ctk:SettingsCard><ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_SensitivityY" Text="Sensitivity Y" /></ctk:SettingsCard.Header><ComboBox x:Name="ViiperLSCurveYComboBox" Style="{StaticResource ModernComboBoxStyle}" FontSize="13"> <ComboBoxItem x:Uid="S_Linear" Content="Linear" Tag="0" /> <ComboBoxItem x:Uid="S_Smooth" Content="Smooth" Tag="1" /> <ComboBoxItem x:Uid="S_Aggressive" Content="Aggressive" Tag="2" /> <ComboBoxItem x:Uid="S_Instant" Content="Instant" Tag="3" /> <ComboBoxItem x:Uid="S_SCurve" Content="S-Curve" Tag="4" /> <ComboBoxItem x:Uid="S_Delay" Content="Delay" Tag="5" /> </ComboBox></ctk:SettingsCard></StackPanel>
@@ -2564,7 +2553,7 @@
                                                     <ctk:SettingsExpander x:Name="ViiperRSExpander">
                                                         <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE7FC;"/></ctk:SettingsExpander.HeaderIcon>
                                                         <ctk:SettingsExpander.Header>
-                                                            <TextBlock x:Uid="S_RightStick" Text="Right Stick" FontWeight="SemiBold" Foreground="#FFD000" />
+                                                            <TextBlock x:Uid="S_RightStick" Text="Right Stick" />
                                                         </ctk:SettingsExpander.Header>
                                                         <ctk:SettingsExpander.Items>
                                                             <StackPanel Style="{x:Null}" x:Name="ViiperRSContent"><ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_DeadzoneShape" Text="Deadzone shape" /></ctk:SettingsCard.Header><ComboBox x:Name="ViiperRSShapeComboBox" Style="{StaticResource ModernComboBoxStyle}" FontSize="13"> <ComboBoxItem x:Uid="S_ScaledRadial" Content="Scaled Radial" Tag="0" /> <ComboBoxItem x:Uid="S_Radial" Content="Radial" Tag="1" /> <ComboBoxItem x:Uid="S_Axial" Content="Axial" Tag="2" /> </ComboBox></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_DeadzoneX" Text="Deadzone X" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperRSDXValue" Text="0%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperRSDXSlider" Style="{StaticResource ModernSliderStyle}" Minimum="0" Maximum="50" Value="0" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_DeadzoneY" Text="Deadzone Y" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperRSDYValue" Text="0%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperRSDYSlider" Style="{StaticResource ModernSliderStyle}" Minimum="0" Maximum="50" Value="0" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_AntiDeadzoneX" Text="Anti-deadzone X" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperRSADXValue" Text="0%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperRSADXSlider" Style="{StaticResource ModernSliderStyle}" Minimum="0" Maximum="50" Value="0" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_AntiDeadzoneY" Text="Anti-deadzone Y" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperRSADYValue" Text="0%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperRSADYSlider" Style="{StaticResource ModernSliderStyle}" Minimum="0" Maximum="50" Value="0" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_SensitivityX" Text="Sensitivity X" /></ctk:SettingsCard.Header><ComboBox x:Name="ViiperRSCurveXComboBox" Style="{StaticResource ModernComboBoxStyle}" FontSize="13"> <ComboBoxItem x:Uid="S_Linear" Content="Linear" Tag="0" /> <ComboBoxItem x:Uid="S_Smooth" Content="Smooth" Tag="1" /> <ComboBoxItem x:Uid="S_Aggressive" Content="Aggressive" Tag="2" /> <ComboBoxItem x:Uid="S_Instant" Content="Instant" Tag="3" /> <ComboBoxItem x:Uid="S_SCurve" Content="S-Curve" Tag="4" /> <ComboBoxItem x:Uid="S_Delay" Content="Delay" Tag="5" /> </ComboBox></ctk:SettingsCard><ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_SensitivityY" Text="Sensitivity Y" /></ctk:SettingsCard.Header><ComboBox x:Name="ViiperRSCurveYComboBox" Style="{StaticResource ModernComboBoxStyle}" FontSize="13"> <ComboBoxItem x:Uid="S_Linear" Content="Linear" Tag="0" /> <ComboBoxItem x:Uid="S_Smooth" Content="Smooth" Tag="1" /> <ComboBoxItem x:Uid="S_Aggressive" Content="Aggressive" Tag="2" /> <ComboBoxItem x:Uid="S_Instant" Content="Instant" Tag="3" /> <ComboBoxItem x:Uid="S_SCurve" Content="S-Curve" Tag="4" /> <ComboBoxItem x:Uid="S_Delay" Content="Delay" Tag="5" /> </ComboBox></ctk:SettingsCard></StackPanel>
@@ -2574,7 +2563,7 @@
                                                     <ctk:SettingsExpander x:Name="ViiperLTExpander">
                                                         <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE7FC;"/></ctk:SettingsExpander.HeaderIcon>
                                                         <ctk:SettingsExpander.Header>
-                                                            <TextBlock x:Uid="S_LeftTrigger_2" Text="Left Trigger" FontWeight="SemiBold" Foreground="#FFD000" />
+                                                            <TextBlock x:Uid="S_LeftTrigger_2" Text="Left Trigger" />
                                                         </ctk:SettingsExpander.Header>
                                                         <ctk:SettingsExpander.Items>
                                                             <StackPanel Style="{x:Null}" x:Name="ViiperLTContent"><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_DeadzoneStart" Text="Deadzone start" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperLTDZValue" Text="0%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperLTDZSlider" Style="{StaticResource ModernSliderStyle}" Minimum="0" Maximum="50" Value="0" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_RangeMax" Text="Range max" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperLTRMValue" Text="100%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperLTRMSlider" Style="{StaticResource ModernSliderStyle}" Minimum="10" Maximum="100" Value="100" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_AntiDeadzone" Text="Anti-deadzone" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperLTADValue" Text="0%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperLTADSlider" Style="{StaticResource ModernSliderStyle}" Minimum="0" Maximum="50" Value="0" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_Sensitivity" Text="Sensitivity" /></ctk:SettingsCard.Header><ComboBox x:Name="ViiperLTCurveComboBox" Style="{StaticResource ModernComboBoxStyle}" FontSize="13"> <ComboBoxItem x:Uid="S_Linear" Content="Linear" Tag="0" /> <ComboBoxItem x:Uid="S_Smooth" Content="Smooth" Tag="1" /> <ComboBoxItem x:Uid="S_Aggressive" Content="Aggressive" Tag="2" /> <ComboBoxItem x:Uid="S_Instant" Content="Instant" Tag="3" /> <ComboBoxItem x:Uid="S_SCurve" Content="S-Curve" Tag="4" /> <ComboBoxItem x:Uid="S_Delay" Content="Delay" Tag="5" /> </ComboBox></ctk:SettingsCard></StackPanel>
@@ -2584,26 +2573,22 @@
                                                     <ctk:SettingsExpander x:Name="ViiperRTExpander">
                                                         <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE7FC;"/></ctk:SettingsExpander.HeaderIcon>
                                                         <ctk:SettingsExpander.Header>
-                                                            <TextBlock x:Uid="S_RightTrigger_2" Text="Right Trigger" FontWeight="SemiBold" Foreground="#FFD000" />
+                                                            <TextBlock x:Uid="S_RightTrigger_2" Text="Right Trigger" />
                                                         </ctk:SettingsExpander.Header>
                                                         <ctk:SettingsExpander.Items>
                                                             <StackPanel Style="{x:Null}" x:Name="ViiperRTContent"><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_DeadzoneStart" Text="Deadzone start" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperRTDZValue" Text="0%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperRTDZSlider" Style="{StaticResource ModernSliderStyle}" Minimum="0" Maximum="50" Value="0" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_RangeMax" Text="Range max" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperRTRMValue" Text="100%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperRTRMSlider" Style="{StaticResource ModernSliderStyle}" Minimum="10" Maximum="100" Value="100" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_AntiDeadzone" Text="Anti-deadzone" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="ViiperRTADValue" Text="0%"/></ctk:SettingsCard.Description><Slider x:Name="ViiperRTADSlider" Style="{StaticResource ModernSliderStyle}" Minimum="0" Maximum="50" Value="0" StepFrequency="1"/></ctk:SettingsCard><ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_Sensitivity" Text="Sensitivity" /></ctk:SettingsCard.Header><ComboBox x:Name="ViiperRTCurveComboBox" Style="{StaticResource ModernComboBoxStyle}" FontSize="13"> <ComboBoxItem x:Uid="S_Linear" Content="Linear" Tag="0" /> <ComboBoxItem x:Uid="S_Smooth" Content="Smooth" Tag="1" /> <ComboBoxItem x:Uid="S_Aggressive" Content="Aggressive" Tag="2" /> <ComboBoxItem x:Uid="S_Instant" Content="Instant" Tag="3" /> <ComboBoxItem x:Uid="S_SCurve" Content="S-Curve" Tag="4" /> <ComboBoxItem x:Uid="S_Delay" Content="Delay" Tag="5" /> </ComboBox></ctk:SettingsCard></StackPanel>
                                                         </ctk:SettingsExpander.Items>
                                                     </ctk:SettingsExpander>
+                                                    <ctk:SettingsCard ContentAlignment="Left">
                                                     <Button x:Uid="ViiperStickTriggerResetButton" x:Name="ViiperStickTriggerResetButton"
                                                             Content="Reset to defaults"
-                                                            HorizontalAlignment="Stretch"
-                                                            Margin="0,16,0,0"
-                                                            FontSize="13"
+                                                            Style="{StaticResource StandaloneButtonStyle}"
                                                             Click="ViiperStickTriggerResetButton_Click" />
+                                                    </ctk:SettingsCard>
                                                 </StackPanel>
                                             </StackPanel>
-                                        </StackPanel>
-                                    </Border>
                                 </StackPanel>
                                 </StackPanel>
-                                </StackPanel>
-                            </ctk:SettingsCard>
 
                         </StackPanel>
                         <StackPanel x:Name="LegionInputSection" Spacing="4" Visibility="Collapsed">
