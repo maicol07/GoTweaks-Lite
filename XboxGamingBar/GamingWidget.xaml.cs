@@ -726,6 +726,9 @@ namespace XboxGamingBar
             // from overwriting stored button mappings with defaults
             isLoadingControllerProfile = true;
 
+            // Accent overrides must be in place before the page resolves its ThemeResources.
+            ApplyAccent(SavedAccentMode, SavedCustomAccent);
+
             var xamlTimer = Stopwatch.StartNew();
             InitializeComponent();
             xamlTimer.Stop();
@@ -749,6 +752,7 @@ namespace XboxGamingBar
             // driver list parsed) — without this call, the XAML defaults stay visible on
             // every cold start where no push arrives, making toggles look unsaved.
             SyncUpdatePreferenceCheckboxesFromLocalSettings();
+            InitializeAccentControls();
 
             // Register for lifecycle events
             this.Loaded += GamingWidget_Loaded;

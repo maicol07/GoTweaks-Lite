@@ -249,6 +249,9 @@
     <Compile Include="Features\Navigation\GamingWidget.Focus.cs">
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Features\Appearance\GamingWidget.Accent.cs">
+      <DependentUpon>GamingWidget.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Features\Navigation\GamingWidget.Navigation.cs">
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>

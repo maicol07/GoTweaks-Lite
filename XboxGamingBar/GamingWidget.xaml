@@ -1583,6 +1583,27 @@
                               BringIntoViewOnFocusChange="True">
                     <StackPanel Padding="16,8,16,16" Spacing="4">
 
+                        <!-- Accent color: Windows accent, a preset, or a custom color (GamingWidget.Accent.cs) -->
+                        <ctk:SettingsCard>
+                            <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE790;"/></ctk:SettingsCard.HeaderIcon>
+                            <ctk:SettingsCard.Header><TextBlock x:Uid="S_AccentColor" Text="Accent color" TextWrapping="Wrap"/></ctk:SettingsCard.Header>
+                            <ctk:SettingsCard.Description><TextBlock x:Name="AccentDescriptionText" TextWrapping="Wrap"/></ctk:SettingsCard.Description>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Border x:Name="AccentPreviewSwatch" Width="32" Height="32" CornerRadius="6" BorderBrush="#50555C" BorderThickness="1" VerticalAlignment="Center"/>
+                                <DropDownButton x:Name="AccentCustomColorButton" Visibility="Collapsed" VerticalAlignment="Center">
+                                    <Border x:Name="AccentCustomColorPreview" Width="24" Height="24" CornerRadius="4" BorderBrush="#50555C" BorderThickness="1"/>
+                                    <DropDownButton.Flyout><Flyout Placement="Bottom"><muxc:ColorPicker x:Name="AccentCustomColorPicker" ColorSpectrumShape="Box" IsMoreButtonVisible="False" IsColorSliderVisible="False" IsColorChannelTextInputVisible="False" IsHexInputVisible="False" IsAlphaEnabled="False" IsAlphaSliderVisible="False" IsAlphaTextInputVisible="False" ColorChanged="AccentCustomColorPicker_ColorChanged"/></Flyout></DropDownButton.Flyout>
+                                </DropDownButton>
+                                <ComboBox x:Name="AccentModeComboBox" Width="150" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="AccentModeComboBox_SelectionChanged">
+                                    <ComboBoxItem x:Uid="S_AccentSystem" Content="System" Tag="System"/>
+                                    <ComboBoxItem Content="Legion" Tag="Legion"/>
+                                    <ComboBoxItem Content="Xbox" Tag="Xbox"/>
+                                    <ComboBoxItem Content="Lenovo" Tag="Lenovo"/>
+                                    <ComboBoxItem x:Uid="S_AccentCustom" Content="Custom" Tag="Custom"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </ctk:SettingsCard>
+
                         <!-- OSD Customization Card (Collapsible) -->
                         <ctk:SettingsExpander x:Name="OSDCustomizeExpander">
                             <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE9D9;"/></ctk:SettingsExpander.HeaderIcon>

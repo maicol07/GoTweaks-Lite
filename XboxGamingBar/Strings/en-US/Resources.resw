@@ -270,6 +270,14 @@
   <data name="S_FlatParallelToGround.Content" xml:space="preserve"><value>Flat (parallel to ground)</value></data>
   <data name="S_FocusGoTweaksLite.Content" xml:space="preserve"><value>Focus GoTweaks Lite</value></data>
   <data name="S_ForkAuthor.Text" xml:space="preserve"><value>Fork Author</value></data>
+  <data name="S_AccentColor.Text" xml:space="preserve"><value>Accent color</value></data>
+  <data name="S_AccentSystem.Content" xml:space="preserve"><value>System</value></data>
+  <data name="S_AccentCustom.Content" xml:space="preserve"><value>Custom</value></data>
+  <data name="Accent_Desc_System" xml:space="preserve"><value>Windows accent color</value></data>
+  <data name="Accent_Desc_Legion" xml:space="preserve"><value>Legion Space blue-violet (unofficial)</value></data>
+  <data name="Accent_Desc_Xbox" xml:space="preserve"><value>Xbox green</value></data>
+  <data name="Accent_Desc_Lenovo" xml:space="preserve"><value>Lenovo brand red</value></data>
+  <data name="Accent_Desc_Custom" xml:space="preserve"><value>Pick a color with the swatch</value></data>
   <data name="S_FrontButtons.Text" xml:space="preserve"><value>Front Buttons</value></data>
   <data name="S_Full.Content" xml:space="preserve"><value>Full</value></data>
   <data name="S_FullPress.Text" xml:space="preserve"><value>Full Press</value></data>

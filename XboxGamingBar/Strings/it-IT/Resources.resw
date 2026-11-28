@@ -270,6 +270,14 @@
   <data name="S_FlatParallelToGround.Content" xml:space="preserve"><value>Piatto (parallelo al suolo)</value></data>
   <data name="S_FocusGoTweaksLite.Content" xml:space="preserve"><value>Mostra GoTweaks Lite</value></data>
   <data name="S_ForkAuthor.Text" xml:space="preserve"><value>Autore del fork</value></data>
+  <data name="S_AccentColor.Text" xml:space="preserve"><value>Colore di accento</value></data>
+  <data name="S_AccentSystem.Content" xml:space="preserve"><value>Sistema</value></data>
+  <data name="S_AccentCustom.Content" xml:space="preserve"><value>Personalizzato</value></data>
+  <data name="Accent_Desc_System" xml:space="preserve"><value>Colore di accento di Windows</value></data>
+  <data name="Accent_Desc_Legion" xml:space="preserve"><value>Blu-viola di Legion Space (non ufficiale)</value></data>
+  <data name="Accent_Desc_Xbox" xml:space="preserve"><value>Verde Xbox</value></data>
+  <data name="Accent_Desc_Lenovo" xml:space="preserve"><value>Rosso del brand Lenovo</value></data>
+  <data name="Accent_Desc_Custom" xml:space="preserve"><value>Scegli un colore dal campione</value></data>
   <data name="S_FrontButtons.Text" xml:space="preserve"><value>Tasti frontali</value></data>
   <data name="S_Full.Content" xml:space="preserve"><value>Completo</value></data>
   <data name="S_FullPress.Text" xml:space="preserve"><value>Pressione max</value></data>

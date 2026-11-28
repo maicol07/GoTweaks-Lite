@@ -5,7 +5,13 @@
     xmlns:local="using:XboxGamingBar" >
     
     <Application.Resources>
-        <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+        <!-- Plain root dictionary: GamingWidget.Accent.cs adds accent overrides here, and a dictionary
+             with Source set (XamlControlsResources itself) rejects local values. -->
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Application.Resources>
     
 </Application>
