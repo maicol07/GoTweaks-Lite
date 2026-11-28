@@ -24,6 +24,7 @@ namespace XboxGamingBar
                 sections[i].Visibility = i == index ? Visibility.Visible : Visibility.Collapsed;
             }
             LegionScrollViewer.ChangeView(null, 0, null, true);
+            if (index >= 0) PlayTabEntrance(sections[index], SelectionDirection(LegionSectionTabs, e));
         }
 
         /// <summary>Selects the Legion sub-section that contains <paramref name="section"/>.</summary>

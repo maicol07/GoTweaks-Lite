@@ -80,6 +80,38 @@ namespace XboxGamingBar
             }
         }
 
+        private static readonly Windows.UI.ViewManagement.UISettings uiSettings = new Windows.UI.ViewManagement.UISettings();
+
+        /// <summary>+1 when moving to a later item, -1 to an earlier one, 0 on the first selection.</summary>
+        private static int SelectionDirection(ItemsControl list, SelectionChangedEventArgs e)
+        {
+            if (e.AddedItems.Count == 0 || e.RemovedItems.Count == 0) return 0;
+            return Math.Sign(list.Items.IndexOf(e.AddedItems[0]) - list.Items.IndexOf(e.RemovedItems[0]));
+        }
+
+        /// <summary>
+        /// Slides and fades newly shown tab content in from the side it was navigated towards.
+        /// Skipped when Windows animations are off. Translate and opacity run on the compositor.
+        /// </summary>
+        private static void PlayTabEntrance(UIElement element, int direction)
+        {
+            if (direction == 0 || !uiSettings.AnimationsEnabled) return;
+            var translate = element.RenderTransform as TranslateTransform ?? new TranslateTransform();
+            element.RenderTransform = translate;
+            var duration = TimeSpan.FromMilliseconds(250);
+            var ease = new ExponentialEase { EasingMode = EasingMode.EaseOut, Exponent = 6 };
+            var slide = new DoubleAnimation { From = 32 * direction, To = 0, Duration = duration, EasingFunction = ease };
+            Storyboard.SetTarget(slide, translate);
+            Storyboard.SetTargetProperty(slide, "X");
+            var fade = new DoubleAnimation { From = 0, To = 1, Duration = duration, EasingFunction = ease };
+            Storyboard.SetTarget(fade, element);
+            Storyboard.SetTargetProperty(fade, "Opacity");
+            var storyboard = new Storyboard();
+            storyboard.Children.Add(slide);
+            storyboard.Children.Add(fade);
+            storyboard.Begin();
+        }
+
         private void MainNav_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (MainNavPanel.SelectedItem is SegmentedItem selectedItem)
@@ -134,6 +166,9 @@ namespace XboxGamingBar
                         SystemScrollViewer.ChangeView(null, 0, null, true);
                         break;
                 }
+
+                var shown = GetActiveTabScrollViewer();
+                if (shown != null) PlayTabEntrance(shown, SelectionDirection(MainNavPanel, e));
             }
         }
 
