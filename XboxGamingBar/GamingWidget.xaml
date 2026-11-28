@@ -2014,7 +2014,7 @@
                             </StackPanel>
 
                             <!-- Touchpad & Vibration Card (hidden on devices without HID touchpad support) -->
-                            <StackPanel x:Name="TouchpadVibrationSection">
+                            <StackPanel x:Name="TouchpadVibrationSection" Spacing="4">
                                 <ctk:SettingsExpander x:Name="TouchpadVibrationExpander">
                                     <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE877;"/></ctk:SettingsExpander.HeaderIcon>
                                     <ctk:SettingsExpander.Header>
@@ -2609,7 +2609,7 @@
                             <!-- End Lighting Section -->
 
                             <!-- Controller Remapping Section (hidden on devices without HID controller remap support) -->
-                            <StackPanel x:Name="ControllerRemappingSection">
+                            <StackPanel x:Name="ControllerRemappingSection" Spacing="4">
                             <!-- Controller Remapping Section Header -->
                             <TextBlock x:Uid="S_ControllerRemapping" Text="Controller Remapping" Style="{StaticResource SectionHeaderStyle}" />
 
@@ -2662,7 +2662,7 @@
                             </ctk:SettingsExpander>
 
                             <!-- Gyro Settings Section (hidden on devices without HID gyro support) -->
-                            <StackPanel x:Name="GyroSection">
+                            <StackPanel x:Name="GyroSection" Spacing="4">
                             <!-- Gyro Settings Card -->
                             <ctk:SettingsExpander x:Name="GyroSettingsExpander">
                                 <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE809;"/></ctk:SettingsExpander.HeaderIcon>
@@ -2714,7 +2714,7 @@
                         <StackPanel x:Name="LegionLightingSection" Spacing="4" Visibility="Collapsed">
                             <!-- Lighting Section (hidden on devices without HID RGB lighting support) -->
                             <!-- No dedicated header - grouped under "Controller Settings" above, with Touchpad & Vibration -->
-                            <StackPanel x:Name="LightingSection">
+                            <StackPanel x:Name="LightingSection" Spacing="4">
                             <!-- Lighting Card -->
                             <ctk:SettingsExpander x:Name="LightingExpander">
                                 <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE781;"/></ctk:SettingsExpander.HeaderIcon>
