@@ -133,28 +133,24 @@ namespace XboxGamingBar
                 // LB/RB hint only applies to the Legion sub-sections.
                 CommandHintSections.Visibility = tag == "Legion" ? Visibility.Visible : Visibility.Collapsed;
 
-                // Show selected section and scroll to top
+                // Show selected section; each tab keeps its own ScrollViewer offset
                 switch (tag)
                 {
                     case "Quick":
                         QuickSettingsScrollViewer.Visibility = Visibility.Visible;
-                        QuickSettingsScrollViewer.ChangeView(null, 0, null, true);
                         UpdateQuickSettingsTileStates();
                         break;
                     case "Performance":
                         PerformanceScrollViewer.Visibility = Visibility.Visible;
-                        PerformanceScrollViewer.ChangeView(null, 0, null, true);
                         SchedulePerformanceFocusChainRebuild();
                         break;
                     case "Game":
                         GameScrollViewer.Visibility = Visibility.Visible;
-                        GameScrollViewer.ChangeView(null, 0, null, true);
                         // Setting changes are saved by the helper without telling this tab: re-read it.
                         UpdateProfileDisplay();
                         break;
                     case "Legion":
                         LegionScrollViewer.Visibility = Visibility.Visible;
-                        LegionScrollViewer.ChangeView(null, 0, null, true);
                         // Update fan curve visibility when switching to Legion tab
                         legionFanCurveVisible?.SetVisible(true); // keeps the fan RPM / temperature readout live
                         // Force remap UI refresh when Legion tab becomes active.
@@ -163,7 +159,6 @@ namespace XboxGamingBar
                         break;
                     case "System":
                         SystemScrollViewer.Visibility = Visibility.Visible;
-                        SystemScrollViewer.ChangeView(null, 0, null, true);
                         break;
                 }
 
