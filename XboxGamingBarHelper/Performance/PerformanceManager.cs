@@ -176,6 +176,21 @@ namespace XboxGamingBarHelper.Performance
 
         // Current TDP limits (for OSD display)
         public int CurrentSPL { get; private set; }
+
+        /// <summary>
+        /// Live SoC (whole APU) power draw in watts, or -1 when unknown. 1.9.9f: Windows' own
+        /// "Energy Meter" RAPL package counter (no driver needed; present on the Legion Go 2).
+        /// Fallbacks: LibreHardwareMonitor's CPU package sensor (needs PawnIO), then its AMD
+        /// "GPU Core" power, which on the Go 2 turned out to cover the graphics part only.
+        /// Refreshed with the other sensors, i.e. only while a metrics consumer is active.
+        /// </summary>
+        public float SoCPowerW { get; private set; } = -1f;
+
+        // Created on the first UpdateSoCPower (the sensor thread); null until then.
+        private EnergyMeterReader energyMeter;
+
+        // The LHM CPU "Package" sensor object, kept before the LeGo2 CPU/GPU swap.
+        private HardwareSensor cpuPackageWattageSensor;
         public int CurrentSPPT { get; private set; }
         public int CurrentFPPT { get; private set; }
 
@@ -418,6 +433,7 @@ namespace XboxGamingBarHelper.Performance
             // sensor is absent (a known LeGo2/Z2 gap), and must keep targeting that same
             // sensor object regardless of which public property currently exposes it.
             gpuHardwareWattageSensor = GPUWattage;
+            cpuPackageWattageSensor = CPUWattage;
 
             // LeGo2 (Ryzen Z2 Extreme): LibreHardwareMonitor's CPU "Package" sensor
             // reports what AMD Adrenalin's overlay labels GPU Power, and the GPU
@@ -838,6 +854,8 @@ namespace XboxGamingBarHelper.Performance
                 kvp.Key.Value = kvp.Value;
             }
 
+            UpdateSoCPower();
+
             // Override battery level with Windows API value
             // LibreHardwareMonitor calculates battery % from capacity values which can be stale after sleep
             // Windows API returns the battery controller's actual reported percentage
@@ -871,6 +889,36 @@ namespace XboxGamingBarHelper.Performance
             }
         }
 
+        /// <summary>Refreshes <see cref="SoCPowerW"/> (see there for the sources).</summary>
+        private void UpdateSoCPower()
+        {
+            // 1.9.9e: sensor values only - no direct ADLX call. Calling ADLX's GPU metrics every
+            // tick (1.9.9d) crashed the helper natively a few seconds after the feed started on the
+            // Legion Go 2 (no managed exception, the process just ended).
+            float watts = -1f;
+            try
+            {
+                energyMeter ??= new EnergyMeterReader();
+                float pkg = energyMeter.ReadWatts();
+                if (pkg > 0)
+                {
+                    watts = pkg; // Windows Energy Meter, RAPL_Package0_PKG
+                }
+                else if (cpuPackageWattageSensor != null && cpuPackageWattageSensor.Value > 0)
+                {
+                    watts = cpuPackageWattageSensor.Value; // RAPL package via LHM (needs PawnIO)
+                }
+                else if (gpuHardwareWattageSensor != null && gpuHardwareWattageSensor.Value > 0)
+                {
+                    watts = gpuHardwareWattageSensor.Value; // LHM "GPU Core" (graphics only on the Go 2)
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Debug($"UpdateSoCPower failed: {ex.Message}");
+            }
+            SoCPowerW = watts;
+        }
         // Map hardware type → refresh tier. Cheap hardware refreshes every tick; GPU
         // hardware (and anything we don't explicitly classify) defers to the slow tier
         // because ADL/NVML round-trips dominate the per-tick budget.
@@ -1040,7 +1088,7 @@ namespace XboxGamingBarHelper.Performance
                 // Cancel existing timer and start a new one
                 tdpDebounceTimer?.Dispose();
                 tdpDebounceTimer = new System.Threading.Timer(
-                    _ => ApplyPendingTDP(),
+                    _ => { try { ApplyPendingTDP(); } catch (Exception ex) { Logger.Error(ex, "Applying the TDP failed"); } },
                     null,
                     TDPDebounceDelayMs,
                     System.Threading.Timeout.Infinite // Don't repeat
@@ -1305,12 +1353,14 @@ namespace XboxGamingBarHelper.Performance
                     int performanceMode = legionManager.CurrentPerformanceMode;
                     if (performanceMode != 255) // Not Custom mode
                     {
-                        string modeName = LegionManager.GetPerformanceModeName(performanceMode);
-                        if (modeName != lastTdpString)
+                        // Mode name only: Lenovo WMI reports the same limits in every preset (37 W
+                        // on the Go 2, checked on device), so they are not the preset's own.
+                        string presetString = LegionManager.GetPerformanceModeName(performanceMode);
+                        if (presetString != lastTdpString)
                         {
-                            Logger.Info($"UpdateCurrentTDP: Mode changed to '{modeName}', sending update");
-                            currentTdp.SetValue(modeName);
-                            lastTdpString = modeName;
+                            Logger.Info($"UpdateCurrentTDP: Mode changed to '{presetString}', sending update");
+                            currentTdp.SetValue(presetString);
+                            lastTdpString = presetString;
                         }
                         return;
                     }
@@ -1497,10 +1547,10 @@ namespace XboxGamingBarHelper.Performance
                 string json = string.Format(inv,
                     "{{\"batteryDrain\":{0:F1},\"cpuUsage\":{1:F0},\"gpuUsage\":{2:F0},\"socTemp\":{3:F0}," +
                     "\"memoryUsage\":{4:F0},\"vramUsed\":{5:F0},\"batteryLevel\":{6:F0},\"timeRemaining\":{7:F0},\"timeToFull\":{8:F0}," +
-                    "\"tdpMode\":{9},\"tdp\":{10},\"isCharging\":{11}}}",
+                    "\"tdpMode\":{9},\"tdp\":{10},\"isCharging\":{11},\"socPower\":{12:F1}}}",
                     batteryDrain, cpuUsage, gpuUsage, socTemp,
                     memoryUsage, vramUsedMB, batteryLevel, timeRemaining, timeToFull,
-                    tdpMode, tdp, isCharging ? "true" : "false");
+                    tdpMode, tdp, isCharging ? "true" : "false", SoCPowerW);
 
                 // Send via named pipe
                 var message = new Shared.IPC.PipeMessage
@@ -1548,6 +1598,9 @@ namespace XboxGamingBarHelper.Performance
                     }
                     ryzenAdjHandle = IntPtr.Zero;
                 }
+
+                energyMeter?.Dispose();
+                energyMeter = null;
 
                 // Dispose LibreHardwareMonitor computer
                 if (computer != null)

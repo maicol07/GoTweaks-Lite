@@ -97,6 +97,10 @@ The full list is in the [1.11.0 release notes](https://github.com/maicol07/GoTwe
 - **Touch and gamepad redesign** with Windows-style controls, and an **Italian translation** (see
   [What's new in 1.11.0](#-whats-new-in-1110)).
 - **Security and reliability fixes** for the elevated helper, HidHide, Custom TDP and profiles.
+- **Upstream 2.0 is merged without its "Handheld Console" look** (1.9.9a - 1.9.9d): the widget keeps
+  the touch and gamepad redesign and its Quick tab (tiles, TDP Mode and AutoTDP tiles, metrics
+  row). From that refresh it takes the FPS limit presets (30/40/45/60) on the Performance tab and
+  the quick setting buttons on the Profiles tab.
 
 ---
 
@@ -108,8 +112,8 @@ _restored in this fork_ are available again here.
 
 ### 🎯 Focus
 
-- **Legion Go 2 first.** The build is tuned for the Legion Go 2 (Ryzen Z2 Extreme). Other
-  handhelds may still work, but they aren't a priority — decisions optimize for the Legion Go 2.
+- **Legion Go 2 only.** The build is tuned for, and since 1.9.7a only supports, the Legion Go 2
+  (Ryzen Z2 Extreme). The GPD, Legion Go (1st gen) and Legion Go S code was removed.
 
 ### ⚡ Rebuilt TDP control
 
@@ -128,6 +132,10 @@ _restored in this fork_ are available again here.
 - The beta **Sidebar overlay** — _Focus GoTweaks Lite_ now simply opens the Game Bar.
 - **GoTweaks Haptics** (per-button controller clicks) and the **Brightness Gesture** (hold a button
   + tilt a stick). For brightness, bind _Brightness Up / Down_ to a controller hotkey instead.
+- **Power Source (AC / DC) profiles** and the Profiles tab's **"save to profile" checkboxes**:
+  there is one profile per game plus Global, and every profile saves all performance settings.
+  Existing AC / DC profiles keep their AC (plugged-in) copy. Support for **GPD** handhelds and the
+  **Legion Go (1st gen) / Go S** was removed too (Legion Go 2 only).
 - **Microsoft / bundled Default Game Profiles** — only your own per-game profiles remain.
 - The **Advanced panel** (core parking / affinity), the **AC/DC Power Plan** selector, and the
   debug **Themes** selector — niche, no-ops on the Legion Go 2, or superseded.
@@ -176,7 +184,7 @@ _restored in this fork_ are available again here.
 - **Controller-combo tile hotkeys** — assign a 2-or-more-button controller combo (including the
   Legion back paddles) to any Quick Settings tile to activate it without touching the widget.
   _(Ported from upstream corando98/GoTweaks.)_
-- **Controller Mode (X-Input / D-Input)** — a Legion Space style switch for the Legion Go / Go 2
+- **Controller Mode (X-Input / D-Input)** — a Legion Space style switch for the Legion Go 2
   controllers, on the Legion tab and as an _Input Mode_ Quick Settings tile (see
   [Controller Mode](#-controller-mode-x-input--d-input)).
 - **Single-file GUI installer** — `GoTweaks-Setup.exe` bundles the package + certificate and runs
@@ -270,7 +278,51 @@ _restored in this fork_ are available again here.
   Bar is already open, including in the slot left of Home; before, it always landed on Home. With
   _Show GoTweaks first_ on, _Open Game Bar_ opens on GoTweaks too, like Legion L does for Legion
   Space. If the link doesn't open Game Bar within 3 seconds, Win+G is used as before.
-
+- **One copy of every profile.** The widget and the background helper used to keep their own
+  copies of each profile and re-sync them constantly, the source of settings that changed by
+  themselves (e.g. the overlay or TDP mode flipping when Game Bar opened, or the Profiles tab
+  showing values that weren't applied). Now only the helper keeps profiles: it applies them when a
+  game starts or closes, records every change in the active one, and the widget just shows them.
+  On the first start of this version the widget hands its FPS limit, power mode, overlay and
+  Custom SPPT / FPPT values over to the helper once.
+- **Controller settings: one device-wide copy.** Button remaps, gyro, deadzones, triggers,
+  joystick mouse, vibration and lighting are kept only by the helper, the same for every game,
+  and applied at startup. Starting a game with its own profile no longer resets the gyro to its
+  defaults, and deadzone / trigger changes made during a game are no longer lost.
+- **Fix: controller settings stuck on their defaults** (1.9.7a / 1.9.7b). Stick deadzones read
+  4%, trigger travel couldn't change and the light brightness showed 100%, because the widget
+  still refused these values from the helper. The FPS limit toggle / slider, the back-button remap
+  controls, vibration, gyro and lighting controls had also stopped sending their changes. All
+  fixed; the helper now only answers the widget's first sync after applying its saved settings.
+- **SoC power draw on the overlay (1.9.9c - 1.9.9f).** The overlay's TDP item shows the limit and
+  then the SoC's live draw in brackets, e.g. `TDP 25 (17W)` (`TDP Balanced (17W)` in a preset);
+  SPPT / FPPT were dropped from it. The draw is the chip's whole package power from Windows' own
+  energy meter (AMD RAPL, no driver needed), unlike BAT, which is the whole device's battery draw.
+- **Removed:** Desktop Controls (and its Ctrl+Shift+D hotkey), Joystick as Mouse (switched off on
+  both sticks at startup), the 80% Charge Limit, and the fan curve editor. The fan always follows
+  the firmware curve of the TDP mode; in Custom, GoTweaks writes Lenovo's stock curve (the
+  firmware doesn't expose its Balanced curve to copy).
+- **Reset All Settings** (System → Debug). Puts GoTweaks' settings back to a fresh install:
+  every setting, the Global profile, the Quick Settings and overlay layouts and the hotkeys go
+  back to their defaults, and the controller gets the default buttons, deadzones, triggers,
+  vibration and lighting. Game profiles are deleted unless you choose "Keep game profiles".
+  Windows settings are left alone. Everything is backed up to a Desktop folder first (Import All
+  Data brings it back), then the helper restarts and GoTweaks closes.
+- **The background helper runs on .NET 10** (it was .NET Framework 4.8, which gets no new
+  development). It ships with its own copy of the runtime, so there is still nothing to install;
+  the download is larger because of that. The RTSS overlay link was rewritten in plain C# for it
+  (the old one could not run on .NET 10), reading and writing RTSS's shared memory as the RTSS SDK
+  documents. Errors in background tasks are now caught and logged where .NET Framework used to
+  ignore them silently. For troubleshooting, `XboxGamingBarHelper.exe --self-test` checks the
+  runtime, Windows APIs, WMI, HID, RTSS and the native libraries without changing anything and
+  writes the result to `%TEMP%\GoTweaks-SelfTest.txt`.
+- **Export All Data now saves all widget settings** (it used to save a short list) and the
+  helper's real settings file (it was saving an old copy).
+- **GoTweaks always takes Game Bar's first slot** (left of Home, where Legion Space sits); the
+  "Show GoTweaks first" toggle was removed. Prepare for Uninstall still gives the slot back.
+- **Custom TDP remembers its wattage.** Switching to Custom (Performance tab or the TDP Mode tile) uses the
+  TDP last set for the active profile instead of starting at 15 W. The
+  Custom TDP slider now tops out at 35 W, the Legion Go 2's maximum.
 ---
 
 ## 🧩 Features
@@ -306,11 +358,12 @@ Fine-tune power and CPU settings for performance or battery life.
 
 Automatically apply your preferred settings when each game launches.
 
-- Automatic profile switching on game detection
-- Saves all performance settings per game:
+- Automatic profile switching on game detection, done by the background helper (it works with
+  Game Bar closed)
+- Every profile (Global and each game) saves all performance settings:
   - TDP Mode, TDP (SPL / SPPT / FPPT) and CPU settings
   - AutoTDP (on/off, target FPS, min/max TDP)
-  - FPS limit and OS power mode
+  - FPS limit, OS power mode and the overlay on/off
 
 ### 🕹️ Legion Go 2 Support
 
@@ -319,13 +372,12 @@ Deep support for the Legion Go 2 with automatic device detection.
 **Fan & performance**
 - Quiet, Balanced, Performance, and Custom modes
 - Custom TDP with fine-grained control (SPL, SPPT, FPPT)
-- Custom-mode fan curve (via Lenovo WMI) and a Fan Full Speed toggle
+- Firmware fan curves in every mode (Lenovo's stock curve in Custom), a live fan RPM / CPU
+  temperature readout and a Fan Full Speed toggle
 
 **Controller settings**
 - **Button Remapping** — customize the M2, M3, Y1, Y2, Y3 buttons
 - **Remap type** — map to keyboard shortcuts, keys, gamepad actions, or mouse buttons
-- **Joystick to Mouse** — emulate a mouse with either stick
-- **Desktop Controls** — map controls to mouse + left/right click, similar to the ROG Ally
 - **Stick Deadzones** — adjust left/right stick deadzones (0–50%)
 - **Gyroscope** — enable/disable with target selection, X/Y sensitivity, axis inversion, and
   activation mode (Hold/Toggle) with a button binding
@@ -353,7 +405,7 @@ restored on uninstall.
 
 ### 🎮 Controller Mode (X-Input / D-Input)
 
-The same switch Legion Space has, for the Legion Go / Go 2 controllers: flip them between
+The same switch Legion Space has, for the Legion Go 2 controllers: flip them between
 **X-Input** (the standard Xbox-style pad) and **D-Input** (a generic gamepad that a few games
 and emulators prefer).
 
@@ -376,11 +428,11 @@ A real-time on-screen display powered by RivaTuner Statistics Server.
 - **Detail levels** — Off, Minimal, Standard, Detailed
 - **Metrics** — FPS (rendered + displayed via PresentMon) with a `[FG]` badge, frametime graph and
   frame-budget readout, CPU/GPU usage & temperatures, power draw, memory & VRAM, battery, fan speed,
-  and TDP limits (SPL/SPPT/FPPT) or the current performance mode
+  and the TDP limit (or the performance mode) with the SoC's live power draw in brackets
 - **Modern style** (on by default, switch in the overlay's Layout options; off = the classic look) —
   small labels and units on the number's baseline, soft accent colors with values staying neutral
   until a real warning threshold, steady number widths, and a clean one-row bar:
-  `FPS 138 7ms · CPU 12% · GPU 34% · RAM 42% · VRAM 18% · TEMP 53°C · TDP Balanced · BAT 78% -12.8W 4h 29m · 23:18`.
+  `FPS 138 7ms · CPU 12% · GPU 34% · RAM 42% · VRAM 18% · TEMP 53°C · TDP Balanced (17W) · BAT 78% -12.8W 4h 29m · 23:18`.
   CPU/GPU show usage only, RAM/VRAM show percentages, and a single **SoC temperature** replaces the
   separate CPU and GPU temperatures.
 - **Brightness** — the overlay brightness slider (10–100%) now spans the whole range: at 100% the
@@ -438,7 +490,7 @@ powershell -ExecutionPolicy Bypass -File ".\Uninstall-GoTweaks.ps1"
 | --- | --- |
 | **OS** | Windows 10 / 11 |
 | **Required** | Xbox Game Bar |
-| **Optional** | [RivaTuner Statistics Server](https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/) (OSD overlay) · Legion Go 2 / Legion Go (device features) · Lossless Scaling (Quick Settings toggle) |
+| **Optional** | [RivaTuner Statistics Server](https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/) (OSD overlay) · Legion Go 2 (device features) · Lossless Scaling (Quick Settings toggle) |
 
 > [!IMPORTANT]
 > **Smart App Control** may interfere with this application. If it doesn't work correctly, you may
@@ -449,13 +501,14 @@ powershell -ExecutionPolicy Bypass -File ".\Uninstall-GoTweaks.ps1"
 
 ## 🛠️ Technology
 
-Free and open source. Built with C#.
+Free and open source. Built with C#: the widget is a UWP Game Bar widget, the background helper
+a self-contained .NET 10 app (it carries its own runtime, so nothing extra needs installing).
 
 | Library | Purpose |
 | --- | --- |
 | **LibreHardwareMonitor** | Hardware sensors and monitoring |
 | **RyzenAdj** | AMD TDP control (non-Legion fallback path) |
-| **RTSSSharedMemoryNET** | Custom build with frametime-graph support, tuned for low CPU/memory use |
+| **RTSS shared memory** | Overlay text, embedded frametime graph and per-game FPS, read and written directly (following the RTSS SDK) |
 | **ADLX** | AMD Display Library for Radeon features |
 | **PresentMon** | Rendered / displayed FPS and frame-generation metrics |
 

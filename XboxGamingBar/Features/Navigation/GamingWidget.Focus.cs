@@ -121,16 +121,7 @@ namespace XboxGamingBar
             OSPowerModeComboBox.GotFocus += Control_GotFocus;
             OSPowerModeComboBox.LostFocus += Control_LostFocus;
 
-            // Profiles tab - Power Source Profile card
-            PowerSourceProfileToggle.GotFocus += Control_GotFocus;
-            PowerSourceProfileToggle.LostFocus += Control_LostFocus;
 
-            // System tab - Profile Settings card (checkboxes have individual focus, not card focus)
-            // These use FocusableCheckBoxStyle which shows its own focus visual
-            ProfileSaveTDPCheckBox.GotFocus += StandaloneControl_GotFocus;
-            ProfileSaveCPUBoostCheckBox.GotFocus += StandaloneControl_GotFocus;
-            ProfileSaveCPUEPPCheckBox.GotFocus += StandaloneControl_GotFocus;
-            ProfileSaveCPUStateCheckBox.GotFocus += StandaloneControl_GotFocus;
 
             // System tab - Power & Sleep card
             PowerButtonActionACComboBox.GotFocus += Control_GotFocus;
@@ -180,14 +171,6 @@ namespace XboxGamingBar
             // Legion tab - Power Light card
             LegionPowerLightToggle.GotFocus += Control_GotFocus;
             LegionPowerLightToggle.LostFocus += Control_LostFocus;
-
-            // Legion tab - Charge Limit card
-            LegionChargeLimitToggle.GotFocus += Control_GotFocus;
-            LegionChargeLimitToggle.LostFocus += Control_LostFocus;
-
-            // Legion tab - Game Bar card
-            GameBarFirstSlotToggle.GotFocus += Control_GotFocus;
-            GameBarFirstSlotToggle.LostFocus += Control_LostFocus;
         }
 
         private void Control_GotFocus(object sender, RoutedEventArgs e)

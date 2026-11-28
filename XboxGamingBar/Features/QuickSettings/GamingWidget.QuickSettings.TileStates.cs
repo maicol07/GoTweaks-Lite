@@ -744,32 +744,6 @@ namespace XboxGamingBar
                     }
                 }
 
-                // Legion Desktop Controls tile
-                if (qsTileMap.TryGetValue("LegionDesktopControls", out var desktopTile) && desktopTile.TileButton != null)
-                {
-                    if (legionGoDetected?.Value == true)
-                    {
-                        bool enabled = LegionDesktopControlsToggle?.IsOn ?? false;
-                        desktopTile.StateText.Text = enabled ? TileStateOn : TileStateOff;
-                        desktopTile.StateText.Foreground = enabled ? accentForeground : offForeground;
-                        SetTileAccentBar(desktopTile, enabled);
-                        desktopTile.TileButton.Background = enabled ? tileOnBrush : tileOffBrush;
-                    }
-                }
-
-                // Legion Charge Limit tile (80% battery limit)
-                if (qsTileMap.TryGetValue("LegionChargeLimit", out var chargeLimitTile) && chargeLimitTile.TileButton != null)
-                {
-                    if (legionGoDetected?.Value == true)
-                    {
-                        bool enabled = legionChargeLimit?.Value ?? false;
-                        chargeLimitTile.StateText.Text = enabled ? "80%" : TileStateOff;
-                        chargeLimitTile.StateText.Foreground = enabled ? accentForeground : offForeground;
-                        SetTileAccentBar(chargeLimitTile, enabled);
-                        chargeLimitTile.TileButton.Background = enabled ? tileOnBrush : tileOffBrush;
-                    }
-                }
-
                 // Legion Power Light tile
                 if (qsTileMap.TryGetValue("LegionPowerLight", out var powerLightTile) && powerLightTile.TileButton != null)
                 {
@@ -812,17 +786,13 @@ namespace XboxGamingBar
                     }
                 }
 
-                // Fan Full Speed tile (Legion or GPD)
+                // Fan Full Speed tile
                 if (qsTileMap.TryGetValue("LegionFanFullSpeed", out var fanFullSpeedTile) && fanFullSpeedTile.TileButton != null)
                 {
                     bool enabled = false;
                     if (legionGoDetected?.Value == true)
                     {
                         enabled = legionFanFullSpeed?.Value ?? false;
-                    }
-                    else if (gpdDetected?.Value == true)
-                    {
-                        enabled = gpdFanMaxActive;
                     }
                     fanFullSpeedTile.StateText.Text = enabled ? TileStateOn : TileStateOff;
                     fanFullSpeedTile.StateText.Foreground = enabled ? accentForeground : offForeground;

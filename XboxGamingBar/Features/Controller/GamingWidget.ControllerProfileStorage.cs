@@ -43,93 +43,6 @@ namespace XboxGamingBar
 {
     public sealed partial class GamingWidget
     {
-        private void SaveControllerProfileToStorage(string profileName, ControllerProfile profile)
-        {
-            // Never save to "No game detected" profile
-            if (profileName.IndexOf("No game detected", StringComparison.OrdinalIgnoreCase) >= 0)
-            {
-                Logger.Warn($"Attempted to save controller profile with invalid name: {profileName}, skipping");
-                return;
-            }
-
-            var settings = ApplicationData.Current.LocalSettings;
-            var container = settings.CreateContainer($"ControllerProfile_{profileName}", ApplicationDataCreateDisposition.Always);
-
-            // Button mappings (serialized as JSON)
-            var y1Json = profile.ButtonY1.ToJson();
-            var y2Json = profile.ButtonY2.ToJson();
-            var desktopJson = profile.ButtonDesktop.ToJson();
-            container.Values["ButtonY1"] = y1Json;
-            container.Values["ButtonY2"] = y2Json;
-            container.Values["ButtonY3"] = profile.ButtonY3.ToJson();
-            container.Values["ButtonM1"] = profile.ButtonM1.ToJson();
-            container.Values["ButtonM2"] = profile.ButtonM2.ToJson();
-            container.Values["ButtonM3"] = profile.ButtonM3.ToJson();
-            container.Values["ButtonDesktop"] = desktopJson;
-            container.Values["ButtonPage"] = profile.ButtonPage.ToJson();
-            Logger.Info($"SaveControllerProfile: {profileName} ButtonY1={y1Json}, ButtonY2={y2Json}, ButtonDesktop={desktopJson}");
-            container.Values["VibrationLevel"] = profile.VibrationLevel;
-            container.Values["VibrationMode"] = profile.VibrationMode;
-
-            // Gyro settings
-            container.Values["GyroTarget"] = profile.GyroTarget;
-            container.Values["GyroSensitivityX"] = profile.GyroSensitivityX;
-            container.Values["GyroSensitivityY"] = profile.GyroSensitivityY;
-            container.Values["GyroInvertX"] = profile.GyroInvertX;
-            container.Values["GyroInvertY"] = profile.GyroInvertY;
-            container.Values["GyroMappingType"] = profile.GyroMappingType;
-            container.Values["GyroActivationMode"] = profile.GyroActivationMode;
-            container.Values["GyroActivationButton"] = profile.GyroActivationButton;
-
-            // Advanced gyro settings
-            container.Values["GyroDeadzone"] = profile.GyroDeadzone;
-
-            // Stick deadzones
-            container.Values["LeftStickDeadzone"] = profile.LeftStickDeadzone;
-            container.Values["RightStickDeadzone"] = profile.RightStickDeadzone;
-
-            // Trigger travel
-            container.Values["LeftTriggerStart"] = profile.LeftTriggerStart;
-            container.Values["LeftTriggerEnd"] = profile.LeftTriggerEnd;
-            container.Values["RightTriggerStart"] = profile.RightTriggerStart;
-            container.Values["RightTriggerEnd"] = profile.RightTriggerEnd;
-            container.Values["HairTriggers"] = profile.HairTriggers;
-
-            // Joystick as mouse
-            container.Values["JoystickAsMouseMode"] = profile.JoystickAsMouseMode;
-            container.Values["JoystickMouseSens"] = profile.JoystickMouseSens;
-
-            // Gamepad button mappings (serialize dictionary as JSON)
-            if (profile.GamepadButtonMappings != null && profile.GamepadButtonMappings.Count > 0)
-            {
-                var gamepadMappingsJson = SerializeGamepadButtonMappings(profile.GamepadButtonMappings);
-                container.Values["GamepadButtonMappings"] = gamepadMappingsJson;
-            }
-            else
-            {
-                container.Values["GamepadButtonMappings"] = "";
-            }
-
-            // Desktop Controls preset
-            container.Values["DesktopControlsEnabled"] = profile.DesktopControlsEnabled;
-
-            // Lighting
-            container.Values["LightMode"] = profile.LightMode;
-            container.Values["LightColorR"] = profile.LightColorR;
-            container.Values["LightColorG"] = profile.LightColorG;
-            container.Values["LightColorB"] = profile.LightColorB;
-            container.Values["LightSpeed"] = profile.LightSpeed;
-            container.Values["LightBrightness"] = profile.LightBrightness;
-            container.Values["PowerLight"] = profile.PowerLight;
-
-            // Store the game exe path for game profiles (used for loading icons)
-            if (profileName.StartsWith("Game_") && !string.IsNullOrEmpty(currentGameExePath))
-            {
-                container.Values["GameExePath"] = currentGameExePath;
-            }
-
-            Logger.Info($"Saved controller profile: {profileName}, LightMode={profile.LightMode}, Color=#{profile.LightColorR:X2}{profile.LightColorG:X2}{profile.LightColorB:X2}, Brightness={profile.LightBrightness}");
-        }
 
         private ButtonMapping LoadButtonMapping(ApplicationDataContainer container, string key)
         {
@@ -204,10 +117,6 @@ namespace XboxGamingBar
                 profile.RightTriggerEnd = container.Values.ContainsKey("RightTriggerEnd") ? (int)container.Values["RightTriggerEnd"] : 0;
                 profile.HairTriggers = container.Values.ContainsKey("HairTriggers") ? (bool)container.Values["HairTriggers"] : false;
 
-                // Joystick as mouse
-                profile.JoystickAsMouseMode = container.Values.ContainsKey("JoystickAsMouseMode") ? (int)container.Values["JoystickAsMouseMode"] : 0;
-                profile.JoystickMouseSens = container.Values.ContainsKey("JoystickMouseSens") ? (int)container.Values["JoystickMouseSens"] : 50;
-
                 // Gamepad button mappings (deserialize from JSON)
                 profile.GamepadButtonMappings = new Dictionary<string, ButtonMapping>();
                 if (container.Values.ContainsKey("GamepadButtonMappings"))
@@ -227,9 +136,6 @@ namespace XboxGamingBar
                 }
 
                 // Desktop Controls preset
-                profile.DesktopControlsEnabled = container.Values.ContainsKey("DesktopControlsEnabled")
-                    ? (bool)container.Values["DesktopControlsEnabled"]
-                    : false;
 
                 // Lighting - only load if explicitly saved (to avoid defaulting to white for old profiles)
                 profile.HasExplicitLighting = container.Values.ContainsKey("LightColorR");
@@ -372,7 +278,7 @@ namespace XboxGamingBar
             UpdateButtonGamepadComboControls(buttonName);
 
             // Update the profile and send command
-            if (!isLoadingControllerProfile && !isSwitchingControllerProfile)
+            if (!isLoadingControllerProfile)
             {
                 ControllerSettingChanged(typeCombo, null);
             }
@@ -583,7 +489,7 @@ namespace XboxGamingBar
                 UpdateGamepadComboActionTags(buttonName, GetStoredGamepadComboActions(buttonName));
             }
 
-            if (!isLoadingControllerProfile && !isSwitchingControllerProfile)
+            if (!isLoadingControllerProfile)
             {
                 ControllerSettingChanged(null, null);
             }
@@ -627,7 +533,7 @@ namespace XboxGamingBar
             }
 
             UpdateButtonGamepadComboControls(buttonName);
-            if (!isLoadingControllerProfile && !isSwitchingControllerProfile)
+            if (!isLoadingControllerProfile)
             {
                 ControllerSettingChanged(modeCombo, null);
             }
@@ -658,7 +564,7 @@ namespace XboxGamingBar
                 SetStoredGamepadComboActions(buttonName, actions);
                 UpdateGamepadComboActionTags(buttonName, actions);
 
-                if (!isLoadingControllerProfile && !isSwitchingControllerProfile)
+                if (!isLoadingControllerProfile)
                 {
                     ControllerSettingChanged(addCombo, null);
                 }
@@ -680,7 +586,7 @@ namespace XboxGamingBar
             }
 
             SetStoredButtonTurbo(buttonName, turboCheck.IsChecked == true);
-            if (!isLoadingControllerProfile && !isSwitchingControllerProfile)
+            if (!isLoadingControllerProfile)
             {
                 ControllerSettingChanged(turboCheck, null);
             }
@@ -693,7 +599,7 @@ namespace XboxGamingBar
             SetStoredGamepadComboActions(buttonName, actions);
             UpdateGamepadComboActionTags(buttonName, actions);
 
-            if (!isLoadingControllerProfile && !isSwitchingControllerProfile)
+            if (!isLoadingControllerProfile)
             {
                 ControllerSettingChanged(null, null);
             }
@@ -845,7 +751,7 @@ namespace XboxGamingBar
                 UpdateKeyboardKeyTags(buttonName, keys);
 
                 // Trigger profile save and command send
-                if (!isLoadingControllerProfile && !isSwitchingControllerProfile)
+                if (!isLoadingControllerProfile)
                 {
                     ControllerSettingChanged(keyCombo, null);
                 }
@@ -918,7 +824,7 @@ namespace XboxGamingBar
             UpdateKeyboardKeyTags(buttonName, keys);
 
             // Trigger profile save and command send
-            if (!isLoadingControllerProfile && !isSwitchingControllerProfile)
+            if (!isLoadingControllerProfile)
             {
                 ControllerSettingChanged(null, null);
             }
@@ -1321,66 +1227,10 @@ namespace XboxGamingBar
                         LegionRightTriggerEndValue.Text = $"{profile.RightTriggerEnd}%";
                 }
 
-                // Apply joystick as mouse settings
-                if (LegionJoystickAsMouseComboBox != null)
-                {
-                    // Set UI first
-                    if (LegionJoystickAsMouseComboBox.Items.Count > profile.JoystickAsMouseMode)
-                    {
-                        LegionJoystickAsMouseComboBox.SelectedIndex = profile.JoystickAsMouseMode;
-                    }
-                    // Show/hide sensitivity grid based on mode
-                    if (LegionJoystickMouseSensGrid != null)
-                        LegionJoystickMouseSensGrid.Visibility = profile.JoystickAsMouseMode > 0
-                            ? Windows.UI.Xaml.Visibility.Visible
-                            : Windows.UI.Xaml.Visibility.Collapsed;
-                    // Send value to helper (SetValue instead of SetValueSilent)
-                    legionJoystickAsMouseMode?.SetValue(profile.JoystickAsMouseMode);
-                }
-                if (LegionJoystickMouseSensSlider != null)
-                {
-                    LegionJoystickMouseSensSlider.Value = profile.JoystickMouseSens;
-                    if (LegionJoystickMouseSensValue != null)
-                        LegionJoystickMouseSensValue.Text = profile.JoystickMouseSens.ToString();
-                }
-
                 // Apply gamepad button mappings
                 gamepadButtonMappings = profile.GamepadButtonMappings?.ToDictionary(
                     kvp => kvp.Key,
                     kvp => kvp.Value.Clone()) ?? new Dictionary<string, ButtonMapping>();
-
-                // Apply Desktop Controls toggle state (with event unsubscription to prevent handler firing)
-                if (LegionDesktopControlsToggle != null)
-                {
-                    LegionDesktopControlsToggle.Toggled -= LegionDesktopControls_Toggled;
-                    try
-                    {
-                        LegionDesktopControlsToggle.IsOn = profile.DesktopControlsEnabled;
-                        // Apply/clear Desktop Controls mappings
-                        if (profile.DesktopControlsEnabled)
-                        {
-                            // Override Joystick as Mouse to Right Stick for Desktop Controls preset
-                            if (LegionJoystickAsMouseComboBox != null)
-                                LegionJoystickAsMouseComboBox.SelectedIndex = 2; // Right Stick
-                            if (LegionJoystickMouseSensGrid != null)
-                                LegionJoystickMouseSensGrid.Visibility = Windows.UI.Xaml.Visibility.Visible;
-                            // Send joystick as mouse mode to helper
-                            legionJoystickAsMouseMode?.SetValue(2);
-                            // Apply the desktop control button mappings to the controller
-                            ApplyDesktopControlMappings();
-                        }
-                        else
-                        {
-                            // Clear the desktop control button mappings from the controller
-                            // Note: JoystickAsMouseMode is preserved from profile (already applied above)
-                            ClearDesktopControlMappings();
-                        }
-                    }
-                    finally
-                    {
-                        LegionDesktopControlsToggle.Toggled += LegionDesktopControls_Toggled;
-                    }
-                }
 
                 // Apply lighting settings
                 if (LegionLightModeComboBox != null)
@@ -1426,7 +1276,7 @@ namespace XboxGamingBar
                     LegionPowerLightToggle.IsOn = profile.PowerLight;
                 }
 
-                Logger.Info($"Applied controller profile: Y1={FormatButtonMapping(profile.ButtonY1)}, Y2={FormatButtonMapping(profile.ButtonY2)}, Y3={FormatButtonMapping(profile.ButtonY3)}, M1={FormatButtonMapping(profile.ButtonM1)}, M2={FormatButtonMapping(profile.ButtonM2)}, M3={FormatButtonMapping(profile.ButtonM3)}, Vib={profile.VibrationLevel}, VibMode={profile.VibrationMode}, GyroTarget={profile.GyroTarget}, LDZ={profile.LeftStickDeadzone}, RDZ={profile.RightStickDeadzone}, GamepadMappings={profile.GamepadButtonMappings?.Count ?? 0}, DesktopControls={profile.DesktopControlsEnabled}, LightMode={profile.LightMode}");
+                Logger.Info($"Applied controller profile: Y1={FormatButtonMapping(profile.ButtonY1)}, Y2={FormatButtonMapping(profile.ButtonY2)}, Y3={FormatButtonMapping(profile.ButtonY3)}, M1={FormatButtonMapping(profile.ButtonM1)}, M2={FormatButtonMapping(profile.ButtonM2)}, M3={FormatButtonMapping(profile.ButtonM3)}, Vib={profile.VibrationLevel}, VibMode={profile.VibrationMode}, GyroTarget={profile.GyroTarget}, LDZ={profile.LeftStickDeadzone}, RDZ={profile.RightStickDeadzone}, GamepadMappings={profile.GamepadButtonMappings?.Count ?? 0}, LightMode={profile.LightMode}");
 
                 // Set timestamp BEFORE sending to prevent any queued events from causing duplicate sends
                 // Use 2 second window since HID commands take ~1.5s to complete (50ms per button × ~30 buttons)
@@ -1495,15 +1345,11 @@ namespace XboxGamingBar
                 RightTriggerStart = (int)(LegionRightTriggerStartSlider?.Value ?? 0),
                 RightTriggerEnd = (int)(LegionRightTriggerEndSlider?.Value ?? 0),
                 HairTriggers = LegionHairTriggersToggle?.IsOn ?? false,
-                // Joystick as mouse
-                JoystickAsMouseMode = LegionJoystickAsMouseComboBox?.SelectedIndex ?? 0,
-                JoystickMouseSens = (int)(LegionJoystickMouseSensSlider?.Value ?? 50),
                 // Gamepad button mappings
                 GamepadButtonMappings = gamepadButtonMappings.ToDictionary(
                     kvp => kvp.Key,
                     kvp => kvp.Value.Clone()),
                 // Desktop Controls preset
-                DesktopControlsEnabled = LegionDesktopControlsToggle?.IsOn ?? false,
                 // Lighting - preserve existing color if color picker not available
                 LightMode = LegionLightModeComboBox?.SelectedIndex ?? currentProfile.LightMode,
                 LightColorR = colorR,
@@ -1525,7 +1371,7 @@ namespace XboxGamingBar
 
         /// <summary>
         /// Debounced entry point for slider ValueChanged events (gyro sensitivity/deadzone,
-        /// stick deadzones, trigger travel, joystick-mouse sensitivity, light brightness/speed).
+        /// stick deadzones, trigger travel, light brightness/speed).
         /// Raw ValueChanged fires continuously while the thumb moves; ControllerSettingChanged
         /// does a profile-storage write plus button-mapping/lighting IPC sends on every call,
         /// so without this a drag fires dozens of writes+sends in under a second. The value
@@ -1538,7 +1384,9 @@ namespace XboxGamingBar
             // Update slider value displays immediately - only the save/send is debounced
             UpdateControllerSliderDisplays(sender);
 
-            if (isLoadingControllerProfile || isSwitchingControllerProfile || isUnloading || isApplyingHelperUpdate)
+            // Also until the first helper sync is in: the UI still shows defaults before it, and
+            // the sends below include every button.
+            if (isLoadingControllerProfile || isUnloading || isApplyingHelperUpdate || isInitialSync)
                 return;
             if ((DateTime.Now - lastProfileApplyTime).TotalMilliseconds < 2000)
                 return;
@@ -1567,19 +1415,19 @@ namespace XboxGamingBar
 
         private void ApplyControllerSettingChange(object sender)
         {
-            // Don't save during profile loading, switching, widget unloading, or helper sync
-            if (isLoadingControllerProfile || isSwitchingControllerProfile || isUnloading || isApplyingHelperUpdate)
+            // Don't send during a programmatic UI fill, widget unloading, or helper sync
+            // Also until the first helper sync is in: the UI still shows defaults before it, and
+            // the sends below include every button.
+            if (isLoadingControllerProfile || isUnloading || isApplyingHelperUpdate || isInitialSync)
                 return;
 
             // Skip if a profile was just applied (prevents duplicate sends from queued UI events)
             if ((DateTime.Now - lastProfileApplyTime).TotalMilliseconds < 2000)
                 return;
 
-            // Get current profile from UI
+            // Read the settings from the UI and send them; the helper saves them (device-wide).
             ControllerProfile profile;
-            // Save to global controller profile
             globalControllerProfile = GetCurrentControllerProfileFromUI();
-            SaveControllerProfileToStorage("Global", globalControllerProfile);
             profile = globalControllerProfile;
 
             // Send button mappings to helper
@@ -1648,33 +1496,6 @@ namespace XboxGamingBar
             catch (Exception ex)
             {
                 Logger.Error($"Error sending button mappings: {ex.Message}");
-            }
-        }
-
-        /// <summary>
-        /// Re-pushes the currently active controller profile (button mappings, controller
-        /// settings, lighting) to the helper. Called from OnPipeConnectedAsync to recover
-        /// from the cold-start race where ApplyControllerProfile fires during widget
-        /// constructor before App.IsConnected becomes true — those early sends silently
-        /// drop into a not-yet-connected pipe and the helper never learns the user's
-        /// saved button remaps / gyro / vibration / triggers settings until the next
-        /// manual interaction.
-        /// </summary>
-        internal void ResendActiveControllerProfileToHelper()
-        {
-            try
-            {
-                var profile = globalControllerProfile;
-                if (profile == null) return;
-
-                Logger.Info("Re-pushing active controller profile to helper after pipe connect (recovery from cold-start race)");
-                SendButtonMappingsToHelper(profile, force: true);
-                SendControllerSettingsToHelper(profile);
-                SendLightingToHelper(profile);
-            }
-            catch (Exception ex)
-            {
-                Logger.Warn($"ResendActiveControllerProfileToHelper failed: {ex.Message}");
             }
         }
 
@@ -1806,9 +1627,6 @@ namespace XboxGamingBar
                     LegionRightTriggerStartValue.Text = $"{(int)LegionRightTriggerStartSlider.Value}%";
                 else if (sender == LegionRightTriggerEndSlider && LegionRightTriggerEndValue != null)
                     LegionRightTriggerEndValue.Text = $"{(int)LegionRightTriggerEndSlider.Value}%";
-                // Joystick as mouse sensitivity slider
-                else if (sender == LegionJoystickMouseSensSlider && LegionJoystickMouseSensValue != null)
-                    LegionJoystickMouseSensValue.Text = ((int)LegionJoystickMouseSensSlider.Value).ToString();
             }
             catch (Exception ex)
             {

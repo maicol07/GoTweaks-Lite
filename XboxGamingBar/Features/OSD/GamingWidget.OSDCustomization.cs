@@ -43,20 +43,6 @@ namespace XboxGamingBar
 {
     public sealed partial class GamingWidget
     {
-        private void LegionFanCurveExpander_Toggled(object sender, EventArgs e)
-        {
-            isFanCurveExpanded = LegionFanCurveExpander.IsExpanded;
-            if (isFanCurveExpanded && !fanCurveGraphInitialized)
-            {
-                InitializeFanCurveGraph();
-            }
-            legionFanCurveVisible?.SetVisible(isFanCurveExpanded);
-            if (isFanCurveExpanded)
-            {
-                UpdateActiveModeLabel();
-            }
-        }
-
         private void ButtonRemappingExpander_Expanded(object sender, EventArgs e) => RefreshLegionEnhancedRemapUi();
 
         // OSD configuration for the single overlay layout - which items are enabled.
@@ -128,8 +114,6 @@ namespace XboxGamingBar
         private string osdLabelColor = "DEFAULT";  // DEFAULT = use item-specific colors, or hex color code
         private int osdProvider = 0;  // 0=RTSS, 1=AMD
         private int amdOverlayLevel = 0;  // Track AMD overlay level: 0=Off, 1-4=Level 1-4 (can't query from AMD)
-        private bool isFanCurveExpanded = false;
-        private bool fanCurveGraphInitialized = false;
 
         // Display and OSD settings
         private bool adaptiveBrightnessEnabled = false;
@@ -138,31 +122,6 @@ namespace XboxGamingBar
         private int osdOpacity = 50;  // percentage 10-100; 50% by default to protect OLED panels
         private bool isLoadingOLEDSettings = false;
         private bool isLoadingPerformanceOverlaySetting = false;
-        private readonly Windows.UI.Xaml.Shapes.Ellipse[] fanCurvePoints = new Windows.UI.Xaml.Shapes.Ellipse[10];
-        private int[] currentFanCurveValues = new int[10];
-        private int draggedPointIndex = -1;
-        private bool isDraggingPoint = false;
-
-        // Legion Go fan curve temperature thresholds (°C) - FIXED by EC at 10°C increments
-        private static readonly int[] FanCurveTemperatures = { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
-        // Minimum fan speeds - set to 0 since EC enforces its own thermal protection floor
-        // EC override floor: 0-44°C=0%, 45°C=27%, 50°C=40%, 55°C=55%, 60°C=65%, 70°C=85%, 80+°C=100%
-        private static readonly int[] FanCurveMinSpeeds = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-        // EC Override Floor points: (temperature, minimum fan %) - what the EC enforces regardless of user curve
-        private static readonly (int temp, int floor)[] ECFloorPoints = new[]
-        {
-            (10, 0), (20, 0), (30, 0), (44, 0),
-            (45, 27), (50, 40), (55, 55), (60, 65), (70, 85),
-            (80, 100), (90, 100), (100, 100)
-        };
-        // Fan curve preset definitions (values are fan % for temps 10,20,30,40,50,60,70,80,90,100°C)
-        private static readonly Dictionary<string, int[]> FanCurvePresets = new Dictionary<string, int[]>
-        {
-            { "Silent", new int[] { 0, 0, 0, 27, 30, 40, 55, 65, 80, 100 } },       // Silent (Safe)
-            { "Balanced", new int[] { 0, 0, 25, 30, 35, 45, 55, 70, 85, 100 } },    // Balanced
-            { "Performance", new int[] { 30, 35, 40, 45, 50, 60, 70, 80, 90, 100 } }, // Performance
-            { "MaxCooling", new int[] { 40, 45, 50, 55, 60, 70, 80, 90, 100, 100 } }  // Max Cooling
-        };
         private int deviceTDPMin = 4;
         private int deviceTDPMax = 35;
 

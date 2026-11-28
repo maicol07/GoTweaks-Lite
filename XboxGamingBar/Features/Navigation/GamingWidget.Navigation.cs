@@ -93,7 +93,6 @@ namespace XboxGamingBar
                 PerformanceScrollViewer.Visibility = Visibility.Collapsed;
                 GameScrollViewer.Visibility = Visibility.Collapsed;
                 LegionScrollViewer.Visibility = Visibility.Collapsed;
-                GPDScrollViewer.Visibility = Visibility.Collapsed;
                 SystemScrollViewer.Visibility = Visibility.Collapsed;
 
                 // Stop fan curve updates when leaving Legion tab (will be re-enabled if Legion is selected)
@@ -118,19 +117,17 @@ namespace XboxGamingBar
                     case "Game":
                         GameScrollViewer.Visibility = Visibility.Visible;
                         GameScrollViewer.ChangeView(null, 0, null, true);
+                        // Setting changes are saved by the helper without telling this tab: re-read it.
+                        UpdateProfileDisplay();
                         break;
                     case "Legion":
                         LegionScrollViewer.Visibility = Visibility.Visible;
                         LegionScrollViewer.ChangeView(null, 0, null, true);
                         // Update fan curve visibility when switching to Legion tab
-                        legionFanCurveVisible?.SetVisible(isFanCurveExpanded);
+                        legionFanCurveVisible?.SetVisible(true); // keeps the fan RPM / temperature readout live
                         // Force remap UI refresh when Legion tab becomes active.
                         RefreshLegionEnhancedRemapUi();
                         _ = UpdateDAServiceAsync(null);
-                        break;
-                    case "GPD":
-                        GPDScrollViewer.Visibility = Visibility.Visible;
-                        GPDScrollViewer.ChangeView(null, 0, null, true);
                         break;
                     case "System":
                         SystemScrollViewer.Visibility = Visibility.Visible;
@@ -200,8 +197,13 @@ namespace XboxGamingBar
                     // Mark as handled immediately to prevent default XY navigation
                     e.Handled = true;
 
-                    // Use TryMoveFocus to move to the first focusable element downward
-                    FocusManager.TryMoveFocus(FocusNavigationDirection.Down);
+                    // Use TryMoveFocus to move to the first focusable element downward. Tabs on the
+                    // far right can have nothing focusable straight below them (e.g. the Quick tab
+                    // dial), so fall back to the tab's first control (1.9.9b).
+                    if (!FocusManager.TryMoveFocus(FocusNavigationDirection.Down))
+                    {
+                        FocusFirstControlInActiveTab();
+                    }
                 }
             }
         }
@@ -248,7 +250,6 @@ namespace XboxGamingBar
             if (PerformanceNavItem.FocusState != FocusState.Unfocused) return true;
             if (ProfilesNavItem.FocusState != FocusState.Unfocused) return true;
             if (LegionNavItem.FocusState != FocusState.Unfocused) return true;
-            if (GPDNavItem.FocusState != FocusState.Unfocused) return true;
             if (SystemNavItem.FocusState != FocusState.Unfocused) return true;
 
             // Fallback: walk visual tree for other nav-related elements
@@ -305,7 +306,6 @@ namespace XboxGamingBar
                 case "Performance": return PerformanceScrollViewer;
                 case "Game": return GameScrollViewer;
                 case "Legion": return LegionScrollViewer;
-                case "GPD": return GPDScrollViewer;
                 case "System": return SystemScrollViewer;
                 default: return null;
             }

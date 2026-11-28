@@ -41,9 +41,15 @@ https://claude.ai/artifact/3dj9prEoPe1GUJkUEcDcn5
 - Quick tiles: built in code (marquee, edit mode, combo binding); on/off tiles
   fill with the accent, multi-value tiles tint icon + bar with the severity
   color, action tiles have no bar (`ApplyTileFillVisual`).
-- Quick metrics: one cell per component (Battery, CPU, GPU, Memory), on by
+- Quick metrics: one cell per component (Battery, CPU, GPU, RAM; SoC temperature and TDP
+  go in the CPU cell, since five cells do not fit 464 px), on by
   default; VRAM is the helper's `vramUsed` (MB, LibreHardwareMonitor
   `GPUMemoryUsed`).
+- Upstream 2.0 (1.9.9a-1.9.9d "Handheld Console" refresh) is not used: no Quick tab power card,
+  no TDP / Windows power mode buttons (the Segmented controls stay). Taken from it: FPS limit
+  presets (`FPSLimitPresetGrid`, plain buttons that set `FPSLimitSlider`) and the Profiles tab
+  quick buttons (`ProfileQuickButtonsGrid`, each runs its tile action), both painted by
+  `PaintSegmentButton` in `GamingWidget.QuickPowerBoxes.cs`.
 - Notices use WinUI `InfoBar`.
 - Localization: `Strings/en-US` and `Strings/it-IT` `Resources.resw`.
   XAML text uses `x:Uid` (resource names are case-insensitive); code strings use

@@ -14,7 +14,7 @@ dotnet run --project Tests/Shared.Tests
 | --- | --- |
 | Visual Studio MSBuild | UWP XAML, .NET Native and Desktop Bridge packaging targets |
 | Windows SDK | 10.0.26100.0 for the widget and package projects. Shared also resolves this SDK's `UnionMetadata\10.0.26100.0\Windows.winmd`. |
-| .NET Framework | 4.8 developer tools and targeting pack for the helper |
+| .NET SDK (helper) | 10.0; since upstream 2.0 the helper is an SDK-style `net10.0-windows10.0.26100.0` win-x64 self-contained project (before: .NET Framework 4.8 with `packages.config`) |
 | .NET SDK | 10.0 for tests targeting `net10.0-windows10.0.26100.0` |
 | Widget NuGet packages | Xbox Game Bar 7.3.2506120, UWP 6.2.9, Microsoft.UI.Xaml 2.8.7 |
 

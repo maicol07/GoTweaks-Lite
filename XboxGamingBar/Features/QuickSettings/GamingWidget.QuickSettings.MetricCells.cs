@@ -15,8 +15,9 @@ namespace XboxGamingBar
         // Quick metrics are shown as one cell per component. The selected metrics (and their
         // order, from the existing selection/reorder UI) decide which cells appear: the first
         // selected metric of a component is the cell's big value, the others go on the
-        // secondary line.
-        private enum MetricGroup { Battery, CPU, GPU, SoC, Memory }
+        // secondary line. SoC temperature and TDP sit in the CPU cell: four cells leave room
+        // for the secondary line at the widget's width.
+        private enum MetricGroup { Battery, CPU, GPU, Memory }
 
         private static readonly Dictionary<MetricType, MetricGroup> metricGroups = new Dictionary<MetricType, MetricGroup>
         {
@@ -25,8 +26,8 @@ namespace XboxGamingBar
             { MetricType.TimeRemaining, MetricGroup.Battery },
             { MetricType.CPUUsage, MetricGroup.CPU },
             { MetricType.GPUUsage, MetricGroup.GPU },
-            { MetricType.SoCTemp, MetricGroup.SoC },
-            { MetricType.TDP, MetricGroup.SoC },
+            { MetricType.SoCTemp, MetricGroup.CPU },
+            { MetricType.TDP, MetricGroup.CPU },
             { MetricType.MemoryUsage, MetricGroup.Memory },
             { MetricType.VRAMUsage, MetricGroup.Memory },
         };
@@ -36,8 +37,7 @@ namespace XboxGamingBar
             { MetricGroup.Battery, ("Battery", "") },
             { MetricGroup.CPU, ("CPU", ((char)0xEEA1).ToString()) },
             { MetricGroup.GPU, ("GPU", ((char)0xE964).ToString()) },
-            { MetricGroup.SoC, ("SoC", "") },
-            { MetricGroup.Memory, ("Memory", ((char)0xEEA0).ToString()) },
+            { MetricGroup.Memory, ("RAM", ((char)0xEEA0).ToString()) },
         };
 
         private class MetricCell
@@ -84,12 +84,12 @@ namespace XboxGamingBar
                 headerRow.Children.Add(cell.Icon);
                 headerRow.Children.Add(new TextBlock { Text = LocalizedString("Metric_" + cell.Group, header.Label), FontSize = 12, Foreground = captionBrush, VerticalAlignment = VerticalAlignment.Center });
 
-                cell.Primary = new TextBlock { Text = "--", FontSize = 16, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Colors.White), Margin = new Thickness(0, 2, 0, 0) };
+                cell.Primary = new TextBlock { Text = "--", FontSize = 16, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Colors.White), Margin = new Thickness(0, 2, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
                 Typography.SetNumeralAlignment(cell.Primary, FontNumeralAlignment.Tabular);
                 cell.Secondary = new TextBlock { FontSize = 12, Foreground = captionBrush, TextTrimming = TextTrimming.CharacterEllipsis };
                 cell.Level = new ProgressBar { Minimum = 0, Maximum = 100, Height = 3, MinHeight = 3, Margin = new Thickness(0, 5, 0, 0) };
 
-                var panel = new StackPanel { Padding = new Thickness(12, 2, 12, 2) };
+                var panel = new StackPanel { Padding = new Thickness(8, 2, 8, 2) };
                 panel.Children.Add(headerRow);
                 panel.Children.Add(cell.Primary);
                 panel.Children.Add(cell.Secondary);
@@ -156,7 +156,7 @@ namespace XboxGamingBar
                     if (v == 3) return LocalizedString("Metric_TDP_Performance", "Perf");
                     return currentMetricsData.TryGetValue("tdp", out v) && v > 0 ? $"{v:F0} W" : "-- W";
                 case MetricType.MemoryUsage:
-                    return currentMetricsData.TryGetValue("memoryUsage", out v) && v >= 0 ? $"RAM {v:F0}%" : "RAM --%";
+                    return currentMetricsData.TryGetValue("memoryUsage", out v) && v >= 0 ? $"{v:F0}%" : "--%";
                 case MetricType.VRAMUsage:
                     return currentMetricsData.TryGetValue("vramUsed", out v) && v >= 0 ? $"VRAM {v / 1024:F1} GB" : "VRAM --";
                 case MetricType.TimeRemaining:

@@ -139,12 +139,6 @@ namespace XboxGamingBar
                             case "LegionVibrationMode":
                                 CycleLegionVibrationMode();
                                 break;
-                            case "LegionDesktopControls":
-                                ToggleLegionDesktopControls();
-                                break;
-                            case "LegionChargeLimit":
-                                ToggleLegionChargeLimit();
-                                break;
                             // Action tiles
                             case "ActionTaskManager":
                                 LaunchTaskManager();
@@ -217,26 +211,7 @@ namespace XboxGamingBar
                     default: nextMode = 2; break;
                 }
 
-                // For Legion devices, update the Legion property
-                if (isLegion && legionPerformanceMode != null)
-                {
-                    legionPerformanceMode.SetValue(nextMode);
-                }
-
-                // Update TDPModeComboBox
-                int nextIndex = Array.IndexOf(modeValues, nextMode);
-                if (nextIndex >= 0 && TDPModeComboBox != null)
-                {
-                    isUserInitiatedTDPModeChange = true;
-                    TDPModeComboBox.SelectedIndex = nextIndex;
-                    isUserInitiatedTDPModeChange = false;
-                }
-
-                // If switching to Custom mode on Legion, schedule TDP reapply
-                if (isLegion && nextMode == 255)
-                {
-                    ScheduleQsTdpReapply();
-                }
+                ApplyTdpModeFromQuickSettings(nextMode);
 
                 Logger.Info($"TDP Mode cycled from {currentMode} to {nextMode} (isLegion={isLegion})");
             }
@@ -304,9 +279,7 @@ namespace XboxGamingBar
             if (perGameProfile != null && runningGame != null && runningGame.Value.IsValid())
             {
                 bool newValue = !perGameProfile.Value;
-                isUserInitiatedProfileToggle = true; // Flag this as user-initiated
                 perGameProfile.SetValue(newValue);
-                isUserInitiatedProfileToggle = false;
                 Logger.Info($"Per-game profile toggled to {newValue}");
             }
             else
@@ -528,11 +501,6 @@ namespace XboxGamingBar
                 Logger.Info($"Power Mode cycled to {OSPowerModeNames[nextMode]}");
 
                 // Save the change to profile
-                if (!isInitialSync && !isApplyingHelperUpdate && !isLoadingProfile && SaveOSPowerMode)
-                {
-                    Logger.Info($"Saving OS Power Mode change to profile: {currentProfileName}");
-                    SaveCurrentSettingsToProfile(currentProfileName);
-                }
             }
         }
 
@@ -552,30 +520,13 @@ namespace XboxGamingBar
                 }
                 cpuEPP.SetValue(nextValue);
 
-                // Update slider to match (SaveCurrentSettingsToProfile reads from it)
+                // Update slider to match (the helper saves the value in the active profile)
                 if (CPUEPPSlider != null)
                 {
                     CPUEPPSlider.Value = nextValue;
                 }
 
                 Logger.Info($"EPP cycled from {currentValue} to {nextValue}");
-
-                // Save the change to profile
-                // Use direct save to bypass isApplyingHelperUpdate check - this is a user-initiated action
-                if (!isInitialSync && !isLoadingProfile && SaveCPUEPP && !string.IsNullOrEmpty(currentProfileName))
-                {
-                    try
-                    {
-                        var profile = GetProfile(currentProfileName);
-                        profile.CPUEPP = nextValue;
-                        SaveProfileToStorage(currentProfileName, profile);
-                        Logger.Info($"Saved EPP {nextValue} to profile: {currentProfileName}");
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.Error($"Failed to save EPP to profile: {ex.Message}");
-                    }
-                }
             }
         }
 
@@ -611,9 +562,8 @@ namespace XboxGamingBar
                     Logger.Info("AMD Overlay toggled OFF");
                 }
                 UpdateQuickSettingsTileStates();
-                // RTSS changes reach the profile via PerformanceOverlaySlider_ValueChanged; the
-                // AMD overlay doesn't use that slider.
-                SyncOverlayStateToProfile(amdOverlayLevel > 0);
+                // Refresh the Profiles tab (the AMD overlay itself is not stored in profiles).
+                UpdateProfileDisplay();
             }
             else // RTSS
             {
@@ -693,10 +643,6 @@ namespace XboxGamingBar
             }
 
             // Save to profile if FPS Limit saving is enabled
-            if (SaveFPSLimit && !isLoadingProfile && !isSwitchingProfile)
-            {
-                SaveCurrentSettingsToProfile(currentProfileName);
-            }
         }
 
         /// <summary>
@@ -747,10 +693,6 @@ namespace XboxGamingBar
             }
 
             // Save to profile if FPS Limit saving is enabled
-            if (SaveFPSLimit && !isLoadingProfile && !isSwitchingProfile)
-            {
-                SaveCurrentSettingsToProfile(currentProfileName);
-            }
         }
 
         /// <summary>
@@ -798,10 +740,6 @@ namespace XboxGamingBar
                 Logger.Info($"FPS Limit changed (debounced): {fpsLimitPendingValue}");
 
                 // Save to profile if FPS Limit saving is enabled
-                if (SaveFPSLimit && !isLoadingProfile && !isSwitchingProfile)
-                {
-                    SaveCurrentSettingsToProfile(currentProfileName);
-                }
             }
         }
 
@@ -933,32 +871,6 @@ namespace XboxGamingBar
                 int nextMode = (currentMode % 5) + 1; // 1-5: FPS, Racing, AVG, SPG, RPG
                 legionVibrationMode.SetValue(nextMode);
                 Logger.Info($"Legion Vibration mode cycled from {currentMode} to {nextMode}");
-            }
-        }
-
-        private void ToggleLegionDesktopControls()
-        {
-            if (legionGoDetected?.Value == true && LegionDesktopControlsToggle != null)
-            {
-                bool newValue = !LegionDesktopControlsToggle.IsOn;
-                LegionDesktopControlsToggle.IsOn = newValue;
-                // The Toggled event handler will apply the mappings
-                Logger.Info($"Legion Desktop Controls toggled to {newValue}");
-            }
-        }
-
-        private void ToggleLegionChargeLimit()
-        {
-            if (legionGoDetected?.Value == true && legionChargeLimit != null)
-            {
-                bool newValue = !legionChargeLimit.Value;
-                legionChargeLimit.SetValue(newValue);
-                // Also update the toggle in Legion tab if it exists
-                if (LegionChargeLimitToggle != null)
-                {
-                    LegionChargeLimitToggle.IsOn = newValue;
-                }
-                Logger.Info($"Legion Charge Limit toggled to {(newValue ? "80%" : "Off")}");
             }
         }
 

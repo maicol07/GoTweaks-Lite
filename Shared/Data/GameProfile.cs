@@ -19,7 +19,8 @@ namespace Shared.Data
         /// Lock object for thread-safe cache and file operations.
         /// Prevents race conditions during profile switching.
         /// </summary>
-        private static readonly object ProfileLock = new object();
+        // Guards the shared profile cache; public so readers can take a consistent snapshot.
+        public static readonly object ProfileLock = new object();
 
         [XmlElement("GameId")]
         public GameId GameId;
@@ -42,7 +43,8 @@ namespace Shared.Data
             {
                 if (IsGlobalProfile)
                 {
-                    Logger.Warn("Can't change \"Use\" property of global profile.");
+                    // XmlSerializer sets Use on every load of global.xml: a no-op, not a fault.
+                    Logger.Debug("Can't change \"Use\" property of global profile.");
                     return;
                 }
 

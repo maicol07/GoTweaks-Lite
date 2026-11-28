@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -90,8 +90,6 @@
     <Compile Include="Converter\RadeonBoostResolutionStringConverter.cs" />
     <Compile Include="Converter\SharpnessPercentStringConverter.cs" />
     <Compile Include="Data\Profile\DeleteGameProfileProperty.cs" />
-    <Compile Include="Data\Profile\ProfileMatchByExeProperty.cs" />
-    <Compile Include="Data\Profile\ProfileGamesOnlyProperty.cs" />
     <Compile Include="Data\PowerButtonActionProperty.cs" />
     <Compile Include="Data\IntTagComboProperty.cs" />
     <Compile Include="Data\CPUBoostProperty.cs" />
@@ -107,19 +105,6 @@
     <Compile Include="Data\LosslessScaling\LosslessScalingRunningProperty.cs" />
     <Compile Include="Data\LosslessScaling\LosslessScalingEnabledProperty.cs" />
     <Compile Include="Data\Legion\LegionGoDetectedProperty.cs" />
-    <Compile Include="Data\GPD\GPDDetectedProperty.cs" />
-    <Compile Include="Data\GPD\GPDWin5ConnectedProperty.cs" />
-    <Compile Include="Data\GPD\GPDDeviceNameProperty.cs" />
-    <Compile Include="Data\GPD\GPDSupportsFanControlProperty.cs" />
-    <Compile Include="Data\GPD\GPDFanSpeedProperty.cs" />
-    <Compile Include="Data\GPD\GPDFanRPMProperty.cs" />
-    <Compile Include="Data\GPD\GPDFanModeProperty.cs" />
-    <Compile Include="Data\GPD\GPDFanCurveProperty.cs" />
-    <Compile Include="Data\GPD\GPDButtonProperty.cs" />
-    <Compile Include="Data\GPD\GPDRestoreDefaultsProperty.cs" />
-    <Compile Include="Data\GPD\GPDApplyMappingsProperty.cs" />
-    <Compile Include="Data\GPD\GPDButtonL4Property.cs" />
-    <Compile Include="Data\GPD\GPDButtonR4Property.cs" />
     <Compile Include="Data\Legion\LegionTouchpadEnabledProperty.cs" />
     <Compile Include="Data\Legion\LegionLightModeProperty.cs" />
     <Compile Include="Data\Legion\LegionLightColorProperty.cs" />
@@ -132,8 +117,6 @@
     <Compile Include="Data\Legion\LegionGyroEnabledProperty.cs" />
     <Compile Include="Data\Legion\LegionVibrationProperty.cs" />
     <Compile Include="Data\Legion\LegionPowerLightProperty.cs" />
-    <Compile Include="Data\Legion\LegionChargeLimitProperty.cs" />
-    <Compile Include="Data\Legion\GameBarFirstSlotProperty.cs" />
     <Compile Include="Data\Legion\LegionButtonY1Property.cs" />
     <Compile Include="Data\Legion\LegionButtonY2Property.cs" />
     <Compile Include="Data\Legion\LegionButtonY3Property.cs" />
@@ -142,7 +125,6 @@
     <Compile Include="Data\Legion\LegionButtonM3Property.cs" />
     <Compile Include="Data\Legion\LegionButtonDesktopProperty.cs" />
     <Compile Include="Data\Legion\LegionButtonPageProperty.cs" />
-    <Compile Include="Data\Legion\LegionDesktopControlsProperty.cs" />
     <Compile Include="Data\Legion\LegionVibrationModeProperty.cs" />
     <Compile Include="Data\Legion\LegionGyroTargetProperty.cs" />
     <Compile Include="Data\Legion\LegionGyroSensitivityXProperty.cs" />
@@ -161,8 +143,6 @@
     <Compile Include="Data\Legion\LegionRightTriggerEndProperty.cs" />
     <Compile Include="Data\Legion\LegionHairTriggersProperty.cs" />
     <Compile Include="Data\Legion\LegionTouchpadVibrationProperty.cs" />
-    <Compile Include="Data\Legion\LegionJoystickAsMouseModeProperty.cs" />
-    <Compile Include="Data\Legion\LegionJoystickMouseSensProperty.cs" />
     <Compile Include="Data\Legion\LegionGamepadMappingProperty.cs" />
     <Compile Include="Data\Controller\ControllerBatteryLeftProperty.cs" />
     <Compile Include="Data\Controller\ControllerBatteryRightProperty.cs" />
@@ -236,10 +216,19 @@
     <Compile Include="Features\Performance\GamingWidget.CPUState.cs">
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Features\Profile\GamingWidget.ProfileDeletion.cs">
+    <Compile Include="Features\Lifecycle\GamingWidget.Lifecycle.cs">
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Features\Lifecycle\GamingWidget.Lifecycle.cs">
+    <Compile Include="Features\Controller\GamingWidget.ControllerHelperSync.cs">
+      <DependentUpon>GamingWidget.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Features\QuickSettings\GamingWidget.QuickPowerBoxes.cs">
+      <DependentUpon>GamingWidget.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Features\Profile\GamingWidget.ProfileList.cs">
+      <DependentUpon>GamingWidget.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Features\Profile\GamingWidget.ProfileMigration.cs">
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
     <Compile Include="Features\Hotkeys\GamingWidget.HotkeyInit.cs">
@@ -251,31 +240,7 @@
     <Compile Include="Features\Lifecycle\GamingWidget.WidgetStyle.cs">
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Features\Profile\GamingWidget.ProfileManagement.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Features\Profile\GamingWidget.ProfileSettingsSubscription.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Features\Profile\GamingWidget.ProfileSwitching.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Features\Profile\GamingWidget.ProfileStorage.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Features\Profile\GamingWidget.ProfileDisplay.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Features\Profile\GamingWidget.ProfileCards.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Features\Profile\GamingWidget.ProfileCustomization.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Features\Performance\GamingWidget.PerformanceOverlay.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Features\Performance\GamingWidget.PowerSource.cs">
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
     <Compile Include="Features\Performance\GamingWidget.PowerSourceEvents.cs">
@@ -320,9 +285,6 @@
     <Compile Include="Features\Controller\GamingWidget.TriggerTravel.cs">
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Features\Controller\GamingWidget.DesktopControlsPreset.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Features\Controller\GamingWidget.NintendoLayoutPreset.cs">
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
@@ -330,9 +292,6 @@
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
     <Compile Include="Data\Legion\LegionControllerModeProperty.cs" />
-    <Compile Include="Features\Devices\GamingWidget.GpdFanCurve.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Features\Hotkeys\GamingWidget.KeyDropdowns.cs">
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
@@ -352,12 +311,6 @@
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
     <Compile Include="Features\Performance\GamingWidget.AutoTDP.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Features\Devices\GamingWidget.GpdTabCallbacks.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Features\Devices\GamingWidget.GpdTabEventHandlers.cs">
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
     <Compile Include="Features\Controller\GamingWidget.GamepadButtonRemapping.cs">
@@ -382,9 +335,6 @@
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
     <Compile Include="Features\GoTweaksUpdate\GamingWidget.GoTweaksUpdate.cs">
-      <DependentUpon>GamingWidget.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Features\Hotkeys\GamingWidget.HotkeyEventHandlers.cs">
       <DependentUpon>GamingWidget.xaml</DependentUpon>
     </Compile>
     <Compile Include="Features\Hotkeys\GamingWidget.HotkeysUIHandlers.cs">

@@ -113,13 +113,6 @@
   <data name="PerformanceOverlayPresetComboBox.Header" xml:space="preserve"><value>Preset overlay (RTSS)</value></data>
   <data name="PowerSourceProfileScopeText.Text" xml:space="preserve"><value>Ambito: profili globali. Divisione AC/DC: disattivata. Attiva il profilo per gioco per impostarlo per ogni gioco.</value></data>
   <data name="PrepareForUninstallButton.Content" xml:space="preserve"><value>Prepara disinstallazione</value></data>
-  <data name="ProfileSaveCPUBoostCheckBox.Content" xml:space="preserve"><value>CPU Boost</value></data>
-  <data name="ProfileSaveCPUEPPCheckBox.Content" xml:space="preserve"><value>CPU EPP</value></data>
-  <data name="ProfileSaveCPUStateCheckBox.Content" xml:space="preserve"><value>Stato CPU</value></data>
-  <data name="ProfileSaveFPSLimitCheckBox.Content" xml:space="preserve"><value>Limite FPS</value></data>
-  <data name="ProfileSaveOSPowerModeCheckBox.Content" xml:space="preserve"><value>Alimentazione Windows</value></data>
-  <data name="ProfileSaveOverlayLevelCheckBox.Content" xml:space="preserve"><value>Livello overlay</value></data>
-  <data name="ProfileSaveTDPCheckBox.Content" xml:space="preserve"><value>Limite TDP</value></data>
   <data name="ProfilesNavItem.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Profili</value></data>
   <data name="QuickDriverUpdatesTitleText.Text" xml:space="preserve"><value>Aggiornamenti driver disponibili</value></data>
   <data name="QuickGoTweaksSubtitleText.Text" xml:space="preserve"><value>Tocca per installare</value></data>
@@ -471,7 +464,7 @@
   <data name="S_Screenshot.Content" xml:space="preserve"><value>Screenshot</value></data>
   <data name="S_Scroll.Text" xml:space="preserve"><value>Scorrimento:</value></data>
   <data name="S_ScrollClick.Text" xml:space="preserve"><value>Clic rotella:</value></data>
-  <data name="S_SelectMetricsGroupedIntoBattery.Text" xml:space="preserve"><value>Scegli le metriche (raggruppate in celle Batteria, CPU, GPU, SoC e Memoria)</value></data>
+  <data name="S_SelectMetricsGroupedIntoBattery.Text" xml:space="preserve"><value>Scegli le metriche (raggruppate in celle Batteria, CPU, GPU e RAM; temperatura SoC e TDP vanno nella cella CPU)</value></data>
   <data name="S_SendToJoystick.Text" xml:space="preserve"><value>Invia al joystick</value></data>
   <data name="S_SendToJoystick_2.Description" xml:space="preserve"><value>Lo stick emulato che riceve il contributo del giroscopio.</value></data>
   <data name="S_SendToJoystick_2.Header" xml:space="preserve"><value>Invia al joystick</value></data>
@@ -628,8 +621,7 @@
   <data name="Metric_Battery" xml:space="preserve"><value>Batteria</value></data>
   <data name="Metric_CPU" xml:space="preserve"><value>CPU</value></data>
   <data name="Metric_GPU" xml:space="preserve"><value>GPU</value></data>
-  <data name="Metric_Memory" xml:space="preserve"><value>Memoria</value></data>
-  <data name="Metric_SoC" xml:space="preserve"><value>SoC</value></data>
+  <data name="Metric_Memory" xml:space="preserve"><value>RAM</value></data>
   <data name="Metric_TDP_Quiet" xml:space="preserve"><value>Silenzioso</value></data>
   <data name="Metric_TDP_Balanced" xml:space="preserve"><value>Bilanciato</value></data>
   <data name="Metric_TDP_Performance" xml:space="preserve"><value>Prestazioni</value></data>
@@ -771,4 +763,57 @@ Tocca un altro riquadro per scambiarli, o tocca di nuovo per mostrarlo o nascond
   <data name="S_UseHibernateInsteadOfSleep_Bar.Title" xml:space="preserve"><value>Meglio l'ibernazione della sospensione</value></data>
   <data name="S_UseHibernateInsteadOfSleep_Bar.Message" xml:space="preserve"><value>La sospensione predefinita di Windows (Modern Standby) a volte scarica la batteria per i risvegli in background o non riprende correttamente. L'ibernazione salva la sessione su disco e spegne completamente, più simile alla sospensione di SteamOS e in genere più affidabile, al costo di una ripresa un po' più lenta. Il consiglio è impostare su Iberna il tasto di accensione e il timer di ibernazione qui sopra (e disattivare il timer di sospensione di Windows).</value></data>
   <data name="S_SameSwitchAsLegionSpace_Bar.Message" xml:space="preserve"><value>Stesso interruttore di Legion Space. I controller si riconnettono per qualche secondo e in D-Input l'interfaccia Xbox / Game Bar potrebbe non rispondere: usa il touchscreen per tornare indietro.</value></data>
+  <data name="S_FanCard.Header" xml:space="preserve"><value>Ventola</value></data>
+  <data name="ResetAllSettingsButton.Content" xml:space="preserve"><value>Ripristina tutte le impostazioni</value></data>
+  <data name="S_ProfileQuickSettings.Header" xml:space="preserve"><value>Impostazioni rapide</value></data>
+  <data name="S_ProfileQuickSettings.Description" xml:space="preserve"><value>Tocca un'impostazione per cambiarla.</value></data>
+  <data name="S_ProfileQuickTdp.Text" xml:space="preserve"><value>TDP</value></data>
+  <data name="S_ProfileQuickAutoTdp.Text" xml:space="preserve"><value>AutoTDP</value></data>
+  <data name="S_ProfileQuickFps.Text" xml:space="preserve"><value>Limite FPS</value></data>
+  <data name="S_ProfileQuickOverlay.Text" xml:space="preserve"><value>Overlay</value></data>
+  <data name="S_ProfileQuickPowerMode.Text" xml:space="preserve"><value>Alimentazione</value></data>
+  <data name="S_ProfileQuickCpuBoost.Text" xml:space="preserve"><value>CPU boost</value></data>
+  <data name="Prof_NoGameProfiles" xml:space="preserve"><value>Nessun profilo di gioco salvato. Attiva il profilo per gioco mentre un gioco è in esecuzione per crearne uno.</value></data>
+  <data name="Prof_TurnedOff" xml:space="preserve"><value>Disattivato (usa il Globale)</value></data>
+  <data name="Prof_OneProfile" xml:space="preserve"><value>1 profilo</value></data>
+  <data name="Prof_NProfiles" xml:space="preserve"><value>{0} profili</value></data>
+  <data name="Prof_RowTdpMode" xml:space="preserve"><value>Modalità TDP</value></data>
+  <data name="Prof_RowCpuState" xml:space="preserve"><value>Stato CPU</value></data>
+  <data name="Prof_RowFpsLimit" xml:space="preserve"><value>Limite FPS</value></data>
+  <data name="Prof_RowPowerMode" xml:space="preserve"><value>Alimentazione</value></data>
+  <data name="Prof_PowerEfficiency" xml:space="preserve"><value>Efficienza</value></data>
+  <data name="Prof_PowerBalanced" xml:space="preserve"><value>Bilanciato</value></data>
+  <data name="Prof_PowerPerformance" xml:space="preserve"><value>Prestazioni</value></data>
+  <data name="Prof_Unchanged" xml:space="preserve"><value>Invariato</value></data>
+  <data name="Prof_ModeQuiet" xml:space="preserve"><value>Silenzioso</value></data>
+  <data name="Prof_ModePerformance" xml:space="preserve"><value>Prestazioni</value></data>
+  <data name="Prof_ModeCustom" xml:space="preserve"><value>Personalizzato</value></data>
+  <data name="Prof_ModeBalanced" xml:space="preserve"><value>Bilanciato</value></data>
+  <data name="Prof_AutoFps" xml:space="preserve"><value>Auto {0} FPS</value></data>
+  <data name="Prof_Auto" xml:space="preserve"><value>Auto</value></data>
+  <data name="Prof_CustomWatts" xml:space="preserve"><value>Pers. {0} W</value></data>
+  <data name="Reset_Title" xml:space="preserve"><value>Ripristina tutte le impostazioni</value></data>
+  <data name="Reset_Everything" xml:space="preserve"><value>Ripristina tutto</value></data>
+  <data name="Reset_KeepGameProfiles" xml:space="preserve"><value>Mantieni i profili dei giochi</value></data>
+  <data name="Reset_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="Reset_Confirm" xml:space="preserve"><value>Questo riporta le impostazioni di GoTweaks a quelle di una nuova installazione:
+
+• Ogni impostazione di GoTweaks torna al valore predefinito, compresi il profilo Globale, la disposizione di Impostazioni rapide e overlay e le scorciatoie
+• Il controller torna ai pulsanti, zone morte, grilletti, vibrazione e luci predefiniti
+• I profili dei giochi vengono eliminati, a meno che tu non scelga "Mantieni i profili dei giochi"
+• Le impostazioni di Windows (tasto di accensione, timeout di schermo e sospensione, touchscreen...) restano come sono
+
+Prima viene salvato un backup sul Desktop. "Importa tutti i dati" lo ripristina.
+
+Alla fine GoTweaks si chiude; riaprilo da Game Bar.</value></data>
+  <data name="Reset_HelperNotRunning" xml:space="preserve"><value>L'helper di GoTweaks non è in esecuzione, quindi non è stato ripristinato nulla. Riprova quando è partito.</value></data>
+  <data name="Reset_InProgress" xml:space="preserve"><value>Ripristino...</value></data>
+  <data name="Reset_Failed" xml:space="preserve"><value>Non è stato ripristinato nulla.
+
+</value></data>
+  <data name="Reset_NoAnswer" xml:space="preserve"><value>L'helper non ha risposto.</value></data>
+  <data name="Reset_Done" xml:space="preserve"><value>GoTweaks è stato ripristinato. Le impostazioni precedenti sono state salvate in:
+{0}
+
+GoTweaks ora si chiude. Riaprilo da Game Bar tra qualche secondo, quando l'helper è ripartito.</value></data>
 </root>

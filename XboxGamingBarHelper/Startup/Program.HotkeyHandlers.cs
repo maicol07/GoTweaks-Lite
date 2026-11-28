@@ -19,7 +19,6 @@ using Windows.System;
 using Windows.UI.Input.Preview.Injection;
 using XboxGamingBarHelper.AMD;
 using XboxGamingBarHelper.Core;
-using XboxGamingBarHelper.Devices.Libraries.GPD;
 using XboxGamingBarHelper.Devices.Libraries.Legion;
 using XboxGamingBarHelper.LosslessScaling;
 using XboxGamingBarHelper.OnScreenDisplay;
@@ -46,20 +45,8 @@ namespace XboxGamingBarHelper
             {
                 hotkeyManager = new HotkeyManager();
 
-                // Register Ctrl+Shift+D for Desktop Controls toggle
-                int hotkeyId = hotkeyManager.RegisterHotkey(
-                    HotkeyManager.MOD_CONTROL | HotkeyManager.MOD_SHIFT,
-                    HotkeyManager.VK_D,
-                    ToggleDesktopControls);
-
-                if (hotkeyId > 0)
-                {
-                    Logger.Info("Registered global hotkey Ctrl+Shift+D for Desktop Controls toggle");
-                }
-                else
-                {
-                    Logger.Warn("Failed to register Ctrl+Shift+D hotkey - may be in use by another application");
-                }
+                // No global keyboard hotkeys are registered any more (Ctrl+Shift+D toggled the
+                // Desktop Controls preset, removed in 1.9.7c). The manager stays for future use.
             }
             catch (Exception ex)
             {
@@ -225,6 +212,17 @@ namespace XboxGamingBarHelper
         /// </summary>
         private static void OnLegionButtonEdgeForHotkeys(object sender, Labs.LegionButtonEdgeEventArgs e)
         {
+            // Standard buttons: feed the View/Menu combos straight from the controller's HID
+            // reports (1.9.8c), so they don't depend on XInput seeing the controller.
+            ushort standardBit = LegionButtonToXInputBit(e.Button);
+            if (standardBit != 0)
+            {
+                if (e.Pressed) _legionStandardBits |= standardBit;
+                else _legionStandardBits &= (ushort)~standardBit;
+                controllerHotkeyMonitor?.SetHidButtons(_legionStandardBits);
+                return;
+            }
+
             uint bit = LegionButtonToComboBit(e.Button);
             if (bit == 0) return;
             if (e.Pressed) _legionExtraBits |= bit;
@@ -233,6 +231,31 @@ namespace XboxGamingBarHelper
             // Debug-level trace of paddle edges reaching the combo bridge (kept for future
             // diagnosis; not logged at INFO to avoid noise on every paddle press).
             Logger.Debug($"ControllerHotkey: paddle {e.Button} {(e.Pressed ? "down" : "up")} -> bit=0x{bit:X}, extraBits=0x{_legionExtraBits:X}");
+        }
+
+        private static ushort _legionStandardBits = 0;
+
+        /// <summary>The XInput bit of a standard button (0 for paddles, triggers and the rest).</summary>
+        private static ushort LegionButtonToXInputBit(Labs.LegionInputButton b)
+        {
+            switch (b)
+            {
+                case Labs.LegionInputButton.A: return 0x1000;
+                case Labs.LegionInputButton.B: return 0x2000;
+                case Labs.LegionInputButton.X: return 0x4000;
+                case Labs.LegionInputButton.Y: return 0x8000;
+                case Labs.LegionInputButton.DpadUp: return 0x0001;
+                case Labs.LegionInputButton.DpadDown: return 0x0002;
+                case Labs.LegionInputButton.DpadLeft: return 0x0004;
+                case Labs.LegionInputButton.DpadRight: return 0x0008;
+                case Labs.LegionInputButton.Start: return 0x0010;  // Menu
+                case Labs.LegionInputButton.Back: return 0x0020;   // View
+                case Labs.LegionInputButton.LeftThumb: return 0x0040;
+                case Labs.LegionInputButton.RightThumb: return 0x0080;
+                case Labs.LegionInputButton.LeftShoulder: return 0x0100;
+                case Labs.LegionInputButton.RightShoulder: return 0x0200;
+                default: return 0;
+            }
         }
 
         private static uint LegionButtonToComboBit(Labs.LegionInputButton b)
@@ -418,7 +441,8 @@ namespace XboxGamingBarHelper
         }
 
         /// <summary>
-        /// Toggles OSD visibility by cycling through OSD levels (0=Off, 1, 2, 3)
+        /// Turns the overlay on or off (it has been on/off only since 1.9.7; this used to cycle
+        /// the old levels 0-3, so one press could leave it on at another level).
         /// </summary>
         private static void ToggleOSD()
         {
@@ -430,9 +454,8 @@ namespace XboxGamingBarHelper
                     return;
                 }
 
-                // Cycle through levels: 0 -> 1 -> 2 -> 3 -> 0
                 int currentLevel = onScreenDisplay.Value;
-                int newLevel = (currentLevel + 1) % 4;  // 0, 1, 2, 3, then back to 0
+                int newLevel = currentLevel > 0 ? 0 : 1;
 
                 onScreenDisplay.SetValue(newLevel);
                 Logger.Info($"ToggleOSD: OSD level changed from {currentLevel} to {newLevel}");
@@ -489,6 +512,7 @@ namespace XboxGamingBarHelper
                 Logger.Info($"Controller hotkey config applied - View+ABXY: A={controllerHotkeyMonitor.ViewAEnabled}, B={controllerHotkeyMonitor.ViewBEnabled}, X={controllerHotkeyMonitor.ViewXEnabled}, Y={controllerHotkeyMonitor.ViewYEnabled}");
 
                 SyncControllerHotkeyMonitorRunState();
+                Logger.Info($"Controller hotkey monitor running: {controllerHotkeyMonitor.IsRunning}");
             }
             catch (Exception ex)
             {
@@ -498,82 +522,6 @@ namespace XboxGamingBarHelper
 
         // Cached controller hotkey config for action execution
         private static Dictionary<string, System.Text.Json.JsonElement> _controllerHotkeyConfig;
-
-        /// <summary>
-        /// Toggles Desktop Controls preset via global hotkey (Ctrl+Shift+D)
-        /// Applies Joystick-as-Mouse and button mappings for desktop navigation
-        /// </summary>
-        private static void ToggleDesktopControls()
-        {
-            try
-            {
-                if (legionManager == null || !legionManager.LegionGoDetected.Value)
-                {
-                    Logger.Warn("ToggleDesktopControls: Legion Go not detected, skipping");
-                    return;
-                }
-
-                // Toggle the state
-                bool newState = !legionManager.LegionDesktopControls.Value;
-                Logger.Info($"ToggleDesktopControls: Hotkey pressed, toggling from {!newState} to {newState}");
-
-                if (newState)
-                {
-                    // Enable Desktop Controls:
-                    // 1. Set Right Stick as Mouse (mode 2)
-                    legionManager.LegionJoystickAsMouseMode.ForceSetValue(2);
-
-                    // 2. Apply desktop button mappings JSON
-                    // Format: {"ButtonName":{"Type":X,"GamepadAction":Y,"KeyboardKeys":[...],"MouseButton":Z},...}
-                    // Desktop Controls preset: DPAD/LS→Arrows, LSClick→Win, A→Enter, B→Esc, LB→LClick, LT→RClick
-                    string desktopMappingsJson = @"{
-                        ""DPadUp"":{""Type"":1,""GamepadAction"":0,""KeyboardKeys"":[82],""MouseButton"":0},
-                        ""DPadDown"":{""Type"":1,""GamepadAction"":0,""KeyboardKeys"":[81],""MouseButton"":0},
-                        ""DPadLeft"":{""Type"":1,""GamepadAction"":0,""KeyboardKeys"":[80],""MouseButton"":0},
-                        ""DPadRight"":{""Type"":1,""GamepadAction"":0,""KeyboardKeys"":[79],""MouseButton"":0},
-                        ""LSUp"":{""Type"":1,""GamepadAction"":0,""KeyboardKeys"":[82],""MouseButton"":0},
-                        ""LSDown"":{""Type"":1,""GamepadAction"":0,""KeyboardKeys"":[81],""MouseButton"":0},
-                        ""LSClick"":{""Type"":1,""GamepadAction"":0,""KeyboardKeys"":[227],""MouseButton"":0},
-                        ""A"":{""Type"":1,""GamepadAction"":0,""KeyboardKeys"":[40],""MouseButton"":0},
-                        ""B"":{""Type"":1,""GamepadAction"":0,""KeyboardKeys"":[41],""MouseButton"":0},
-                        ""LB"":{""Type"":2,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":0},
-                        ""LT"":{""Type"":2,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":1}
-                    }";
-                    legionManager.LegionGamepadMapping.ForceSetValue(desktopMappingsJson);
-                }
-                else
-                {
-                    // Disable Desktop Controls:
-                    // 1. Disable Joystick as Mouse (mode 0)
-                    legionManager.LegionJoystickAsMouseMode.ForceSetValue(0);
-
-                    // 2. Clear button mappings (empty JSON resets to defaults)
-                    string resetMappingsJson = @"{
-                        ""DPadUp"":{""Type"":0,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":0},
-                        ""DPadDown"":{""Type"":0,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":0},
-                        ""DPadLeft"":{""Type"":0,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":0},
-                        ""DPadRight"":{""Type"":0,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":0},
-                        ""LSUp"":{""Type"":0,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":0},
-                        ""LSDown"":{""Type"":0,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":0},
-                        ""LSClick"":{""Type"":0,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":0},
-                        ""A"":{""Type"":0,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":0},
-                        ""B"":{""Type"":0,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":0},
-                        ""LB"":{""Type"":0,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":0},
-                        ""LT"":{""Type"":0,""GamepadAction"":0,""KeyboardKeys"":[],""MouseButton"":0}
-                    }";
-                    legionManager.LegionGamepadMapping.ForceSetValue(resetMappingsJson);
-                }
-
-                // Update the Desktop Controls property (syncs to widget UI)
-                legionManager.LegionDesktopControls.ForceSetValue(newState);
-
-                Logger.Info($"ToggleDesktopControls: Desktop Controls now {(newState ? "ENABLED" : "DISABLED")}");
-            }
-            catch (Exception ex)
-            {
-                Logger.Error($"ToggleDesktopControls: Error toggling desktop controls: {ex.Message}");
-            }
-        }
 
 
         /// <summary>

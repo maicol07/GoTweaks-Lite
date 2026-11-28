@@ -663,5 +663,20 @@
         // helper returns to it while no game runs and switches back to Custom when one starts.
         // Saved by the helper. Widget -> helper.
         AutoTDPIdleMode,                // int (default 0)
+
+        // 1.9.7a: the helper owns all profiles. ProfileList (Get) returns the Profiles tab's data
+        // as JSON: { current, perGame, runningGame, profiles: [ { name, path, global, use, mode,
+        // tdp, tdpFast, tdpPeak, autoTdp, autoTdpTarget, autoTdpMin, autoTdpMax, boost, epp,
+        // minState, maxState, fps, osPower, overlay } ] }.
+        ProfileList,                    // string (JSON), helper -> widget on request
+        // One-time import of the widget's pre-1.9.7a profile copies: JSON array of
+        // { name ("Global" or game), tdp, tdpFast, tdpPeak, fps, osPower, overlay }. Widget -> helper.
+        MigrateWidgetProfiles,          // string (JSON)
+
+        // 1.9.8 "Reset all settings": Content = the widget's settings JSON (goes into the backup),
+        // extra key KeepGameProfiles (bool). The helper backs up to the Desktop, writes the
+        // controller defaults, then restarts with its settings files deleted. Replies
+        // with the backup folder path, or "Error: ..." (then nothing was reset). Widget -> helper.
+        ResetAllSettings,               // string
     }
 }

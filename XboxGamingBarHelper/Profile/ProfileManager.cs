@@ -36,9 +36,11 @@ namespace XboxGamingBarHelper.Profile
             {
                 _localFolderPath = ApplicationData.Current.LocalFolder.Path;
             }
-            catch (InvalidOperationException)
+            catch (Exception)
             {
-                // Running outside MSIX (elevated via scheduled task)
+                // Running outside MSIX (elevated via scheduled task). On .NET Framework this was an
+                // InvalidOperationException; the .NET 10 WinRT projection (1.9.9) reports "no package
+                // identity" as a COMException, so catch any.
                 // Use the same path that MSIX would use
                 _localFolderPath = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -93,9 +95,19 @@ namespace XboxGamingBarHelper.Profile
             }
             else
             {
-                GlobalProfile = XmlHelper.FromXMLFile<GameProfile>(globalProfilePath);
-                GlobalProfile.Path = globalProfilePath;
-                GlobalProfile.Cache = gameProfiles;
+                var global = XmlHelper.FromXMLFile<GameProfile>(globalProfilePath);
+                global.Path = globalProfilePath;
+                global.Cache = gameProfiles;
+                // Some older builds saved global.xml with an empty <GameId />. Without the global
+                // id IsGlobalProfile is false for the Global profile itself, so device-wide saves
+                // went to a separate copy and the next CurrentProfile save overwrote them.
+                if (string.IsNullOrEmpty(global.GameId.Name))
+                {
+                    Logger.Info("Global profile had no GameId; restoring the global id.");
+                    global.GameId = new GameId(GameProfile.GLOBAL_PROFILE_NAME, GameProfile.GLOBAL_PROFILE_NAME);
+                    global.Save();
+                }
+                GlobalProfile = global;
             }
 
             Logger.Info("Create game profiles folder.");
@@ -277,6 +289,15 @@ namespace XboxGamingBarHelper.Profile
             newGameProfile.AutoTDPMinTDP = CurrentProfile.AutoTDPMinTDP;
             newGameProfile.AutoTDPMaxTDP = CurrentProfile.AutoTDPMaxTDP;
             newGameProfile.AutoTDPPauseWhenUnfocused = CurrentProfile.AutoTDPPauseWhenUnfocused;
+            // And from the rest of what every profile stores since 1.9.7a: TDP mode, the Custom
+            // SPPT / FPPT, FPS limit, Windows power mode and overlay.
+            var current = CurrentProfile.Value;
+            newGameProfile.LegionPerformanceMode = current.LegionPerformanceMode;
+            newGameProfile.TDPFast = current.TDPFast;
+            newGameProfile.TDPPeak = current.TDPPeak;
+            newGameProfile.FPSLimit = current.FPSLimit;
+            newGameProfile.OSPowerMode = current.OSPowerMode;
+            newGameProfile.OverlayLevel = current.OverlayLevel;
             newGameProfile.Save();
             Logger.Info($"Add new profile for {gameId.Name} at {newGameProfilePath}.");
             return newGameProfile;

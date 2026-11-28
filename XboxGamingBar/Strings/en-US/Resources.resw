@@ -113,13 +113,6 @@
   <data name="PerformanceOverlayPresetComboBox.Header" xml:space="preserve"><value>Overlay preset (RTSS)</value></data>
   <data name="PowerSourceProfileScopeText.Text" xml:space="preserve"><value>Scope: Global profiles. AC/DC split: Off. Enable Per-Game Profile to set this per game.</value></data>
   <data name="PrepareForUninstallButton.Content" xml:space="preserve"><value>Prepare for Uninstall</value></data>
-  <data name="ProfileSaveCPUBoostCheckBox.Content" xml:space="preserve"><value>CPU Boost</value></data>
-  <data name="ProfileSaveCPUEPPCheckBox.Content" xml:space="preserve"><value>CPU EPP</value></data>
-  <data name="ProfileSaveCPUStateCheckBox.Content" xml:space="preserve"><value>CPU State</value></data>
-  <data name="ProfileSaveFPSLimitCheckBox.Content" xml:space="preserve"><value>FPS Limit</value></data>
-  <data name="ProfileSaveOSPowerModeCheckBox.Content" xml:space="preserve"><value>OS Power Mode</value></data>
-  <data name="ProfileSaveOverlayLevelCheckBox.Content" xml:space="preserve"><value>Overlay Level</value></data>
-  <data name="ProfileSaveTDPCheckBox.Content" xml:space="preserve"><value>TDP Power Limit</value></data>
   <data name="ProfilesNavItem.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Profiles</value></data>
   <data name="QuickDriverUpdatesTitleText.Text" xml:space="preserve"><value>Driver updates available</value></data>
   <data name="QuickGoTweaksSubtitleText.Text" xml:space="preserve"><value>Tap to install</value></data>
@@ -471,7 +464,7 @@
   <data name="S_Screenshot.Content" xml:space="preserve"><value>Screenshot</value></data>
   <data name="S_Scroll.Text" xml:space="preserve"><value>Scroll:</value></data>
   <data name="S_ScrollClick.Text" xml:space="preserve"><value>Scroll Click:</value></data>
-  <data name="S_SelectMetricsGroupedIntoBattery.Text" xml:space="preserve"><value>Select Metrics (grouped into Battery, CPU, GPU, SoC and Memory cells)</value></data>
+  <data name="S_SelectMetricsGroupedIntoBattery.Text" xml:space="preserve"><value>Select Metrics (grouped into Battery, CPU, GPU and RAM cells; SoC temperature and TDP go in the CPU cell)</value></data>
   <data name="S_SendToJoystick.Text" xml:space="preserve"><value>Send to Joystick</value></data>
   <data name="S_SendToJoystick_2.Description" xml:space="preserve"><value>Which emulated stick receives the gyro contribution.</value></data>
   <data name="S_SendToJoystick_2.Header" xml:space="preserve"><value>Send to joystick</value></data>
@@ -628,8 +621,7 @@
   <data name="Metric_Battery" xml:space="preserve"><value>Battery</value></data>
   <data name="Metric_CPU" xml:space="preserve"><value>CPU</value></data>
   <data name="Metric_GPU" xml:space="preserve"><value>GPU</value></data>
-  <data name="Metric_Memory" xml:space="preserve"><value>Memory</value></data>
-  <data name="Metric_SoC" xml:space="preserve"><value>SoC</value></data>
+  <data name="Metric_Memory" xml:space="preserve"><value>RAM</value></data>
   <data name="Metric_TDP_Quiet" xml:space="preserve"><value>Quiet</value></data>
   <data name="Metric_TDP_Balanced" xml:space="preserve"><value>Balanced</value></data>
   <data name="Metric_TDP_Performance" xml:space="preserve"><value>Perf</value></data>
@@ -771,4 +763,57 @@ Tap another tile to swap, or tap again to toggle visibility</value></data>
   <data name="S_UseHibernateInsteadOfSleep_Bar.Title" xml:space="preserve"><value>Use Hibernate instead of Sleep</value></data>
   <data name="S_UseHibernateInsteadOfSleep_Bar.Message" xml:space="preserve"><value>Windows' default Sleep (Modern Standby) sometimes drains the battery from background wake-ups or fails to resume cleanly. Hibernate saves the session to disk and fully powers off, which is closer to how SteamOS suspends and tends to be more reliable - at the cost of a slightly slower resume. Setting the Power Button and Hibernate Timeout options above to Hibernate (and disabling Windows' Sleep timer) is the recommended change.</value></data>
   <data name="S_SameSwitchAsLegionSpace_Bar.Message" xml:space="preserve"><value>Same switch as Legion Space. The controllers reconnect for a few seconds, and in D-Input the Xbox / Game Bar interface may stop responding to them - use the touchscreen to switch back.</value></data>
+  <data name="S_FanCard.Header" xml:space="preserve"><value>Fan</value></data>
+  <data name="ResetAllSettingsButton.Content" xml:space="preserve"><value>Reset All Settings</value></data>
+  <data name="S_ProfileQuickSettings.Header" xml:space="preserve"><value>Quick settings</value></data>
+  <data name="S_ProfileQuickSettings.Description" xml:space="preserve"><value>Tap a setting to change it.</value></data>
+  <data name="S_ProfileQuickTdp.Text" xml:space="preserve"><value>TDP</value></data>
+  <data name="S_ProfileQuickAutoTdp.Text" xml:space="preserve"><value>AutoTDP</value></data>
+  <data name="S_ProfileQuickFps.Text" xml:space="preserve"><value>FPS limit</value></data>
+  <data name="S_ProfileQuickOverlay.Text" xml:space="preserve"><value>Overlay</value></data>
+  <data name="S_ProfileQuickPowerMode.Text" xml:space="preserve"><value>Power mode</value></data>
+  <data name="S_ProfileQuickCpuBoost.Text" xml:space="preserve"><value>CPU boost</value></data>
+  <data name="Prof_NoGameProfiles" xml:space="preserve"><value>No saved game profiles yet. Turn on Per-Game Profile while a game is running to create one.</value></data>
+  <data name="Prof_TurnedOff" xml:space="preserve"><value>Turned off (uses Global)</value></data>
+  <data name="Prof_OneProfile" xml:space="preserve"><value>1 profile</value></data>
+  <data name="Prof_NProfiles" xml:space="preserve"><value>{0} profiles</value></data>
+  <data name="Prof_RowTdpMode" xml:space="preserve"><value>TDP Mode</value></data>
+  <data name="Prof_RowCpuState" xml:space="preserve"><value>CPU State</value></data>
+  <data name="Prof_RowFpsLimit" xml:space="preserve"><value>FPS Limit</value></data>
+  <data name="Prof_RowPowerMode" xml:space="preserve"><value>Power Mode</value></data>
+  <data name="Prof_PowerEfficiency" xml:space="preserve"><value>Efficiency</value></data>
+  <data name="Prof_PowerBalanced" xml:space="preserve"><value>Balanced</value></data>
+  <data name="Prof_PowerPerformance" xml:space="preserve"><value>Performance</value></data>
+  <data name="Prof_Unchanged" xml:space="preserve"><value>Unchanged</value></data>
+  <data name="Prof_ModeQuiet" xml:space="preserve"><value>Quiet</value></data>
+  <data name="Prof_ModePerformance" xml:space="preserve"><value>Performance</value></data>
+  <data name="Prof_ModeCustom" xml:space="preserve"><value>Custom</value></data>
+  <data name="Prof_ModeBalanced" xml:space="preserve"><value>Balanced</value></data>
+  <data name="Prof_AutoFps" xml:space="preserve"><value>Auto {0} FPS</value></data>
+  <data name="Prof_Auto" xml:space="preserve"><value>Auto</value></data>
+  <data name="Prof_CustomWatts" xml:space="preserve"><value>Custom {0} W</value></data>
+  <data name="Reset_Title" xml:space="preserve"><value>Reset All Settings</value></data>
+  <data name="Reset_Everything" xml:space="preserve"><value>Reset everything</value></data>
+  <data name="Reset_KeepGameProfiles" xml:space="preserve"><value>Keep game profiles</value></data>
+  <data name="Reset_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Reset_Confirm" xml:space="preserve"><value>This puts GoTweaks' settings back to how they were on a fresh install:
+
+• Every GoTweaks setting goes back to its default, including the Global profile, the Quick Settings and overlay layouts, and the hotkeys
+• The controller goes back to the default buttons, deadzones, triggers, vibration and lighting
+• Game profiles are deleted, unless you choose "Keep game profiles"
+• Windows settings (power button, screen and sleep timeouts, touchscreen...) are left as they are
+
+A backup is saved to your Desktop first. "Import All Data" brings it back.
+
+GoTweaks closes when it's done; reopen it from Game Bar.</value></data>
+  <data name="Reset_HelperNotRunning" xml:space="preserve"><value>The GoTweaks helper isn't running, so nothing was reset. Try again once it has started.</value></data>
+  <data name="Reset_InProgress" xml:space="preserve"><value>Resetting...</value></data>
+  <data name="Reset_Failed" xml:space="preserve"><value>Nothing was reset.
+
+</value></data>
+  <data name="Reset_NoAnswer" xml:space="preserve"><value>The helper didn't answer.</value></data>
+  <data name="Reset_Done" xml:space="preserve"><value>GoTweaks has been reset. Your previous settings were saved to:
+{0}
+
+GoTweaks will now close. Reopen it from Game Bar in a few seconds, once the helper has restarted.</value></data>
 </root>

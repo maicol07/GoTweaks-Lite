@@ -396,6 +396,20 @@
         <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="#14FFFFFF"/>
 
         <!-- Section title above a group of rows (14 px SemiBold, like Windows Settings). -->
+        <Style x:Key="ProfileQuickButtonStyle" TargetType="Button" BasedOn="{StaticResource StandaloneButtonStyle}">
+            <Setter Property="MinHeight" Value="56"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+        <Style x:Key="ProfileQuickLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#B9C0CC"/>
+        </Style>
+        <Style x:Key="ProfileQuickValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
         <Style x:Key="SettingsSectionTitleStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -590,9 +604,6 @@
                     </ctk:SegmentedItem>
                     <ctk:SegmentedItem x:Name="LegionNavItem" x:Uid="LegionNavItem" AutomationProperties.Name="Legion" Tag="Legion" Visibility="Collapsed">
                         <ctk:SegmentedItem.Icon><FontIcon Glyph="&#xE772;"/></ctk:SegmentedItem.Icon>
-                    </ctk:SegmentedItem>
-                    <ctk:SegmentedItem x:Name="GPDNavItem" x:Uid="GPDNavItem" AutomationProperties.Name="GPD" Tag="GPD" Visibility="Collapsed">
-                        <ctk:SegmentedItem.Icon><FontIcon Glyph="&#xE7F8;"/></ctk:SegmentedItem.Icon>
                     </ctk:SegmentedItem>
                     <ctk:SegmentedItem x:Name="SystemNavItem" x:Uid="SystemNavItem" AutomationProperties.Name="System" Tag="System">
                         <ctk:SegmentedItem.Icon><FontIcon Glyph="&#xE713;"/></ctk:SegmentedItem.Icon>
@@ -816,7 +827,7 @@
                                     OnContent=""
                                     Toggled="PanelBrightnessToggle_Toggled"/>
                                 </ctk:SettingsCard>
-                                <ctk:SettingsCard x:Name="MetricsSelectionPanel" Visibility="Collapsed" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><Border Background="#1A1A2E" CornerRadius="4" Padding="10"> <StackPanel> <TextBlock x:Uid="S_SelectMetricsGroupedIntoBattery" Text="Select Metrics (grouped into Battery, CPU, GPU, SoC and Memory cells)" TextWrapping="Wrap" Foreground="#B9C0CC" FontSize="12" Margin="0,0,0,8" /> <Grid> <Grid.ColumnDefinitions> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> </Grid.ColumnDefinitions> <Grid.RowDefinitions> <RowDefinition Height="Auto"/> <RowDefinition Height="Auto"/> <RowDefinition Height="Auto"/> <RowDefinition Height="Auto"/> <RowDefinition Height="Auto"/> </Grid.RowDefinitions> <!-- Row 0 --> <CheckBox x:Uid="MetricCheck_BatteryDrain" x:Name="MetricCheck_BatteryDrain" Content="Battery Drain" Grid.Row="0" Grid.Column="0" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <CheckBox x:Uid="MetricCheck_BatteryLevel" x:Name="MetricCheck_BatteryLevel" Content="Battery Level" Grid.Row="0" Grid.Column="1" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <!-- Row 1 --> <CheckBox x:Uid="MetricCheck_CPUUsage" x:Name="MetricCheck_CPUUsage" Content="CPU Usage" Grid.Row="1" Grid.Column="0" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <CheckBox x:Uid="MetricCheck_GPUUsage" x:Name="MetricCheck_GPUUsage" Content="GPU Usage" Grid.Row="1" Grid.Column="1" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <!-- Row 2 --> <CheckBox x:Uid="MetricCheck_SoCTemp" x:Name="MetricCheck_SoCTemp" Content="SoC Temp" Grid.Row="2" Grid.Column="0" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <CheckBox x:Uid="MetricCheck_TDP" x:Name="MetricCheck_TDP" Content="TDP" Grid.Row="2" Grid.Column="1" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <!-- Row 3 --> <CheckBox x:Uid="MetricCheck_MemoryUsage" x:Name="MetricCheck_MemoryUsage" Content="Memory Usage" Grid.Row="3" Grid.Column="0" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <CheckBox x:Uid="MetricCheck_TimeRemaining" x:Name="MetricCheck_TimeRemaining" Content="Time Remaining" Grid.Row="3" Grid.Column="1" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <!-- Row 4 --> <CheckBox x:Uid="MetricCheck_VRAMUsage" x:Name="MetricCheck_VRAMUsage" Content="VRAM Used" Grid.Row="4" Grid.Column="0" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> </Grid> <TextBlock x:Uid="MetricsSelectionCount" x:Name="MetricsSelectionCount" Text="0 selected" Foreground="#B9C0CC" FontSize="12" Margin="0,6,0,0" HorizontalAlignment="Right" /> <!-- Reorder Section --> <Border x:Name="MetricsReorderSection" Background="#1A1A2E" CornerRadius="6" Padding="8" Margin="0,10,0,0" Visibility="Collapsed"> <StackPanel> <TextBlock x:Uid="S_ReorderDragOrUseArrows" Text="Reorder (drag or use arrows)" Foreground="#B9C0CC" FontSize="12" Margin="0,0,0,6" /> <StackPanel x:Name="MetricsReorderList" Spacing="4"/> </StackPanel> </Border> </StackPanel> </Border></ctk:SettingsCard>
+                                <ctk:SettingsCard x:Name="MetricsSelectionPanel" Visibility="Collapsed" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><Border Background="#1A1A2E" CornerRadius="4" Padding="10"> <StackPanel> <TextBlock x:Uid="S_SelectMetricsGroupedIntoBattery" Text="Select Metrics (grouped into Battery, CPU, GPU and RAM cells; SoC temperature and TDP go in the CPU cell)" TextWrapping="Wrap" Foreground="#B9C0CC" FontSize="12" Margin="0,0,0,8" /> <Grid> <Grid.ColumnDefinitions> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> </Grid.ColumnDefinitions> <Grid.RowDefinitions> <RowDefinition Height="Auto"/> <RowDefinition Height="Auto"/> <RowDefinition Height="Auto"/> <RowDefinition Height="Auto"/> <RowDefinition Height="Auto"/> </Grid.RowDefinitions> <!-- Row 0 --> <CheckBox x:Uid="MetricCheck_BatteryDrain" x:Name="MetricCheck_BatteryDrain" Content="Battery Drain" Grid.Row="0" Grid.Column="0" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <CheckBox x:Uid="MetricCheck_BatteryLevel" x:Name="MetricCheck_BatteryLevel" Content="Battery Level" Grid.Row="0" Grid.Column="1" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <!-- Row 1 --> <CheckBox x:Uid="MetricCheck_CPUUsage" x:Name="MetricCheck_CPUUsage" Content="CPU Usage" Grid.Row="1" Grid.Column="0" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <CheckBox x:Uid="MetricCheck_GPUUsage" x:Name="MetricCheck_GPUUsage" Content="GPU Usage" Grid.Row="1" Grid.Column="1" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <!-- Row 2 --> <CheckBox x:Uid="MetricCheck_SoCTemp" x:Name="MetricCheck_SoCTemp" Content="SoC Temp" Grid.Row="2" Grid.Column="0" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <CheckBox x:Uid="MetricCheck_TDP" x:Name="MetricCheck_TDP" Content="TDP" Grid.Row="2" Grid.Column="1" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <!-- Row 3 --> <CheckBox x:Uid="MetricCheck_MemoryUsage" x:Name="MetricCheck_MemoryUsage" Content="Memory Usage" Grid.Row="3" Grid.Column="0" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <CheckBox x:Uid="MetricCheck_TimeRemaining" x:Name="MetricCheck_TimeRemaining" Content="Time Remaining" Grid.Row="3" Grid.Column="1" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> <!-- Row 4 --> <CheckBox x:Uid="MetricCheck_VRAMUsage" x:Name="MetricCheck_VRAMUsage" Content="VRAM Used" Grid.Row="4" Grid.Column="0" Foreground="White" FontSize="13" Margin="0,2" Checked="MetricCheckBox_Changed" Unchecked="MetricCheckBox_Changed" /> </Grid> <TextBlock x:Uid="MetricsSelectionCount" x:Name="MetricsSelectionCount" Text="0 selected" Foreground="#B9C0CC" FontSize="12" Margin="0,6,0,0" HorizontalAlignment="Right" /> <!-- Reorder Section --> <Border x:Name="MetricsReorderSection" Background="#1A1A2E" CornerRadius="6" Padding="8" Margin="0,10,0,0" Visibility="Collapsed"> <StackPanel> <TextBlock x:Uid="S_ReorderDragOrUseArrows" Text="Reorder (drag or use arrows)" Foreground="#B9C0CC" FontSize="12" Margin="0,0,0,6" /> <StackPanel x:Name="MetricsReorderList" Spacing="4"/> </StackPanel> </Border> </StackPanel> </Border></ctk:SettingsCard>
                                 <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><StackPanel x:Name="TileSortableGrid"/></ctk:SettingsCard>
                                 <ctk:SettingsCard x:Name="SelectedTileIndicator" Visibility="Collapsed" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><Border Background="#1A2530" CornerRadius="4" Padding="8"> <Grid> <Grid.ColumnDefinitions> <ColumnDefinition Width="*"/> <ColumnDefinition Width="Auto"/> </Grid.ColumnDefinitions> <TextBlock x:Name="SelectedTileText" Foreground="#00C8FF" FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center"/> <Button x:Name="DeleteSelectedTileButton" Grid.Column="1" Visibility="Collapsed" Background="#662020" Foreground="White" Margin="8,0,0,0" Padding="12,6" Click="DeleteSelectedTile_Click"> <StackPanel Orientation="Horizontal"> <FontIcon Glyph="&#xE74D;" FontSize="14" Margin="0,0,6,0"/> <TextBlock x:Uid="S_Delete" Text="Delete" /> </StackPanel> </Button> </Grid> </Border></ctk:SettingsCard>
                                 <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_AddCustomShortcut" Text="Add Custom Shortcut" /></ctk:SettingsCard.Header><TextBox x:Uid="CustomShortcutNameBox" x:Name="CustomShortcutNameBox" PlaceholderText="Tile Name" /></ctk:SettingsCard>
@@ -881,23 +892,6 @@
                                           Style="{StaticResource ModernToggleStyle}"
                                           IsEnabled="False"/>
                         </ctk:SettingsCard>
-                        <ctk:SettingsCard Tapped="ToggleRow_Tapped">
-                            <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE83F;"/></ctk:SettingsCard.HeaderIcon>
-                            <ctk:SettingsCard.Header>
-                                <TextBlock x:Uid="S_PowerSourceProfile_Title" Text="Power Source Profile"/>
-                            </ctk:SettingsCard.Header>
-                            <ctk:SettingsCard.Description>
-                                <StackPanel>
-                                    <TextBlock x:Uid="S_PowerSourceProfile_Desc" Text="Separate profiles for AC (plugged in) and DC (battery)" TextWrapping="Wrap"/>
-                                    <TextBlock x:Uid="PowerSourceProfileScopeText" x:Name="PowerSourceProfileScopeText"
-                                               Margin="0,4,0,0"
-                                               TextWrapping="Wrap"
-                                               Text="Scope: Global profiles. AC/DC split: Off. Enable Per-Game Profile to set this per game." />
-                                </StackPanel>
-                            </ctk:SettingsCard.Description>
-                            <ToggleSwitch x:Name="PowerSourceProfileToggle"
-                                          Style="{StaticResource ModernToggleStyle}" Width="47"/>
-                        </ctk:SettingsCard>
 
                         <!-- OVERLAY -->
                         <TextBlock x:Uid="S_SectionOverlay" Text="Overlay" Style="{StaticResource SettingsSectionTitleStyle}"/>
@@ -947,6 +941,15 @@
                                               IsEnabled="False" Width="52"/>
                             </StackPanel>
                             <ctk:SettingsExpander.Items>
+                                <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                                    <Grid x:Name="FPSLimitPresetGrid" ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <Button Grid.Column="0" Tag="30" Content="30" HorizontalAlignment="Stretch" Style="{StaticResource StandaloneButtonStyle}" Click="FPSLimitPreset_Click"/>
+                                        <Button Grid.Column="1" Tag="40" Content="40" HorizontalAlignment="Stretch" Style="{StaticResource StandaloneButtonStyle}" Click="FPSLimitPreset_Click"/>
+                                        <Button Grid.Column="2" Tag="45" Content="45" HorizontalAlignment="Stretch" Style="{StaticResource StandaloneButtonStyle}" Click="FPSLimitPreset_Click"/>
+                                        <Button Grid.Column="3" Tag="60" Content="60" HorizontalAlignment="Stretch" Style="{StaticResource StandaloneButtonStyle}" Click="FPSLimitPreset_Click"/>
+                                    </Grid>
+                                </ctk:SettingsCard>
                                 <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><Slider x:Name="FPSLimitSlider" Style="{StaticResource ModernSliderStyle}" Minimum="15" Maximum="144" StepFrequency="1" TickFrequency="15" TickPlacement="Outside" SnapsTo="StepValues"/></ctk:SettingsCard>
                             </ctk:SettingsExpander.Items>
                         </ctk:SettingsExpander>
@@ -1231,50 +1234,32 @@
                                 <TextBlock x:Name="CurrentGameProfileStatus" Text="" TextWrapping="Wrap" Visibility="Collapsed"/>
                             </ctk:SettingsCard.Description>
                         </ctk:SettingsCard>
-
-                        <!-- Game Detection Card -->
-                        <ctk:SettingsExpander x:Name="ProfileDetectionExpander">
-                            <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE721;"/></ctk:SettingsExpander.HeaderIcon>
-                            <ctk:SettingsExpander.Header>
-                                <TextBlock x:Uid="S_GameDetection" Text="Game Detection" />
-                            </ctk:SettingsExpander.Header>
-                            <ctk:SettingsExpander.Description>
-                                <TextBlock x:Uid="S_GamesWithProfilesAlwaysDetect" Text="Games with profiles always detect regardless of settings" />
-                            </ctk:SettingsExpander.Description>
-                            <ctk:SettingsExpander.Items>
-                                <ctk:SettingsCard x:Uid="S_PreferExecutable" Header="Prefer executable" Description="Use .exe name, fall back to window title if unavailable" Tapped="ToggleRow_Tapped">
-                                        <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE721;"/></ctk:SettingsCard.HeaderIcon>
-                                        <ToggleSwitch x:Name="ProfileMatchByExeToggle"
-                                        Style="{StaticResource ModernToggleStyle}"/>
-                                    </ctk:SettingsCard>
-                                <ctk:SettingsCard x:Uid="S_GamesOnly" Header="Games only" Description="Detect apps with FPS (RTSS) or added to Xbox Game Bar" Tapped="ToggleRow_Tapped">
-                                        <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE721;"/></ctk:SettingsCard.HeaderIcon>
-                                        <ToggleSwitch x:Name="ProfileGamesOnlyToggle"
-                                        Style="{StaticResource ModernToggleStyle}"
-                                        IsOn="True"/>
-                                    </ctk:SettingsCard>
-                            </ctk:SettingsExpander.Items>
-                        </ctk:SettingsExpander>
-
-                        <!-- Profile Settings Card (Collapsible) -->
-                        <ctk:SettingsExpander x:Name="ProfileSettingsExpander">
-                            <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE713;"/></ctk:SettingsExpander.HeaderIcon>
-                            <ctk:SettingsExpander.Header>
-                                <TextBlock x:Uid="S_ProfileSettings" Text="Profile Settings" />
-                            </ctk:SettingsExpander.Header>
-                            <ctk:SettingsExpander.Description>
-                                <TextBlock x:Uid="S_ChooseWhichSettingsAreSaved" Text="Choose which settings are saved in profiles" TextWrapping="Wrap" />
-                            </ctk:SettingsExpander.Description>
-                            <ctk:SettingsExpander.Items>
-                                <ctk:SettingsCard ContentAlignment="Left"><CheckBox x:Uid="ProfileSaveTDPCheckBox" x:Name="ProfileSaveTDPCheckBox" Content="TDP Power Limit" IsChecked="True" Foreground="#FFFFFF" Style="{StaticResource FocusableCheckBoxStyle}" Checked="ProfileSettingsCheckBox_Changed" Unchecked="ProfileSettingsCheckBox_Changed" /></ctk:SettingsCard>
-                                <ctk:SettingsCard ContentAlignment="Left"><StackPanel><CheckBox x:Uid="ProfileSaveCPUBoostCheckBox" x:Name="ProfileSaveCPUBoostCheckBox" Content="CPU Boost" IsChecked="True" Foreground="#FFFFFF" Style="{StaticResource FocusableCheckBoxStyle}" Checked="ProfileSettingsCheckBox_Changed" Unchecked="ProfileSettingsCheckBox_Changed" /><TextBlock TextWrapping="Wrap" x:Uid="S_IncludesTDPBoostOnOff" Text="Includes TDP Boost (on/off, Fast +W, Peak +W)" Margin="28,-4,0,0" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" /></StackPanel></ctk:SettingsCard>
-                                <ctk:SettingsCard ContentAlignment="Left"><CheckBox x:Uid="ProfileSaveCPUEPPCheckBox" x:Name="ProfileSaveCPUEPPCheckBox" Content="CPU EPP" IsChecked="True" Foreground="#FFFFFF" Style="{StaticResource FocusableCheckBoxStyle}" Checked="ProfileSettingsCheckBox_Changed" Unchecked="ProfileSettingsCheckBox_Changed" /></ctk:SettingsCard>
-                                <ctk:SettingsCard ContentAlignment="Left"><CheckBox x:Uid="ProfileSaveCPUStateCheckBox" x:Name="ProfileSaveCPUStateCheckBox" Content="CPU State" IsChecked="True" Foreground="#FFFFFF" Style="{StaticResource FocusableCheckBoxStyle}" Checked="ProfileSettingsCheckBox_Changed" Unchecked="ProfileSettingsCheckBox_Changed" /></ctk:SettingsCard>
-                                <ctk:SettingsCard ContentAlignment="Left"><CheckBox x:Uid="ProfileSaveFPSLimitCheckBox" x:Name="ProfileSaveFPSLimitCheckBox" Content="FPS Limit" IsChecked="True" Foreground="#FFFFFF" Style="{StaticResource FocusableCheckBoxStyle}" Checked="ProfileSettingsCheckBox_Changed" Unchecked="ProfileSettingsCheckBox_Changed" /></ctk:SettingsCard>
-                                <ctk:SettingsCard ContentAlignment="Left"><CheckBox x:Uid="ProfileSaveOSPowerModeCheckBox" x:Name="ProfileSaveOSPowerModeCheckBox" Content="OS Power Mode" IsChecked="True" Foreground="#FFFFFF" Style="{StaticResource FocusableCheckBoxStyle}" Checked="ProfileSettingsCheckBox_Changed" Unchecked="ProfileSettingsCheckBox_Changed" /></ctk:SettingsCard>
-                                <ctk:SettingsCard ContentAlignment="Left"><CheckBox x:Uid="ProfileSaveOverlayLevelCheckBox" x:Name="ProfileSaveOverlayLevelCheckBox" Content="Overlay Level" IsChecked="False" Foreground="#FFFFFF" Style="{StaticResource FocusableCheckBoxStyle}" Checked="ProfileSettingsCheckBox_Changed" Unchecked="ProfileSettingsCheckBox_Changed" /></ctk:SettingsCard>
-                            </ctk:SettingsExpander.Items>
-                        </ctk:SettingsExpander>
+                        <!-- Quick buttons: each runs the same action as its Quick Settings tile -->
+                        <ctk:SettingsCard x:Uid="S_ProfileQuickSettings" Header="Quick settings" Description="Tap a setting to change it." ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                            <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE713;"/></ctk:SettingsCard.HeaderIcon>
+                                <Grid x:Name="ProfileQuickButtonsGrid" ColumnSpacing="6" RowSpacing="6">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                    <Button Grid.Row="0" Grid.Column="0" Tag="TDPMode" Style="{StaticResource ProfileQuickButtonStyle}" Click="ProfileQuickButton_Click">
+                                        <StackPanel><TextBlock x:Uid="S_ProfileQuickTdp" Text="TDP" Style="{StaticResource ProfileQuickLabelStyle}"/><TextBlock x:Name="ProfileQuickTdpText" Text="--" Style="{StaticResource ProfileQuickValueStyle}"/></StackPanel>
+                                    </Button>
+                                    <Button Grid.Row="0" Grid.Column="1" Tag="AutoTDP" Style="{StaticResource ProfileQuickButtonStyle}" Click="ProfileQuickButton_Click">
+                                        <StackPanel><TextBlock x:Uid="S_ProfileQuickAutoTdp" Text="AutoTDP" Style="{StaticResource ProfileQuickLabelStyle}"/><TextBlock x:Name="ProfileQuickAutoTdpText" Text="--" Style="{StaticResource ProfileQuickValueStyle}"/></StackPanel>
+                                    </Button>
+                                    <Button Grid.Row="0" Grid.Column="2" Tag="FPSLimit" Style="{StaticResource ProfileQuickButtonStyle}" Click="ProfileQuickButton_Click">
+                                        <StackPanel><TextBlock x:Uid="S_ProfileQuickFps" Text="FPS limit" Style="{StaticResource ProfileQuickLabelStyle}"/><TextBlock x:Name="ProfileQuickFpsText" Text="--" Style="{StaticResource ProfileQuickValueStyle}"/></StackPanel>
+                                    </Button>
+                                    <Button Grid.Row="1" Grid.Column="0" Tag="Overlay" Style="{StaticResource ProfileQuickButtonStyle}" Click="ProfileQuickButton_Click">
+                                        <StackPanel><TextBlock x:Uid="S_ProfileQuickOverlay" Text="Overlay" Style="{StaticResource ProfileQuickLabelStyle}"/><TextBlock x:Name="ProfileQuickOverlayText" Text="--" Style="{StaticResource ProfileQuickValueStyle}"/></StackPanel>
+                                    </Button>
+                                    <Button Grid.Row="1" Grid.Column="1" Tag="PowerMode" Style="{StaticResource ProfileQuickButtonStyle}" Click="ProfileQuickButton_Click">
+                                        <StackPanel><TextBlock x:Uid="S_ProfileQuickPowerMode" Text="Power mode" Style="{StaticResource ProfileQuickLabelStyle}"/><TextBlock x:Name="ProfileQuickPowerModeText" Text="--" Style="{StaticResource ProfileQuickValueStyle}"/></StackPanel>
+                                    </Button>
+                                    <Button Grid.Row="1" Grid.Column="2" Tag="CPUBoost" Style="{StaticResource ProfileQuickButtonStyle}" Click="ProfileQuickButton_Click">
+                                        <StackPanel><TextBlock x:Uid="S_ProfileQuickCpuBoost" Text="CPU boost" Style="{StaticResource ProfileQuickLabelStyle}"/><TextBlock x:Name="ProfileQuickCpuBoostText" Text="--" Style="{StaticResource ProfileQuickValueStyle}"/></StackPanel>
+                                    </Button>
+                                </Grid>
+                        </ctk:SettingsCard>
 
                         <!-- Global Profile Section -->
                         <TextBlock x:Uid="S_GlobalProfile" Text="Global Profile" Style="{StaticResource SettingsSectionTitleStyle}" />
@@ -1394,145 +1379,6 @@
                                 </Border>
 
                                 <!-- AC/DC Mode (Power Source Toggle ON) -->
-                                <Border x:Name="GlobalProfileACDC" Background="#2F3338" CornerRadius="6" Padding="12,2,12,8" Margin="0,8,0,0" Visibility="Collapsed">
-                                    <StackPanel>
-                                        <!-- Header. Label column (col0) is a fixed pixel width, not Auto —
-                                             an Auto column can be squeezed by the Grid's star-sizing pass
-                                             once the AC+DC columns need more room than the panel has, which
-                                             is what clipped the label text; a fixed width guarantees it. -->
-                                        <Grid Margin="0,8,0,0">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="112"/>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="*"/>
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="" FontSize="13" Foreground="#B9C0CC"/>
-                                            <TextBlock x:Uid="S_AC" Grid.Column="1" Text="AC" FontSize="13" FontWeight="SemiBold" Foreground="#FFD700" HorizontalAlignment="Center" />
-                                            <TextBlock x:Uid="S_DC" Grid.Column="2" Text="DC" FontSize="13" FontWeight="SemiBold" Foreground="#FF6B6B" HorizontalAlignment="Center" />
-                                        </Grid>
-                                        <Border Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-
-                                        <!-- TDP Mode Row (Legion only) -->
-                                        <StackPanel x:Name="ACDCProfileTDPModeRow" Visibility="Collapsed">
-                                            <Grid Margin="0,8,0,0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="112"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock x:Uid="S_TDPMode" Grid.Column="0" Text="TDP Mode" FontSize="13" Foreground="#B9C0CC" />
-                                                <TextBlock x:Uid="ACProfileTDPModeText" Grid.Column="1" x:Name="ACProfileTDPModeText" Text="Balanced" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                <TextBlock x:Uid="DCProfileTDPModeText" Grid.Column="2" x:Name="DCProfileTDPModeText" Text="Balanced" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                            </Grid>
-                                            <Border x:Name="ACDCProfileTDPModeSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                        </StackPanel>
-
-                                        <!-- TDP Row -->
-                                        <StackPanel x:Name="ACDCProfileTDPRow" Visibility="Collapsed">
-                                            <Grid Margin="0,8,0,0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="112"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock x:Uid="S_TDP" Grid.Column="0" Text="TDP" FontSize="13" Foreground="#B9C0CC" />
-                                                <TextBlock Grid.Column="1" x:Name="ACProfileTDPText" Text="15W" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                                <TextBlock Grid.Column="2" x:Name="DCProfileTDPText" Text="15W" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                            </Grid>
-                                            <Border x:Name="ACDCProfileTDPSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                        </StackPanel>
-
-                                        <!-- CPU Boost Row -->
-                                        <StackPanel x:Name="ACDCProfileCPUBoostRow" Visibility="Collapsed">
-                                            <Grid Margin="0,8,0,0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="112"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock x:Uid="S_CPUBoost_2" Grid.Column="0" Text="CPU Boost" FontSize="13" Foreground="#B9C0CC" />
-                                                <TextBlock x:Uid="ACProfileCPUBoostText" Grid.Column="1" x:Name="ACProfileCPUBoostText" Text="Off" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                <TextBlock x:Uid="DCProfileCPUBoostText" Grid.Column="2" x:Name="DCProfileCPUBoostText" Text="Off" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                            </Grid>
-                                            <Border x:Name="ACDCProfileCPUBoostSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                        </StackPanel>
-
-                                        <!-- CPU EPP Row -->
-                                        <StackPanel x:Name="ACDCProfileCPUEPPRow" Visibility="Collapsed">
-                                            <Grid Margin="0,8,0,0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="112"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock x:Uid="S_CPUEPP" Grid.Column="0" Text="CPU EPP" FontSize="13" Foreground="#B9C0CC" />
-                                                <TextBlock Grid.Column="1" x:Name="ACProfileCPUEPPText" Text="0" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                                <TextBlock Grid.Column="2" x:Name="DCProfileCPUEPPText" Text="0" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                            </Grid>
-                                            <Border x:Name="ACDCProfileCPUEPPSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                        </StackPanel>
-
-                                        <!-- CPU Clock Row -->
-                                        <StackPanel x:Name="ACDCProfileCPUStateRow" Visibility="Collapsed">
-                                            <Grid Margin="0,8,0,0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="112"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock x:Uid="S_CPUState" Grid.Column="0" Text="CPU State" FontSize="13" Foreground="#B9C0CC" />
-                                                <TextBlock Grid.Column="1" x:Name="ACProfileCPUStateText" Text="5-100%" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                                <TextBlock Grid.Column="2" x:Name="DCProfileCPUStateText" Text="5-100%" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                            </Grid>
-                                            <Border x:Name="ACDCProfileCPUStateSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                        </StackPanel>
-
-                                        <!-- FPS Limit Row -->
-                                        <StackPanel x:Name="ACDCProfileFPSLimitRow" Visibility="Collapsed">
-                                            <Grid Margin="0,8,0,0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="112"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock x:Uid="S_FPSLimit" Grid.Column="0" Text="FPS Limit" FontSize="13" Foreground="#B9C0CC" />
-                                                <TextBlock x:Uid="ACProfileFPSLimitText" Grid.Column="1" x:Name="ACProfileFPSLimitText" Text="Off" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                <TextBlock x:Uid="DCProfileFPSLimitText" Grid.Column="2" x:Name="DCProfileFPSLimitText" Text="Off" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                            </Grid>
-                                            <Border x:Name="ACDCProfileFPSLimitSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                        </StackPanel>
-
-                                        <!-- Power Mode Row -->
-                                        <StackPanel x:Name="ACDCProfilePowerModeRow" Visibility="Collapsed">
-                                            <Grid Margin="0,8,0,0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="112"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock x:Uid="S_PowerMode" Grid.Column="0" Text="Power Mode" FontSize="13" Foreground="#B9C0CC" />
-                                                <TextBlock x:Uid="ACProfilePowerModeText" Grid.Column="1" x:Name="ACProfilePowerModeText" Text="Balanced" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                <TextBlock x:Uid="DCProfilePowerModeText" Grid.Column="2" x:Name="DCProfilePowerModeText" Text="Balanced" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                            </Grid>
-                                            <Border x:Name="ACDCProfilePowerModeSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                        </StackPanel>
-
-                                        <!-- Overlay Level Row -->
-                                        <StackPanel x:Name="ACDCProfileOverlayLevelRow" Visibility="Collapsed">
-                                            <Grid Margin="0,8,0,0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="112"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock x:Uid="S_Overlay" Grid.Column="0" Text="Overlay" FontSize="13" Foreground="#B9C0CC" />
-                                                <TextBlock x:Uid="ACProfileOverlayLevelText" Grid.Column="1" x:Name="ACProfileOverlayLevelText" Text="Off" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                <TextBlock x:Uid="DCProfileOverlayLevelText" Grid.Column="2" x:Name="DCProfileOverlayLevelText" Text="Off" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                            </Grid>
-                                            <Border x:Name="ACDCProfileOverlayLevelSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                        </StackPanel>
-                                    </StackPanel>
-                                </Border>
                             </StackPanel>
                         </ctk:SettingsCard>
 
@@ -1540,193 +1386,6 @@
                         <ctk:SettingsCard x:Name="GameProfileCard" Visibility="Collapsed" Margin="0,8,0,0" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
                             <StackPanel>
                                 <!-- Game Profile with Power Source -->
-                                <StackPanel x:Name="GameProfileWithPowerSource" Visibility="Collapsed">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0"
-                                                    Orientation="Horizontal"
-                                                    Spacing="8"
-                                                    VerticalAlignment="Center">
-                                            <Border Background="#005C2E"
-                                                    CornerRadius="10"
-                                                    Padding="6,1,6,1"
-                                                    VerticalAlignment="Center">
-                                                <TextBlock x:Uid="S_NowPlaying" Text="Now Playing"
-                                                           FontSize="12"
-                                                           FontWeight="SemiBold"
-                                                           Foreground="#A8FFC9" />
-                                            </Border>
-                                            <TextBlock x:Uid="GameProfileTitleWithPower" x:Name="GameProfileTitleWithPower"
-                                                       Text="Game"
-                                                       Style="{StaticResource CardTitleStyle}"
-                                                       Foreground="#FFA500"
-                                                       FontSize="14"
-                                                       VerticalAlignment="Center"
-                                                       TextTrimming="CharacterEllipsis" />
-                                        </StackPanel>
-                                        <Button x:Name="DeleteActiveProfileButtonWithPower"
-                                                Grid.Column="1"
-                                                Content="&#xE74D;"
-                                                FontFamily="Segoe Fluent Icons"
-                                                AutomationProperties.Name="Delete profile"
-                                                FontSize="16"
-                                                Width="40"
-                                                Height="40"
-                                                Padding="0"
-                                                Background="#64FF0000"
-                                                Foreground="White"
-                                                BorderBrush="Transparent"
-                                                BorderThickness="2"
-                                                VerticalAlignment="Center"
-                                                Click="DeleteActiveProfileButton_Click"/>
-                                    </Grid>
-
-                                    <!-- Settings table — Win11-style info table, matching the Legion tab's
-                                         Controller Information table (boxed on PageBackgroundBrush, thin
-                                         separators between rows, Auto+* columns, SemiBold right-aligned values).
-                                         Padding bottom=8 compensates for the last visible row's separator
-                                         being hidden dynamically by UpdateLastVisibleSeparator (see
-                                         GamingWidget.ProfileDisplay.cs), since not every category is
-                                         necessarily saved for a given game. -->
-                                    <Border Background="#2F3338" CornerRadius="6" Padding="12,2,12,8" Margin="0,10,0,0">
-                                        <StackPanel>
-                                            <Grid Margin="0,8,0,0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="112"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="" FontSize="13" Foreground="#B9C0CC"/>
-                                                <TextBlock x:Uid="S_AC" Grid.Column="1" Text="AC" FontSize="13" FontWeight="SemiBold" Foreground="#FFD700" HorizontalAlignment="Center" />
-                                                <TextBlock x:Uid="S_DC" Grid.Column="2" Text="DC" FontSize="13" FontWeight="SemiBold" Foreground="#FF6B6B" HorizontalAlignment="Center" />
-                                            </Grid>
-                                            <Border Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-
-                                            <!-- TDP Mode Row (Legion only) -->
-                                            <StackPanel x:Name="GameACDCProfileTDPModeRow" Visibility="Collapsed">
-                                                <Grid Margin="0,8,0,0">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="112"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock x:Uid="S_TDPMode" Grid.Column="0" Text="TDP Mode" FontSize="13" Foreground="#B9C0CC" />
-                                                    <TextBlock x:Uid="GameACProfileTDPModeText" Grid.Column="1" x:Name="GameACProfileTDPModeText" Text="Balanced" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                    <TextBlock x:Uid="GameDCProfileTDPModeText" Grid.Column="2" x:Name="GameDCProfileTDPModeText" Text="Balanced" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                </Grid>
-                                                <Border x:Name="GameACDCProfileTDPModeSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                            </StackPanel>
-
-                                            <!-- TDP Row -->
-                                            <StackPanel x:Name="GameACDCProfileTDPRow" Visibility="Collapsed">
-                                                <Grid Margin="0,8,0,0">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="112"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock x:Uid="S_TDP" Grid.Column="0" Text="TDP" FontSize="13" Foreground="#B9C0CC" />
-                                                    <TextBlock Grid.Column="1" x:Name="GameACProfileTDPText" Text="15W" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                                    <TextBlock Grid.Column="2" x:Name="GameDCProfileTDPText" Text="15W" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                                </Grid>
-                                                <Border x:Name="GameACDCProfileTDPSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                            </StackPanel>
-
-                                            <!-- CPU Boost Row -->
-                                            <StackPanel x:Name="GameACDCProfileCPUBoostRow" Visibility="Collapsed">
-                                                <Grid Margin="0,8,0,0">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="112"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock x:Uid="S_CPUBoost_2" Grid.Column="0" Text="CPU Boost" FontSize="13" Foreground="#B9C0CC" />
-                                                    <TextBlock x:Uid="GameACProfileCPUBoostText" Grid.Column="1" x:Name="GameACProfileCPUBoostText" Text="Off" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                    <TextBlock x:Uid="GameDCProfileCPUBoostText" Grid.Column="2" x:Name="GameDCProfileCPUBoostText" Text="Off" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                </Grid>
-                                                <Border x:Name="GameACDCProfileCPUBoostSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                            </StackPanel>
-
-                                            <!-- CPU EPP Row -->
-                                            <StackPanel x:Name="GameACDCProfileCPUEPPRow" Visibility="Collapsed">
-                                                <Grid Margin="0,8,0,0">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="112"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock x:Uid="S_CPUEPP" Grid.Column="0" Text="CPU EPP" FontSize="13" Foreground="#B9C0CC" />
-                                                    <TextBlock Grid.Column="1" x:Name="GameACProfileCPUEPPText" Text="0" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                                    <TextBlock Grid.Column="2" x:Name="GameDCProfileCPUEPPText" Text="0" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                                </Grid>
-                                                <Border x:Name="GameACDCProfileCPUEPPSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                            </StackPanel>
-
-                                            <!-- CPU Clock Row -->
-                                            <StackPanel x:Name="GameACDCProfileCPUStateRow" Visibility="Collapsed">
-                                                <Grid Margin="0,8,0,0">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="112"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock x:Uid="S_CPUState" Grid.Column="0" Text="CPU State" FontSize="13" Foreground="#B9C0CC" />
-                                                    <TextBlock Grid.Column="1" x:Name="GameACProfileCPUStateText" Text="5-100%" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                                    <TextBlock Grid.Column="2" x:Name="GameDCProfileCPUStateText" Text="5-100%" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                                </Grid>
-                                                <Border x:Name="GameACDCProfileCPUStateSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                            </StackPanel>
-
-                                            <!-- FPS Limit Row -->
-                                            <StackPanel x:Name="GameACDCProfileFPSLimitRow" Visibility="Collapsed">
-                                                <Grid Margin="0,8,0,0">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="112"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock x:Uid="S_FPSLimit" Grid.Column="0" Text="FPS Limit" FontSize="13" Foreground="#B9C0CC" />
-                                                    <TextBlock x:Uid="GameACProfileFPSLimitText" Grid.Column="1" x:Name="GameACProfileFPSLimitText" Text="Off" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                    <TextBlock x:Uid="GameDCProfileFPSLimitText" Grid.Column="2" x:Name="GameDCProfileFPSLimitText" Text="Off" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                </Grid>
-                                                <Border x:Name="GameACDCProfileFPSLimitSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                            </StackPanel>
-
-                                            <!-- Power Mode Row -->
-                                            <StackPanel x:Name="GameACDCProfilePowerModeRow" Visibility="Collapsed">
-                                                <Grid Margin="0,8,0,0">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="112"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock x:Uid="S_PowerMode" Grid.Column="0" Text="Power Mode" FontSize="13" Foreground="#B9C0CC" />
-                                                    <TextBlock x:Uid="GameACProfilePowerModeText" Grid.Column="1" x:Name="GameACProfilePowerModeText" Text="Balanced" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                    <TextBlock x:Uid="GameDCProfilePowerModeText" Grid.Column="2" x:Name="GameDCProfilePowerModeText" Text="Balanced" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                </Grid>
-                                                <Border x:Name="GameACDCProfilePowerModeSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                            </StackPanel>
-
-                                            <!-- Overlay Level Row -->
-                                            <StackPanel x:Name="GameACDCProfileOverlayLevelRow" Visibility="Collapsed">
-                                                <Grid Margin="0,8,0,0">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="112"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                        <ColumnDefinition Width="*"/>
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock x:Uid="S_Overlay" Grid.Column="0" Text="Overlay" FontSize="13" Foreground="#B9C0CC" />
-                                                    <TextBlock x:Uid="GameACProfileOverlayLevelText" Grid.Column="1" x:Name="GameACProfileOverlayLevelText" Text="Off" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                    <TextBlock x:Uid="GameDCProfileOverlayLevelText" Grid.Column="2" x:Name="GameDCProfileOverlayLevelText" Text="Off" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" />
-                                                </Grid>
-                                                <Border x:Name="GameACDCProfileOverlayLevelSeparator" Height="1" Background="#22FFFFFF" Margin="0,8,0,0"/>
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Border>
-                                </StackPanel>
 
                                 <!-- Game Profile without Power Source -->
                                 <StackPanel x:Name="GameProfileWithoutPowerSource" Visibility="Collapsed">
@@ -2071,6 +1730,7 @@
                                 <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><Grid> <Grid.ColumnDefinitions> <ColumnDefinition Width="*"/> <ColumnDefinition Width="8"/> <ColumnDefinition Width="*"/> </Grid.ColumnDefinitions> <Button x:Uid="RestartHelperButton" x:Name="RestartHelperButton" Grid.Column="0" Content="Restart Helper" HorizontalAlignment="Stretch" Style="{StaticResource StandaloneButtonStyle}" Click="RestartHelperButton_Click" /> <Button x:Uid="KillGoTweaksButton" x:Name="KillGoTweaksButton" Grid.Column="2" Content="Kill GoTweaks Lite" HorizontalAlignment="Stretch" Style="{StaticResource StandaloneButtonStyle}" Click="KillGoTweaksButton_Click" /> </Grid></ctk:SettingsCard>
                                 <ctk:SettingsCard ContentAlignment="Left"><Button x:Uid="ExportLogsButton" x:Name="ExportLogsButton" Content="Export Logs" Style="{StaticResource StandaloneButtonStyle}" Click="ExportLogsButton_Click" /></ctk:SettingsCard>
                                 <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><Grid> <Grid.ColumnDefinitions> <ColumnDefinition Width="*"/> <ColumnDefinition Width="8"/> <ColumnDefinition Width="*"/> </Grid.ColumnDefinitions> <Button x:Uid="ExportAllDataButton" x:Name="ExportAllDataButton" Grid.Column="0" Content="Export All Data" HorizontalAlignment="Stretch" Style="{StaticResource StandaloneButtonStyle}" Click="ExportAllDataButton_Click" /> <Button x:Uid="ImportAllDataButton" x:Name="ImportAllDataButton" Grid.Column="2" Content="Import All Data" HorizontalAlignment="Stretch" Style="{StaticResource StandaloneButtonStyle}" Click="ImportAllDataButton_Click" /> </Grid></ctk:SettingsCard>
+                                <ctk:SettingsCard ContentAlignment="Left"><Button x:Uid="ResetAllSettingsButton" x:Name="ResetAllSettingsButton" Content="Reset All Settings" Foreground="#FF8A80" Style="{StaticResource StandaloneButtonStyle}" Click="ResetAllSettingsButton_Click" /></ctk:SettingsCard>
                                 <ctk:SettingsCard ContentAlignment="Left"><Button x:Uid="PrepareForUninstallButton" x:Name="PrepareForUninstallButton" Content="Prepare for Uninstall" Style="{StaticResource StandaloneButtonStyle}" Click="PrepareForUninstallButton_Click" /></ctk:SettingsCard>
                             </ctk:SettingsExpander.Items>
                         </ctk:SettingsExpander>
@@ -2984,16 +2644,6 @@
                                 </ctk:SettingsExpander.Items>
                             </ctk:SettingsExpander>
 
-                            <!-- Desktop Controls Card -->
-                            <StackPanel Spacing="4" Margin="0,0,0,6">
-                                <ctk:SettingsCard x:Uid="S_DesktopControls" Header="Desktop Controls" Description="RS→Mouse, DPAD/LS→Arrows, A→Enter, B→Esc (Ctrl+Shift+D)" Tapped="ToggleRow_Tapped">
-                                    <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE962;"/></ctk:SettingsCard.HeaderIcon>
-                                    <ToggleSwitch x:Name="LegionDesktopControlsToggle"
-                                    Style="{StaticResource ModernToggleStyle}"
-                                    IsOn="False"/>
-                                </ctk:SettingsCard>
-                            </StackPanel>
-
                             <!-- Deadzones Card -->
                             <ctk:SettingsExpander x:Name="StickDeadzonesExpander">
                                 <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE7FC;"/></ctk:SettingsExpander.HeaderIcon>
@@ -3034,21 +2684,6 @@
                             </ctk:SettingsExpander>
                             </StackPanel>
                             <!-- End Gyro Section -->
-
-                            <!-- Joystick as Mouse Card -->
-                            <ctk:SettingsExpander IsExpanded="True">
-                                <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE962;"/></ctk:SettingsExpander.HeaderIcon>
-                                <ctk:SettingsExpander.Header>
-                                    <TextBlock x:Uid="S_JoystickAsMouse" Text="Joystick as Mouse" />
-                                </ctk:SettingsExpander.Header>
-                                <ctk:SettingsExpander.Description>
-                                    <TextBlock x:Uid="S_UseAJoystickToControl" Text="Use a joystick to control mouse cursor" />
-                                </ctk:SettingsExpander.Description>
-                                <ctk:SettingsExpander.Items>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_Stick" Text="Stick" /></ctk:SettingsCard.Header><ComboBox x:Name="LegionJoystickAsMouseComboBox" Width="120" Style="{StaticResource ModernComboBoxStyle}"> <ComboBoxItem x:Uid="S_Disabled" Content="Disabled" Tag="0" /> <ComboBoxItem x:Uid="S_LeftStick_2" Content="Left Stick" Tag="1" /> <ComboBoxItem x:Uid="S_RightStick_2" Content="Right Stick" Tag="2" /> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard x:Name="LegionJoystickMouseSensGrid" Visibility="Collapsed" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><Grid> <Grid.ColumnDefinitions> <ColumnDefinition Width="100"/> <ColumnDefinition Width="*"/> </Grid.ColumnDefinitions> <TextBlock x:Uid="S_Sensitivity" Text="Sensitivity" VerticalAlignment="Center" Foreground="#B9C0CC" FontSize="14" /> <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"> <Slider x:Name="LegionJoystickMouseSensSlider" Width="120" Minimum="10" Maximum="100" Value="50" Style="{StaticResource ModernSliderStyle}"/> <TextBlock x:Name="LegionJoystickMouseSensValue" Text="50" Width="30" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="#B9C0CC"/> </StackPanel> </Grid></ctk:SettingsCard>
-                                </ctk:SettingsExpander.Items>
-                            </ctk:SettingsExpander>
 
                             </StackPanel>
                             <!-- End Controller Remapping Section -->
@@ -3118,15 +2753,12 @@
                                 </ctk:SettingsCard>
                             </StackPanel>
 
-                            <!-- Fan Curve Graph Card -->
+                            <!-- Fan Card: live fan speed and CPU temperature (the firmware curve of the TDP mode runs the fan) -->
                             <StackPanel x:Name="LegionFanCurveCard">
-                                <ctk:SettingsExpander x:Name="LegionFanCurveExpander" Expanded="LegionFanCurveExpander_Toggled" Collapsed="LegionFanCurveExpander_Toggled">
-                                        <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE9CA;"/></ctk:SettingsExpander.HeaderIcon>
-                                        <ctk:SettingsExpander.Header>
-                                            <TextBlock x:Uid="S_FanCurve" Text="Fan Curve" />
-                                        </ctk:SettingsExpander.Header>
-                                        <ctk:SettingsExpander.Description>
-                                            <StackPanel><StackPanel Margin="0,4,0,0">
+                                <ctk:SettingsCard x:Uid="S_FanCard" Header="Fan">
+                                    <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE9CA;"/></ctk:SettingsCard.HeaderIcon>
+                                    <ctk:SettingsCard.Description>
+                                            <StackPanel Margin="0,4,0,0">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock x:Uid="S_Fan" Text="Fan:" FontSize="13" FontWeight="SemiBold" Foreground="#B9C0CC" VerticalAlignment="Center" Margin="0,0,4,0" />
                                                     <TextBlock x:Uid="FanRPMLabel" x:Name="FanRPMLabel" Text="-- RPM" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource SystemAccentBrush}" VerticalAlignment="Center" />
@@ -3135,38 +2767,8 @@
                                                     <TextBlock x:Uid="S_CPUTemp" Text="CPU Temp:" FontSize="13" FontWeight="SemiBold" Foreground="#B9C0CC" VerticalAlignment="Center" Margin="0,0,4,0" />
                                                     <TextBlock x:Name="FanHeaderTempLabel" Text="--°C" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource SystemAccentBrush}" VerticalAlignment="Center"/>
                                                 </StackPanel>
-                                            </StackPanel><TextBlock x:Name="FanCurveActiveModeLabel"
-                                                       FontSize="12" Foreground="#88B0E0" Margin="0,2,0,0"
-                                                       TextWrapping="Wrap" Visibility="Collapsed"/></StackPanel>
-                                        </ctk:SettingsExpander.Description>
-                                        <ctk:SettingsExpander.Items>
-                                            <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><muxc:Expander x:Name="FanCurveInfoExpander" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False"> <muxc:Expander.Header> <TextBlock x:Uid="S_InfoSafetyNotes" Text="Info &amp; safety notes" FontSize="13" Foreground="#B9C0CC" /> </muxc:Expander.Header> <StackPanel> <Border Background="#3D2A1A" CornerRadius="4" Padding="10" x:Name="FanCurveWarningBorder"> <StackPanel> <TextBlock Foreground="#FFB060" FontWeight="SemiBold" FontSize="13"> ⚠ Aggressive curves can damage hardware </TextBlock> <TextBlock x:Uid="S_Never0Above50C" Foreground="#DDB890" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" Text="• Never 0% above ~50°C" /> </StackPanel> </Border> <Border Background="{StaticResource PageBackgroundBrush}" CornerRadius="4" Padding="10" Margin="0,8,0,0"> <StackPanel> <TextBlock x:Uid="S_ThisCurveIsAppliedThrough" FontSize="12" Foreground="#B9C0CC" TextWrapping="Wrap" Text="• This curve is applied through Lenovo WMI while TDP Mode is Custom, with firmware-enforced floors&#x0a;• Quiet, Balanced and Performance use the firmware's own fan curves&#x0a;• Axis labels (10°C–100°C) are how the curve is stored; firmware may map temps differently" /> </StackPanel> </Border> </StackPanel> </muxc:Expander></ctk:SettingsCard>
-                                            <StackPanel Style="{x:Null}" x:Name="FanCurveContent"><ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_Fan_2" Text="Fan %" /></ctk:SettingsCard.Header></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><Grid Height="150"> <Grid.ColumnDefinitions> <ColumnDefinition Width="30"/> <ColumnDefinition Width="*"/> </Grid.ColumnDefinitions> <!-- Y-axis labels (percentage scale) --> <StackPanel Grid.Column="0" VerticalAlignment="Stretch"> <TextBlock Text="100" FontSize="12" Foreground="#B9C0CC" VerticalAlignment="Top"/> <TextBlock Text="75" FontSize="12" Foreground="#B9C0CC" VerticalAlignment="Top" Margin="0,25,0,0"/> <TextBlock Text="50" FontSize="12" Foreground="#B9C0CC" VerticalAlignment="Top" Margin="0,25,0,0"/> <TextBlock Text="25" FontSize="12" Foreground="#B9C0CC" VerticalAlignment="Top" Margin="0,25,0,0"/> <TextBlock Text="0" FontSize="12" Foreground="#B9C0CC" VerticalAlignment="Bottom"/> </StackPanel> <!-- Canvas for drawing the graph --> <Canvas x:Name="FanCurveCanvas" Grid.Column="1" Background="#1A1A1A" PointerPressed="FanCurveCanvas_PointerPressed" PointerMoved="FanCurveCanvas_PointerMoved" PointerReleased="FanCurveCanvas_PointerReleased" PointerCaptureLost="FanCurveCanvas_PointerReleased" SizeChanged="FanCurveCanvas_SizeChanged"> <!-- Grid lines drawn in code-behind --> <!-- Fill under the curve --> <Polygon x:Name="FanCurveFill" Fill="#3300AAFF" Stroke="Transparent"/> <!-- Firmware protection-floor line (dashed orange reference line) --> <Polyline x:Name="ECFloorPolyline" Stroke="#FF6600" StrokeThickness="1.5" StrokeDashArray="4,2" Opacity="0.7"/> <!-- The curve line --> <Polyline x:Name="FanCurvePolyline" Stroke="#00AAFF" StrokeThickness="2" StrokeLineJoin="Round"/> <!-- Temperature indicator line (vertical dashed line) - on top of curve --> <Line x:Name="TempIndicatorLine" Y1="0" Y2="150" Stroke="#FF8800" StrokeThickness="2" StrokeDashArray="4,2" Visibility="Collapsed"/> <!-- RPM indicator line (horizontal dashed line) - on top of curve --> <Line x:Name="RPMIndicatorLine" X1="0" X2="300" Stroke="#00FF88" StrokeThickness="2" StrokeDashArray="4,2" Visibility="Collapsed"/> <!-- Control points are created in code-behind --> </Canvas> </Grid></ctk:SettingsCard><ctk:SettingsCard x:Name="FanCurveTempAxisGrid" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><Grid> <Grid.ColumnDefinitions> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> </Grid.ColumnDefinitions> <TextBlock Grid.Column="0" Text="10°C" FontSize="12"  Foreground="#B9C0CC" HorizontalAlignment="Left"/> <TextBlock Grid.Column="1" Text="20"   FontSize="12"  Foreground="#B9C0CC" HorizontalAlignment="Left"/> <TextBlock Grid.Column="2" Text="30"   FontSize="12"  Foreground="#B9C0CC" HorizontalAlignment="Left"/> <TextBlock Grid.Column="3" Text="40"   FontSize="12"  Foreground="#B9C0CC" HorizontalAlignment="Left"/> <TextBlock Grid.Column="4" Text="50"   FontSize="12"  Foreground="#B9C0CC" HorizontalAlignment="Left"/> <TextBlock Grid.Column="5" Text="60"   FontSize="12"  Foreground="#B9C0CC" HorizontalAlignment="Left"/> <TextBlock Grid.Column="6" Text="70"   FontSize="12"  Foreground="#B9C0CC" HorizontalAlignment="Left"/> <TextBlock Grid.Column="7" Text="80"   FontSize="12"  Foreground="#B9C0CC" HorizontalAlignment="Left"/> <TextBlock Grid.Column="8" Text="90"   FontSize="12"  Foreground="#B9C0CC" HorizontalAlignment="Left"/> <TextBlock Grid.Column="8" Text="100°C" FontSize="12" Foreground="#B9C0CC" HorizontalAlignment="Right"/> </Grid></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><TextBlock x:Name="FanCurveLockedAxisHint" Visibility="Collapsed" FontSize="12" Foreground="#B9C0CC" HorizontalAlignment="Center"/></ctk:SettingsCard><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><StackPanel Orientation="Horizontal" HorizontalAlignment="Center"> <TextBlock x:Uid="CurrentTempPrefixLabel" x:Name="CurrentTempPrefixLabel" Text="CPU Temp: " FontSize="13" Foreground="#B9C0CC" /> <TextBlock x:Name="CurrentTempLabel" Text="--°C" FontSize="13" Foreground="#FF8800" FontWeight="SemiBold"/> </StackPanel></ctk:SettingsCard><StackPanel x:Name="ECFloorLegendPanel" Orientation="Horizontal" HorizontalAlignment="Center"><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><Line X1="0" Y1="0" X2="20" Y2="0" Stroke="#FF8800" StrokeThickness="2" StrokeDashArray="4,2" VerticalAlignment="Center"/></ctk:SettingsCard><ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_ECProtectionFloor" Text=" EC Protection Floor" /></ctk:SettingsCard.Header></ctk:SettingsCard></StackPanel></StackPanel>
-                                        </ctk:SettingsExpander.Items>
-                                    </ctk:SettingsExpander>
-                            </StackPanel>
-
-                            <!-- Battery Section Header -->
-                            <TextBlock x:Uid="S_Battery" Text="Battery" Style="{StaticResource SectionHeaderStyle}" />
-
-                            <!-- Battery Charge Limit Card -->
-                            <StackPanel Spacing="4" Margin="0,0,0,6">
-                                <ctk:SettingsCard x:Uid="S_ChargeLimit80" Header="Charge Limit (80%)" Description="Limit battery charge to extend lifespan" Tapped="ToggleRow_Tapped">
-                                    <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xEA95;"/></ctk:SettingsCard.HeaderIcon>
-                                    <ToggleSwitch x:Name="LegionChargeLimitToggle"
-                                    Style="{StaticResource ModernToggleStyle}"
-                                    IsOn="False"/>
-                                </ctk:SettingsCard>
-                            </StackPanel>
-
-                            <!-- Game Bar Section: put GoTweaks in the device-maker slot left of Home -->
-                            <TextBlock x:Uid="S_GameBar" Text="Game Bar" Style="{StaticResource SectionHeaderStyle}" />
-                            <StackPanel Spacing="4" Margin="0,0,0,6">
-                                <ctk:SettingsCard x:Uid="S_ShowGoTweaksFirst" Header="Show GoTweaks first" Description="Takes Legion Space's spot left of Home. Game Bar closes to apply; open it again." Tapped="ToggleRow_Tapped">
-                                    <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE7FC;"/></ctk:SettingsCard.HeaderIcon>
-                                    <ToggleSwitch x:Name="GameBarFirstSlotToggle"
-                                    Style="{StaticResource ModernToggleStyle}"
-                                    IsOn="False"/>
+                                            </StackPanel>
+                                    </ctk:SettingsCard.Description>
                                 </ctk:SettingsCard>
                             </StackPanel>
 
@@ -3198,94 +2800,6 @@
                 </ScrollViewer>
 
                 <!-- GPD TAB -->
-                <ScrollViewer x:Name="GPDScrollViewer" VerticalScrollBarVisibility="Auto" Visibility="Collapsed"
-                              BringIntoViewOnFocusChange="True">
-                    <StackPanel Padding="16,8,16,16" Spacing="4">
-
-                        <!-- Device Status Card -->
-                        <ctk:SettingsCard>
-                            <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE7F8;"/></ctk:SettingsCard.HeaderIcon>
-                            <ctk:SettingsCard.Header>
-                                <TextBlock x:Uid="GPDDeviceNameText" x:Name="GPDDeviceNameText" Text="GPD Device" />
-                            </ctk:SettingsCard.Header>
-                            <ctk:SettingsCard.Description>
-                                <TextBlock x:Uid="GPDConnectionStatusText" x:Name="GPDConnectionStatusText" Text="Detecting..." />
-                            </ctk:SettingsCard.Description>
-                        </ctk:SettingsCard>
-
-                        <!-- Fan Control Card (Win 5 specific) -->
-                        <StackPanel x:Name="GPDFanControlSection" Visibility="Collapsed">
-                            <TextBlock x:Uid="S_FanControl" Text="Fan Control" Style="{StaticResource SectionHeaderStyle}" />
-
-                            <ctk:SettingsExpander IsExpanded="True">
-                                <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE9CA;"/></ctk:SettingsExpander.HeaderIcon>
-                                <ctk:SettingsExpander.Header>
-                                    <TextBlock x:Uid="S_FanSettings" Text="Fan Settings" />
-                                </ctk:SettingsExpander.Header>
-                                <ctk:SettingsExpander.Items>
-                                    <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><StackPanel Orientation="Horizontal"> <TextBlock x:Uid="S_Fan_3" Text="Fan: " Style="{StaticResource CardCaptionStyle}" /> <TextBlock x:Uid="GPDFanRPMText" x:Name="GPDFanRPMText" Text="-- RPM" Style="{StaticResource CardCaptionStyle}" /> </StackPanel></ctk:SettingsCard>
-                                    <ctk:SettingsCard x:Uid="S_FanCurve_2" Header="Fan Curve" Description="Software-controlled fan curve based on CPU temperature" Tapped="ToggleRow_Tapped">
-                                        <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE9CA;"/></ctk:SettingsCard.HeaderIcon>
-                                        <ToggleSwitch x:Name="GPDFanCurveToggle"
-                                        Style="{StaticResource ModernToggleStyle}"
-                                        IsOn="False"
-                                        Toggled="GPDFanCurveToggle_Toggled"
-                                        XYFocusUp="{x:Bind GPDNavItem}"/>
-                                    </ctk:SettingsCard>
-                                    <StackPanel Style="{x:Null}" x:Name="GPDManualFanContent"><ctk:SettingsCard Tapped="ToggleRow_Tapped">
-                                            <ctk:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE7FC;"/></ctk:SettingsCard.HeaderIcon>
-                                            <ctk:SettingsCard.Header>
-                                                <TextBlock x:Uid="S_FanMode" Text="Fan Mode" />
-                                            </ctk:SettingsCard.Header>
-                                            <ctk:SettingsCard.Description>
-                                                <TextBlock x:Uid="GPDFanModeText" x:Name="GPDFanModeText" Text="Auto" />
-                                            </ctk:SettingsCard.Description>
-                                            <ToggleSwitch x:Name="GPDFanModeToggle" Style="{StaticResource ModernToggleStyle}" IsOn="False" Toggled="GPDFanModeToggle_Toggled"/>
-                                        </ctk:SettingsCard><StackPanel x:Name="GPDFanSpeedSection" Visibility="Collapsed"><ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_FanSpeed" Text="Fan Speed" /></ctk:SettingsCard.Header><ctk:SettingsCard.Description><TextBlock TextWrapping="Wrap" x:Name="GPDFanSpeedValueText" Text="50%"/></ctk:SettingsCard.Description><Slider x:Name="GPDFanSpeedSlider" Style="{StaticResource ModernSliderStyle}" Minimum="30" Maximum="100" Value="50" ValueChanged="GPDFanSpeedSlider_ValueChanged"/></ctk:SettingsCard></StackPanel></StackPanel>
-                                    <ctk:SettingsCard x:Name="GPDFanCurveContent" Visibility="Collapsed" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><StackPanel> <!-- Preset + Expand toggle row --> <ctk:SettingsExpander x:Name="GPDFanCurveExpander" Expanded="GPDFanCurveExpander_Toggled" Collapsed="GPDFanCurveExpander_Toggled"> <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE9CA;"/></ctk:SettingsExpander.HeaderIcon> <ctk:SettingsExpander.Header> <TextBlock x:Uid="S_GPDFanCurveHeader" Text="Fan Curve"/> </ctk:SettingsExpander.Header> <ComboBox x:Name="GPDFanCurvePresetComboBox" Width="130" HorizontalAlignment="Left" SelectionChanged="GPDFanCurvePresetComboBox_SelectionChanged"> <ComboBoxItem x:Uid="S_Silent" Content="Silent" Tag="Silent" /> <ComboBoxItem x:Uid="S_Balanced" Content="Balanced" Tag="Balanced" /> <ComboBoxItem x:Uid="S_Performance" Content="Performance" Tag="Performance" /> <ComboBoxItem x:Uid="S_MaxCooling" Content="Max Cooling" Tag="MaxCooling" /> <ComboBoxItem x:Uid="S_Custom" Content="Custom" Tag="Custom" IsSelected="True" /> </ComboBox> <ctk:SettingsExpander.Items> <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"> <StackPanel x:Name="GPDFanCurveGraphContent" Margin="0,12,0,0"> <!-- Y-axis label --> <TextBlock x:Uid="S_Fan_2" Text="Fan %" FontSize="12" Foreground="#B9C0CC" Margin="0,0,0,4" /> <!-- Graph area --> <Grid Height="150"> <Grid.ColumnDefinitions> <ColumnDefinition Width="30"/> <ColumnDefinition Width="*"/> </Grid.ColumnDefinitions> <!-- Y-axis labels --> <StackPanel Grid.Column="0" VerticalAlignment="Stretch"> <TextBlock Text="100" FontSize="12" Foreground="#B9C0CC" VerticalAlignment="Top"/> <TextBlock Text="75" FontSize="12" Foreground="#B9C0CC" VerticalAlignment="Top" Margin="0,25,0,0"/> <TextBlock Text="50" FontSize="12" Foreground="#B9C0CC" VerticalAlignment="Top" Margin="0,25,0,0"/> <TextBlock Text="25" FontSize="12" Foreground="#B9C0CC" VerticalAlignment="Top" Margin="0,25,0,0"/> <TextBlock Text="0" FontSize="12" Foreground="#B9C0CC" VerticalAlignment="Bottom"/> </StackPanel> <!-- Canvas for drawing the graph --> <Canvas x:Name="GPDFanCurveCanvas" Grid.Column="1" Background="#1A1A1A" PointerPressed="GPDFanCurveCanvas_PointerPressed" PointerMoved="GPDFanCurveCanvas_PointerMoved" PointerReleased="GPDFanCurveCanvas_PointerReleased" PointerCaptureLost="GPDFanCurveCanvas_PointerReleased" SizeChanged="GPDFanCurveCanvas_SizeChanged"> <!-- Fill under the curve --> <Polygon x:Name="GPDFanCurveFill" Fill="#3300AAFF" Stroke="Transparent"/> <!-- The curve line --> <Polyline x:Name="GPDFanCurvePolyline" Stroke="#00AAFF" StrokeThickness="2" StrokeLineJoin="Round"/> <!-- Temperature indicator line (vertical dashed orange) --> <Line x:Name="GPDTempIndicatorLine" Y1="0" Y2="150" Stroke="#FF8800" StrokeThickness="2" StrokeDashArray="4,2" Visibility="Collapsed"/> <!-- Control points created in code-behind --> </Canvas> </Grid> <!-- X-axis labels (30°C to 100°C) --> <Grid Margin="30,4,0,0"> <Grid.ColumnDefinitions> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*"/> </Grid.ColumnDefinitions> <TextBlock Grid.Column="0" Text="30°C" FontSize="12" Foreground="#B9C0CC" HorizontalAlignment="Left"/> <TextBlock Grid.Column="1" Text="46°C" FontSize="12" Foreground="#B9C0CC" HorizontalAlignment="Left"/> <TextBlock Grid.Column="2" Text="62°C" FontSize="12" Foreground="#B9C0CC" HorizontalAlignment="Center"/> <TextBlock Grid.Column="3" Text="78°C" FontSize="12" Foreground="#B9C0CC" HorizontalAlignment="Right"/> <TextBlock Grid.Column="4" Text="100°C" FontSize="12" Foreground="#B9C0CC" HorizontalAlignment="Right"/> </Grid> <!-- Current CPU temperature display --> <StackPanel Orientation="Horizontal" Margin="0,8,0,0" HorizontalAlignment="Center"> <TextBlock x:Uid="S_CPUTemp_2" Text="CPU Temp: " FontSize="13" Foreground="#B9C0CC" /> <TextBlock x:Name="GPDCurrentTempLabel" Text="--°C" FontSize="13" Foreground="#FF8800" FontWeight="SemiBold"/> </StackPanel> </StackPanel> </ctk:SettingsCard> </ctk:SettingsExpander.Items> </ctk:SettingsExpander> </StackPanel></ctk:SettingsCard>
-                                </ctk:SettingsExpander.Items>
-                            </ctk:SettingsExpander>
-                        </StackPanel>
-
-                        <!-- Button Remapping Section (Win 5 specific) -->
-                        <StackPanel x:Name="GPDButtonRemapSection" Visibility="Collapsed">
-                            <TextBlock x:Uid="S_ButtonRemapping" Text="Button Remapping" Style="{StaticResource SectionHeaderStyle}" />
-
-                            <ctk:SettingsExpander x:Name="GPDButtonRemapExpander">
-                                <ctk:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE8AB;"/></ctk:SettingsExpander.HeaderIcon>
-                                <ctk:SettingsExpander.Header>
-                                    <TextBlock x:Uid="S_ButtonRemapping" Text="Button Remapping" />
-                                </ctk:SettingsExpander.Header>
-                                <ctk:SettingsExpander.Description>
-                                    <TextBlock x:Uid="S_RemapControllerButtonsToKeyboard" Text="Remap controller buttons to keyboard or mouse" />
-                                </ctk:SettingsExpander.Description>
-                                <ctk:SettingsExpander.Items>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_FaceButtons" Text="Face Buttons" /></ctk:SettingsCard.Header></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" Text="A"/></ctk:SettingsCard.Header><ComboBox x:Name="GPDButtonAComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDButtonComboBox_SelectionChanged" Tag="A"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" Text="B"/></ctk:SettingsCard.Header><ComboBox x:Name="GPDButtonBComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDButtonComboBox_SelectionChanged" Tag="B"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" Text="X"/></ctk:SettingsCard.Header><ComboBox x:Name="GPDButtonXComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDButtonComboBox_SelectionChanged" Tag="X"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" Text="Y"/></ctk:SettingsCard.Header><ComboBox x:Name="GPDButtonYComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDButtonComboBox_SelectionChanged" Tag="Y"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_DPad" Text="D-Pad" /></ctk:SettingsCard.Header></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_Up" Text="Up" /></ctk:SettingsCard.Header><ComboBox x:Name="GPDButtonDPadUpComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDButtonComboBox_SelectionChanged" Tag="DPadUp"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_Down" Text="Down" /></ctk:SettingsCard.Header><ComboBox x:Name="GPDButtonDPadDownComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDButtonComboBox_SelectionChanged" Tag="DPadDown"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_Left_2" Text="Left" /></ctk:SettingsCard.Header><ComboBox x:Name="GPDButtonDPadLeftComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDButtonComboBox_SelectionChanged" Tag="DPadLeft"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_Right_2" Text="Right" /></ctk:SettingsCard.Header><ComboBox x:Name="GPDButtonDPadRightComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDButtonComboBox_SelectionChanged" Tag="DPadRight"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_StickButtons" Text="Stick Buttons" /></ctk:SettingsCard.Header></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" Text="L3"/></ctk:SettingsCard.Header><ComboBox x:Name="GPDButtonL3ComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDButtonComboBox_SelectionChanged" Tag="L3"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" Text="R3"/></ctk:SettingsCard.Header><ComboBox x:Name="GPDButtonR3ComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDButtonComboBox_SelectionChanged" Tag="R3"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_LeftStick" Text="Left Stick" /></ctk:SettingsCard.Header></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_LSLeft" Text="LS Left" /></ctk:SettingsCard.Header><ComboBox x:Name="GPDButtonLSLeftComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDButtonComboBox_SelectionChanged" Tag="LSLeft"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_LSRight" Text="LS Right" /></ctk:SettingsCard.Header><ComboBox x:Name="GPDButtonLSRightComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDButtonComboBox_SelectionChanged" Tag="LSRight"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" x:Uid="S_BackPaddles" Text="Back Paddles" /></ctk:SettingsCard.Header></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" Text="L4"/></ctk:SettingsCard.Header><ComboBox x:Name="GPDL4PaddleComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDL4PaddleComboBox_SelectionChanged"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard><ctk:SettingsCard.Header><TextBlock TextWrapping="Wrap" Text="R4"/></ctk:SettingsCard.Header><ComboBox x:Name="GPDR4PaddleComboBox" Style="{StaticResource ModernComboBoxStyle}" SelectionChanged="GPDR4PaddleComboBox_SelectionChanged"> <x:String>Disabled</x:String> <x:String>F1</x:String><x:String>F2</x:String><x:String>F3</x:String><x:String>F4</x:String><x:String>F5</x:String><x:String>F6</x:String><x:String>F7</x:String><x:String>F8</x:String><x:String>F9</x:String><x:String>F10</x:String><x:String>F11</x:String><x:String>F12</x:String> <x:String>F13</x:String><x:String>F14</x:String><x:String>F15</x:String><x:String>F16</x:String><x:String>F17</x:String> <x:String>Enter</x:String><x:String>Escape</x:String><x:String>Space</x:String><x:String>Tab</x:String><x:String>Backspace</x:String> <x:String>Up</x:String><x:String>Down</x:String><x:String>Left</x:String><x:String>Right</x:String> <x:String>Home</x:String><x:String>End</x:String><x:String>PageUp</x:String><x:String>PageDown</x:String><x:String>Insert</x:String><x:String>Delete</x:String> <x:String>Left Ctrl</x:String><x:String>Left Shift</x:String><x:String>Left Alt</x:String><x:String>Left Win</x:String> <x:String>Right Ctrl</x:String><x:String>Right Shift</x:String><x:String>Right Alt</x:String> <x:String>Mouse Left</x:String><x:String>Mouse Right</x:String><x:String>Mouse Middle</x:String> <x:String>Mouse Wheel Up</x:String><x:String>Mouse Wheel Down</x:String> </ComboBox></ctk:SettingsCard>
-                                    <ctk:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"><Grid> <Grid.ColumnDefinitions> <ColumnDefinition Width="*"/> <ColumnDefinition Width="8"/> <ColumnDefinition Width="*"/> </Grid.ColumnDefinitions> <Button x:Uid="GPDApplyMappingsButton" x:Name="GPDApplyMappingsButton" Grid.Column="0" Content="Apply Mappings" HorizontalAlignment="Stretch" Style="{StaticResource StandaloneButtonStyle}" Click="GPDApplyMappingsButton_Click" /> <Button x:Uid="GPDRestoreDefaultsButton" x:Name="GPDRestoreDefaultsButton" Grid.Column="2" Content="Restore Defaults" HorizontalAlignment="Stretch" Style="{StaticResource StandaloneButtonStyle}" Click="GPDRestoreDefaultsButton_Click" /> </Grid></ctk:SettingsCard>
-                                </ctk:SettingsExpander.Items>
-                            </ctk:SettingsExpander>
-                        </StackPanel>
-
-                    </StackPanel>
-                </ScrollViewer>
 
 
             </Grid>

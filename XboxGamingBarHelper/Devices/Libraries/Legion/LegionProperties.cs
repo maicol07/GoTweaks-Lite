@@ -478,115 +478,6 @@ namespace XboxGamingBarHelper.Devices.Libraries.Legion
         }
     }
 
-    // Per-mode fan curve channel — payload format "<mode>:v0,v1,…,v9".
-    // Helper pushes 4 messages on connect (one per TdpMode: 1=Quiet, 2=Balanced,
-    // 3=Performance, 255=Custom) so the widget can cache every mode's saved curve and
-    // let the user edit a non-active mode without changing the running power mode.
-    // Widget→helper: same payload — helper updates the named mode's slot, persists,
-    // and only writes hardware if the named mode happens to be active.
-    internal class LegionFanCurvePerModeProperty : HelperProperty<string, LegionManager>
-    {
-        private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
-        // Tracks the last payload we *originated* (helper-side push to widget), so
-        // we don't fire the parser on our own outbound. Pre-set in PushOutbound
-        // BEFORE SetValue so the equality guard in NotifyPropertyChanged trips.
-        private string _lastOutboundValue = "";
-
-        public LegionFanCurvePerModeProperty(LegionManager inManager)
-            : base("", null, Function.LegionFanCurvePerMode, inManager) { }
-
-        // Outbound-only push from helper to widget. Marks the payload as "ours"
-        // before driving SetValue → NotifyPropertyChanged sees the match and
-        // skips the parser. The base call still pushes to the widget.
-        public void PushOutbound(string payload)
-        {
-            _lastOutboundValue = payload;
-            SetValue(payload);
-        }
-
-        protected override void NotifyPropertyChanged(string propertyName = "")
-        {
-            // base.NotifyPropertyChanged sends the value over the pipe to the widget
-            // regardless of source — that's correct for both helper-originated push
-            // and widget→helper echo. The parser only runs for genuine widget edits.
-            base.NotifyPropertyChanged(propertyName);
-            if (Value == _lastOutboundValue) return;
-            Manager?.OnFanCurvePerModePayload(Value);
-        }
-    }
-
-    // Fan curve data property - manages all 10 fan speed values as a comma-separated string
-    internal class LegionFanCurveDataProperty : HelperProperty<string, LegionManager>
-    {
-        private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
-        private bool _initialized = false;
-        private string _lastSentValue = null;
-
-        public LegionFanCurveDataProperty(string initialValue, LegionManager inManager)
-            : base(initialValue, null, Function.LegionFanCurveData, inManager)
-        {
-            _lastSentValue = initialValue; // Track initial value to avoid re-sending same curve
-        }
-
-        // Default fan curve string for comparison
-        private const string DEFAULT_FAN_CURVE = "44,48,55,60,71,79,87,87,100,100";
-
-        /// <summary>
-        /// Aligns Value AND _lastSentValue to <paramref name="curveStr"/> without
-        /// triggering NotifyPropertyChanged. Used after the actual-mode WMI read
-        /// settles so EnableDeviceWrites doesn't push the stale default-mode curve
-        /// the constructor was initialized with.
-        /// </summary>
-        public void AlignSilent(string curveStr)
-        {
-            if (string.IsNullOrEmpty(curveStr)) return;
-            SetValueSilent(curveStr);
-            _lastSentValue = curveStr;
-        }
-
-        /// <summary>
-        /// Call this after initial sync is complete to enable device writes.
-        /// Only pushes the device-read value to widget if it's NOT the default curve.
-        /// The WMI Fan_Get_Table typically returns defaults; actual custom curves may be stored elsewhere.
-        /// </summary>
-        public void EnableDeviceWrites()
-        {
-            // Only push to widget if we got a NON-default curve from the device
-            // If WMI returned defaults, let the widget keep its own state
-            bool isDefaultCurve = _lastSentValue == DEFAULT_FAN_CURVE;
-
-            if (!isDefaultCurve && !string.IsNullOrEmpty(_lastSentValue))
-            {
-                Logger.Info($"Fan curve device writes enabled, pushing non-default curve to widget: {_lastSentValue}");
-                SetValue(_lastSentValue);
-            }
-            else
-            {
-                Logger.Info($"Fan curve device writes enabled, NOT pushing default curve to widget (device returned defaults)");
-            }
-
-            // Now enable device writes for future changes
-            _initialized = true;
-        }
-
-        protected override void NotifyPropertyChanged(string propertyName = "")
-        {
-            base.NotifyPropertyChanged(propertyName);
-            Logger.Info($"LegionFanCurveData changed to {Value}, initialized={_initialized}, lastSent={_lastSentValue}");
-
-            // Always apply: SetFanCurveFromString updates the active curve in the helper,
-            // persists to the per-mode LocalSettings slot, and (if in Custom mode) writes
-            // through to the WMI Fan_Set_Table. The Custom-mode gate moved into
-            // ApplyFanCurve so the per-mode persistence + EC-override active curve update
-            // run regardless of which mode is active.
-            if (_initialized && Value != _lastSentValue)
-            {
-                _lastSentValue = Value;
-                Manager?.SetFanCurveFromString(Value);
-            }
-        }
-    }
-
     // CPU temperature property - read-only, updated by LegionManager periodically
     internal class LegionCPUCurrentTempProperty : HelperProperty<int, LegionManager>
     {
@@ -718,23 +609,6 @@ namespace XboxGamingBarHelper.Devices.Libraries.Legion
             base.NotifyPropertyChanged(propertyName);
             Logger.Info($"LegionPowerLight changed to {Value}");
             Manager?.SetPowerLight(Value);
-        }
-    }
-
-    // Battery Charge Limit (80%)
-    internal class LegionChargeLimitProperty : HelperProperty<bool, LegionManager>
-    {
-        private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
-
-        public LegionChargeLimitProperty(bool initialValue, LegionManager inManager) : base(initialValue, null, Function.LegionChargeLimit, inManager)
-        {
-        }
-
-        protected override void NotifyPropertyChanged(string propertyName = "")
-        {
-            base.NotifyPropertyChanged(propertyName);
-            Logger.Info($"LegionChargeLimit changed to {Value}");
-            Manager?.SetChargeLimit(Value);
         }
     }
 
@@ -1242,40 +1116,6 @@ namespace XboxGamingBarHelper.Devices.Libraries.Legion
         }
     }
 
-    // Joystick as Mouse Mode (0=Disabled, 1=Left Stick, 2=Right Stick)
-    internal class LegionJoystickAsMouseModeProperty : HelperProperty<int, LegionManager>
-    {
-        private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
-
-        public LegionJoystickAsMouseModeProperty(int initialValue, LegionManager inManager) : base(initialValue, null, Function.LegionJoystickAsMouseMode, inManager)
-        {
-        }
-
-        protected override void NotifyPropertyChanged(string propertyName = "")
-        {
-            base.NotifyPropertyChanged(propertyName);
-            Logger.Info($"LegionJoystickAsMouseMode changed to {Value}");
-            Manager?.SetJoystickAsMouseMode(Value);
-        }
-    }
-
-    // Joystick Mouse Sensitivity (10-100)
-    internal class LegionJoystickMouseSensProperty : HelperProperty<int, LegionManager>
-    {
-        private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
-
-        public LegionJoystickMouseSensProperty(int initialValue, LegionManager inManager) : base(initialValue, null, Function.LegionJoystickMouseSens, inManager)
-        {
-        }
-
-        protected override void NotifyPropertyChanged(string propertyName = "")
-        {
-            base.NotifyPropertyChanged(propertyName);
-            Logger.Info($"LegionJoystickMouseSens changed to {Value}");
-            Manager?.SetJoystickMouseSens(Value);
-        }
-    }
-
     // Gamepad Button Mapping (JSON string for all 24 buttons)
     internal class LegionGamepadMappingProperty : HelperProperty<string, LegionManager>
     {
@@ -1290,24 +1130,6 @@ namespace XboxGamingBarHelper.Devices.Libraries.Legion
             base.NotifyPropertyChanged(propertyName);
             Logger.Info($"LegionGamepadMapping changed to {Value}");
             Manager?.ApplyGamepadButtonMappings(Value);
-        }
-    }
-
-    // Desktop Controls Preset (state tracking - actual application via JoystickAsMouseMode + GamepadButtonMapping)
-    internal class LegionDesktopControlsProperty : HelperProperty<bool, LegionManager>
-    {
-        private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
-
-        public LegionDesktopControlsProperty(bool initialValue, LegionManager inManager) : base(initialValue, null, Function.LegionDesktopControls, inManager)
-        {
-        }
-
-        protected override void NotifyPropertyChanged(string propertyName = "")
-        {
-            base.NotifyPropertyChanged(propertyName);
-            Logger.Info($"LegionDesktopControls changed to {Value}");
-            // Note: Actual application happens through JoystickAsMouseMode and GamepadButtonMapping
-            // properties, so this property mainly serves as state tracking for the UI toggle
         }
     }
 

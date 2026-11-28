@@ -242,6 +242,10 @@ namespace XboxGamingBar
             }
         }
 
+        /// <summary>The current Windows accent (Light2 variant, as used on dark backgrounds).</summary>
+        internal static Windows.UI.Color CurrentAccentColor =>
+            (Windows.UI.Color)Application.Current.Resources["SystemAccentColorLight2"];
+
         /// <summary>
         /// Refresh Quick Settings tiles when Legion status changes
         /// </summary>
@@ -296,7 +300,6 @@ namespace XboxGamingBar
             AddTileDefinition("Keyboard", "Keyboard", "\uE765", isTrigger: true, order: order++);
             AddTileDefinition("LegionTouchpad", "Touchpad", "\uE962", order: order++);
             AddTileDefinition("Touchscreen", "Touchscreen", "\uE815", order: order++);
-            AddTileDefinition("LegionDesktopControls", "Desktop", "\uE7F4", order: order++);
             // Legion Space style X-Input / D-Input switch; state text shows the active mode.
             AddTileDefinition("LegionControllerMode", "Input Mode", "\uE7FC", order: order++);
 
@@ -305,7 +308,6 @@ namespace XboxGamingBar
             AddTileDefinition("LegionVibration", "Vibration", "\uE877", order: order++); // Vibrate
             AddTileDefinition("LegionVibrationMode", "Vib. Mode", "\uE877", order: order++); // Vibrate
             AddTileDefinition("LegionPowerLight", "Power Light", "\uE781", order: order++); // LEDLight
-            AddTileDefinition("LegionChargeLimit", "Charge Limit", "\uEA95", order: order++); // BatterySaver10
             AddTileDefinition("LegionFanFullSpeed", "Fan Max", "\uE9CA", order: order++);
             AddTileDefinition("Battery", "Battery", "\uE83F", order: order++); // Battery10
 
@@ -539,7 +541,7 @@ namespace XboxGamingBar
                 }
                 else
                 {
-                    // Default selection: one Battery, CPU, GPU, SoC and Memory cell each
+                    // Default selection: one Battery, CPU (with SoC temperature and TDP), GPU and Memory cell each
                     selectedMetrics.AddRange(new[] { MetricType.BatteryLevel, MetricType.TimeRemaining, MetricType.CPUUsage, MetricType.GPUUsage, MetricType.SoCTemp, MetricType.TDP, MetricType.MemoryUsage, MetricType.VRAMUsage });
                 }
 

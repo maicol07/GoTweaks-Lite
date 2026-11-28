@@ -1,4 +1,4 @@
-﻿using NLog;
+using NLog;
 using Shared.Constants;
 using Shared.Data;
 using Shared.IPC;
@@ -21,7 +21,6 @@ using XboxGamingBarHelper.AMD;
 using XboxGamingBarHelper.Core;
 using XboxGamingBarHelper.ControllerEmulation;
 using XboxGamingBarHelper.ControllerEmulation.Viiper;
-using XboxGamingBarHelper.Devices.Libraries.GPD;
 using XboxGamingBarHelper.Devices.Libraries.Legion;
 using XboxGamingBarHelper.LosslessScaling;
 using XboxGamingBarHelper.OnScreenDisplay;
@@ -112,7 +111,6 @@ namespace XboxGamingBarHelper
         private static LegionManager legionManager;
         private static ControllerEmulationManager controllerEmulationManager;
         private static ViiperEmulationManager viiperEmulationManager;
-        private static GPDManager gpdManager;
         private static XboxGamingBarHelper.AutoTDP.AutoTDPManager autoTDPManager;
         private static List<IManager> Managers;
 
@@ -291,6 +289,13 @@ namespace XboxGamingBarHelper
             // Log startup info
             Logger.Info($"=== Helper starting, PID={Process.GetCurrentProcess().Id} ===");
             LogManager.Flush();
+
+            // Runtime/interop check that changes nothing, then exit (Startup/Program.SelfTest.cs).
+            if (args != null && args.Contains("--self-test"))
+            {
+                Environment.ExitCode = RunSelfTest();
+                return;
+            }
 
             // Early process-uniqueness gate. Catches the case where a previous helper
             // crashed/zombied (released or disposed its single-instance mutex but didn't
@@ -776,11 +781,6 @@ namespace XboxGamingBarHelper
                 {
                     Logger.Info("Widget connected via Named Pipe");
                     SendGyroBiasOffsetToWidget();
-                    // Snapshot every saved per-mode fan curve + unlock state so the
-                    // widget can populate its cache and let the user edit any mode
-                    // without changing the running power mode.
-                    try { legionManager?.PushAllPerModeStateToWidget(); }
-                    catch (Exception ex) { Logger.Warn($"Failed to push per-mode fan curve state on connect: {ex.Message}"); }
                     // Controller battery/connection state is change-gated at the source, so a
                     // widget connecting after the last change (boot: battery pinned at 100%)
                     // would otherwise show "--" / Detached until something changes. The widget
@@ -926,7 +926,7 @@ namespace XboxGamingBarHelper
             Logger.Info($"[TIMING] Pipe server started early: {pipeTimer.ElapsedMilliseconds}ms");
 
             // PRE-POPULATE DeviceDetector cache BEFORE parallel initialization
-            // This avoids duplicate WMI queries when LegionManager and GPDManager both call DetectDevice()
+            // This avoids duplicate WMI queries when several managers call DetectDevice()
             var deviceTimer = System.Diagnostics.Stopwatch.StartNew();
             var deviceInfo = Devices.DeviceDetector.DetectDevice();
             deviceTimer.Stop();
@@ -939,7 +939,7 @@ namespace XboxGamingBarHelper
 
             // Wave 1: Independent managers (no dependencies) - run in parallel
             var wave1Timer = System.Diagnostics.Stopwatch.StartNew();
-            Logger.Info("Wave 1: PerformanceManager, ProfileManager, AMDManager, LosslessScalingManager, SettingsManager, LegionManager, GPDManager");
+            Logger.Info("Wave 1: PerformanceManager, ProfileManager, AMDManager, LosslessScalingManager, SettingsManager, LegionManager");
             LogManager.Flush();
 
             PerformanceManager tempPerfMgr = null;
@@ -948,7 +948,6 @@ namespace XboxGamingBarHelper
             LosslessScalingManager tempLosslessMgr = null;
             SettingsManager tempSettingsMgr = null;
             LegionManager tempLegionMgr = null;
-            GPDManager tempGpdMgr = null;
 
             var wave1Tasks = new[]
             {
@@ -975,10 +974,6 @@ namespace XboxGamingBarHelper
                 Task.Run(() => {
                     try { tempLegionMgr = new LegionManager(); Logger.Info("Wave1: LegionManager DONE"); }
                     catch (Exception ex) { Logger.Error(ex, "Wave1: LegionManager FAILED"); throw; }
-                }),
-                Task.Run(() => {
-                    try { tempGpdMgr = new GPDManager(); Logger.Info("Wave1: GPDManager DONE"); }
-                    catch (Exception ex) { Logger.Error(ex, "Wave1: GPDManager FAILED"); throw; }
                 })
             };
 
@@ -1005,7 +1000,6 @@ namespace XboxGamingBarHelper
             losslessScalingManager = tempLosslessMgr;
             settingsManager = tempSettingsMgr;
             legionManager = tempLegionMgr;
-            gpdManager = tempGpdMgr;
 
             wave1Timer.Stop();
             Logger.Info($"[TIMING] Wave 1 (parallel): {wave1Timer.ElapsedMilliseconds}ms");
@@ -1054,11 +1048,9 @@ namespace XboxGamingBarHelper
 
             // Set PerformanceManager reference in LegionManager for CPU temperature sensor access
             legionManager.SetPerformanceManager(performanceManager);
-            controllerEmulationManager = new ControllerEmulationManager(legionManager, gpdManager, settingsManager);
+            controllerEmulationManager = new ControllerEmulationManager(legionManager, settingsManager);
             viiperEmulationManager = new ViiperEmulationManager(settingsManager, controllerEmulationManager, legionManager);
 
-            // Set PerformanceManager reference in GPDManager for software fan curve CPU temperature access
-            gpdManager?.SetPerformanceManager(performanceManager);
 
             // Set LegionManager reference in RTSSManager for fan speed OSD support
             rtssManager.SetLegionManager(legionManager);
@@ -1142,7 +1134,6 @@ namespace XboxGamingBarHelper
                 losslessScalingManager,
                 settingsManager,
                 legionManager,
-                gpdManager,
                 autoTDPManager
             };
 
@@ -1254,45 +1245,7 @@ namespace XboxGamingBarHelper
                 settingsManager.ProfileCustomGamePath,
                 settingsManager.ProfileGamesOnly,
                 settingsManager.ProfileBlacklistPaths,
-                settingsManager.GameBarFirstSlot,
                 systemManager.ForegroundApp,
-                // GPD specific properties
-                gpdManager.GPDDetected,
-                gpdManager.Win5Connected,
-                gpdManager.Win5HidDebug,
-                gpdManager.Win5HidDevices,
-                gpdManager.DeviceName,
-                gpdManager.SupportsFanControlProp,
-                gpdManager.RestoreDefaults,
-                gpdManager.ApplyMappings,
-                // GPD Win 5 button remapping properties
-                gpdManager.ButtonA,
-                gpdManager.ButtonB,
-                gpdManager.ButtonX,
-                gpdManager.ButtonY,
-                gpdManager.ButtonDPadUp,
-                gpdManager.ButtonDPadDown,
-                gpdManager.ButtonDPadLeft,
-                gpdManager.ButtonDPadRight,
-                gpdManager.ButtonL3,
-                gpdManager.ButtonR3,
-                gpdManager.ButtonL4,
-                gpdManager.ButtonR4,
-                gpdManager.ButtonLSUp,
-                gpdManager.ButtonLSDown,
-                gpdManager.ButtonLSLeft,
-                gpdManager.ButtonLSRight,
-                // GPD fan control properties
-                gpdManager.FanSpeed,
-                gpdManager.FanRPM,
-                gpdManager.FanMode,
-                // GPD software fan curve properties
-                gpdManager.FanCurveEnabled,
-                gpdManager.FanCurveData,
-                gpdManager.FanCurveVisibleProp,
-                gpdManager.CPUTemp,
-                gpdManager.GyroSource,
-                gpdManager.GyroSimulateMode,
                 // Legion Go specific properties
                 legionManager.LegionGoDetected,
                 legionManager.LegionTouchpadEnabled,
@@ -1305,8 +1258,6 @@ namespace XboxGamingBarHelper
                 legionManager.LegionCustomTDPFast,
                 legionManager.LegionCustomTDPPeak,
                 legionManager.LegionFanFullSpeed,
-                legionManager.LegionFanCurveData,
-                legionManager.LegionFanCurvePerMode,
                 legionManager.LegionCPUCurrentTemp,
                 legionManager.LegionFanSensorTemp,
                 legionManager.LegionCPUFanRPM,
@@ -1314,7 +1265,6 @@ namespace XboxGamingBarHelper
                 legionManager.LegionGyroEnabled,
                 legionManager.LegionVibration,
                 legionManager.LegionPowerLight,
-                legionManager.LegionChargeLimit,
                 legionManager.LegionButtonY1,
                 legionManager.LegionButtonY2,
                 legionManager.LegionButtonY3,
@@ -1349,12 +1299,9 @@ namespace XboxGamingBarHelper
                 // Touchpad vibration (GLOBAL setting)
                 legionManager.LegionTouchpadVibration,
                 // Joystick as mouse properties
-                legionManager.LegionJoystickAsMouseMode,
-                legionManager.LegionJoystickMouseSens,
                 // Gamepad button mapping
                 legionManager.LegionGamepadMapping,
                 // Desktop controls preset (state tracking for UI sync)
-                legionManager.LegionDesktopControls,
                 // Controller battery properties (read-only, from HID)
                 legionManager.ControllerBatteryLeft,
                 legionManager.ControllerBatteryRight,
@@ -1398,6 +1345,7 @@ namespace XboxGamingBarHelper
             //powerManager.GPUClockMin.PropertyChanged += GPUClock_PropertyChanged;
             //powerManager.GPUClockMax.PropertyChanged += GPUClock_PropertyChanged;
             profileManager.CurrentProfile.PropertyChanged += CurrentProfile_PropertyChanged;
+            SubscribeProfileSettingSaves(); // TDP limits, FPS limit, Windows power mode, overlay (1.9.7a)
 
             // Subscribe to Legion controller property changes to save to profile
             if (legionManager != null)
@@ -1431,8 +1379,6 @@ namespace XboxGamingBarHelper
                 legionManager.LegionRightTriggerEnd.PropertyChanged += LegionControllerSetting_PropertyChanged;
                 legionManager.LegionHairTriggers.PropertyChanged += LegionControllerSetting_PropertyChanged;
                 // Joystick as mouse
-                legionManager.LegionJoystickAsMouseMode.PropertyChanged += LegionControllerSetting_PropertyChanged;
-                legionManager.LegionJoystickMouseSens.PropertyChanged += LegionControllerSetting_PropertyChanged;
                 // Gamepad mapping (24 buttons JSON)
                 legionManager.LegionGamepadMapping.PropertyChanged += LegionControllerSetting_PropertyChanged;
                 // Other controller settings
@@ -1464,14 +1410,10 @@ namespace XboxGamingBarHelper
             // AutoTDP paces itself on its own thread (see AutoTDPManager.RunLoop), not the main loop.
             autoTDPManager.Start();
 
-
             initTimer.Stop();
             Logger.Info($"[TIMING] Helper initialization (managers + properties): {initTimer.ElapsedMilliseconds}ms");
-
-            // Mark managers as ready - BatchGet requests will now be processed
-            // Pipe server was started earlier, widget may already be connected and waiting
-            _managersReady = true;
-            Logger.Info("Managers ready - BatchGet requests will now be processed");
+            // BatchGet requests are only answered once the saved profile and controller settings
+            // have been applied (_managersReady below), so the widget never syncs startup defaults.
 
             // Silently stage a migration snapshot for a future package rebrand (no identity
             // change in this release - see Program.MigrationStaging.cs). Fire-and-forget,
@@ -1612,12 +1554,19 @@ namespace XboxGamingBarHelper
                 try
                 {
                     RestoreGlobalProfileSettings();
+                    // Controller settings are device-wide: applied once here, not per profile.
+                    if (legionManager != null) ApplyLegionControllerSettingsFromProfile();
                 }
                 finally
                 {
                     isApplyingProfile = false;
                 }
             }
+
+            // Mark managers as ready - BatchGet requests will now be processed (the pipe server was
+            // started earlier; a widget may already be connected and retrying).
+            _managersReady = true;
+            Logger.Info("Managers ready - BatchGet requests will now be processed");
 
             Logger.Info($"[TIMING] Helper fully initialized and ready");
 
