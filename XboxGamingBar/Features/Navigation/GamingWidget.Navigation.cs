@@ -71,13 +71,92 @@ namespace XboxGamingBar
         /// </summary>
         private static void UpdateSegmentLabels(ListViewBase segmented)
         {
-            foreach (var item in segmented.Items.OfType<SegmentedItem>())
+            var items = segmented.Items.OfType<SegmentedItem>().ToList();
+            foreach (var item in items)
             {
-                item.Content = item.IsSelected ? Windows.UI.Xaml.Automation.AutomationProperties.GetName(item) : null;
-                // Toolkit 8.2.251219 bug: SegmentedItem switches to "IconLeft" when Content is set, but its
-                // template names that state "IconOnLeft", so the label stays collapsed. Use the template state.
-                VisualStateManager.GoToState(item, item.IsSelected ? "IconOnLeft" : "IconOnly", true);
+                var label = item.Content as TextBlock;
+                bool animate = item.IsLoaded && uiSettings.AnimationsEnabled;
+                if (item.IsSelected)
+                {
+                    if (label == null)
+                    {
+                        label = new TextBlock { Text = Windows.UI.Xaml.Automation.AutomationProperties.GetName(item) };
+                        if (animate)
+                        {
+                            label.Opacity = 0;
+                            label.MaxWidth = 0;
+                        }
+                        item.Content = label;
+                    }
+                    // Toolkit 8.2.251219 bug: SegmentedItem switches to "IconLeft" when Content is set, but its
+                    // template names that state "IconOnLeft", so the label stays collapsed. Use the template state.
+                    VisualStateManager.GoToState(item, "IconOnLeft", true);
+                    if (animate)
+                    {
+                        double from = CompensateLabelSpacing(item, label, items);
+                        AnimateLabel(label, from, NaturalLabelWidth(label), 1);
+                    }
+                }
+                else if (label != null)
+                {
+                    // Animated: stay in IconOnLeft with a zero-width compensated label, which is exactly as wide
+                    // as IconOnly; switching state at the end of the animation made the icon jump.
+                    if (animate) AnimateLabel(label, CompensateLabelSpacing(item, label, items), 0, 0);
+                    else
+                    {
+                        item.Content = null;
+                        VisualStateManager.GoToState(item, "IconOnly", true);
+                    }
+                }
             }
+        }
+
+        /// <summary>
+        /// The template adds a gap between icon and label that appears and disappears at once with the state
+        /// change, so the icon jumps. Move that gap inside the label (negative margin, equal padding) so a
+        /// zero-width label leaves the tab exactly as wide as an icon-only tab. Returns the label's current
+        /// width in the compensated layout, the start value of its animation.
+        /// </summary>
+        private static double CompensateLabelSpacing(SegmentedItem item, TextBlock label, List<SegmentedItem> items)
+        {
+            if (label.Padding.Left > 0) return label.ActualWidth;
+            // An icon-only tab: no label, or a collapsed compensated one.
+            var iconOnly = items.FirstOrDefault(i => i != item && i.ActualWidth > 0
+                && (i.Content == null || (i.Content is TextBlock t && t.Padding.Left > 0 && t.ActualWidth == 0)));
+            if (iconOnly == null) return label.ActualWidth;
+            item.UpdateLayout();
+            double gap = Math.Max(0, item.ActualWidth - label.ActualWidth - iconOnly.ActualWidth);
+            label.Margin = new Thickness(-gap, 0, 0, 0);
+            label.Padding = new Thickness(gap, 0, 0, 0);
+            return label.ActualWidth + gap;
+        }
+
+        /// <summary>Unconstrained label width, padding included (Measure alone is capped by MaxWidth).</summary>
+        private static double NaturalLabelWidth(TextBlock label)
+        {
+            double maxWidth = label.MaxWidth;
+            label.MaxWidth = double.PositiveInfinity;
+            label.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            label.MaxWidth = maxWidth;
+            return label.DesiredSize.Width;
+        }
+
+        /// <summary>Grows or shrinks a tab label so the tab box resizes smoothly and its neighbours slide.</summary>
+        private static void AnimateLabel(TextBlock label, double fromWidth, double toWidth, double toOpacity)
+        {
+            var duration = TimeSpan.FromMilliseconds(220);
+            var ease = new ExponentialEase { EasingMode = EasingMode.EaseOut, Exponent = 6 };
+            // MaxWidth is a layout (dependent) animation, but it only re-measures the small tab strip.
+            var width = new DoubleAnimation { From = fromWidth, To = toWidth, Duration = duration, EasingFunction = ease, EnableDependentAnimation = true };
+            Storyboard.SetTarget(width, label);
+            Storyboard.SetTargetProperty(width, "MaxWidth");
+            var fade = new DoubleAnimation { To = toOpacity, Duration = duration, EasingFunction = ease };
+            Storyboard.SetTarget(fade, label);
+            Storyboard.SetTargetProperty(fade, "Opacity");
+            var storyboard = new Storyboard();
+            storyboard.Children.Add(width);
+            storyboard.Children.Add(fade);
+            storyboard.Begin();
         }
 
         private static readonly Windows.UI.ViewManagement.UISettings uiSettings = new Windows.UI.ViewManagement.UISettings();
