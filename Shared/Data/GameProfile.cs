@@ -205,7 +205,7 @@ namespace Shared.Data
         private int autoTDPMinTDP;
         public int AutoTDPMinTDP
         {
-            get { return autoTDPMinTDP > 0 ? autoTDPMinTDP : 8; }
+            get { return autoTDPMinTDP > 0 ? autoTDPMinTDP : 5; }
             set
             {
                 if (autoTDPMinTDP != value)
@@ -220,7 +220,7 @@ namespace Shared.Data
         private int autoTDPMaxTDP;
         public int AutoTDPMaxTDP
         {
-            get { return autoTDPMaxTDP > 0 ? autoTDPMaxTDP : 30; }
+            get { return autoTDPMaxTDP > 0 ? autoTDPMaxTDP : 35; }
             set
             {
                 if (autoTDPMaxTDP != value)

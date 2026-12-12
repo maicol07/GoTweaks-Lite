@@ -205,7 +205,10 @@ namespace XboxGamingBar
 
                 var request = new Windows.Foundation.Collections.ValueSet();
                 request.Add("CheckDriverUpdates", true);
-                var response = await App.SendMessageAsync(request);
+                // Pressing the button always asks Lenovo again (the helper would otherwise
+                // answer from its cache). Long timeout: the helper retries a failed request.
+                request.Add("ForceRefresh", true);
+                var response = await App.SendMessageAsync(request, 75000);
                 if (response == null)
                 {
                     if (DriverUpdatesStatusText != null)
@@ -314,6 +317,8 @@ namespace XboxGamingBar
                 bool isLenovo = GetBool("isLenovo");
                 bool liveFetch = GetBool("liveFetchSucceeded");
                 string error = GetStr("errorMessage");
+                string fetchError = GetStr("fetchError");
+                bool listIncomplete = GetBool("listIncomplete");
 
                 _lastDriverPageUrl = string.IsNullOrEmpty(pageUrl) ? "https://pcsupport.lenovo.com/" : pageUrl;
                 if (DriverUpdatesMachineType != null) DriverUpdatesMachineType.Text = string.IsNullOrEmpty(mt) ? "—" : mt;
@@ -390,7 +395,12 @@ namespace XboxGamingBar
 
                 if (DriverUpdatesStatusText != null)
                 {
-                    if (items.Count > 0)
+                    if (listIncomplete)
+                    {
+                        // Only Lenovo's sparse fallback catalog answered: don't present it as a result.
+                        DriverUpdatesStatusText.Text = string.Format(LocalizedString("CodeF_31", "Couldn't get Lenovo's driver list ({0}). Press Check for updates to try again, or use Open Lenovo driver page."), fetchError);
+                    }
+                    else if (items.Count > 0)
                     {
                         int upToDate = 0, update = 0, unknown = 0, notInstalled = 0;
                         foreach (var it in items)
@@ -403,7 +413,8 @@ namespace XboxGamingBar
                                 default: unknown++; break;
                             }
                         }
-                        DriverUpdatesStatusText.Text = string.Format(LocalizedString("CodeF_18", "{0} drivers checked — {1} up to date, {2} update available, {3} not installed, {4} unknown."), items.Count, upToDate, update, notInstalled, unknown);
+                        DriverUpdatesStatusText.Text = string.Format(LocalizedString("CodeF_18", "{0} drivers checked — {1} up to date, {2} update available, {3} not installed, {4} unknown."), items.Count, upToDate, update, notInstalled, unknown)
+                            + (fetchError.Length > 0 ? " " + string.Format(LocalizedString("CodeF_32", "Lenovo couldn't be reached just now ({0}), so this is the previous list."), fetchError) : "");
                     }
                     else if (liveFetch)
                     {
@@ -751,7 +762,7 @@ namespace XboxGamingBar
                 if (!App.IsConnected) return;
                 var request = new Windows.Foundation.Collections.ValueSet();
                 request.Add("CheckDriverUpdates", true);
-                var response = await App.SendMessageAsync(request);
+                var response = await App.SendMessageAsync(request, 75000);
                 if (response == null) return;
                 if (response.TryGetValue("DriverUpdateResult", out var payloadObj) && payloadObj is string payload)
                 {

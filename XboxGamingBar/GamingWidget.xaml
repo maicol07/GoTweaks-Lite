@@ -1080,7 +1080,7 @@
                                         <TextBlock x:Uid="S_MinTDP" Text="Min TDP"/>
                                     </ctk:SettingsCard.Header>
                                     <ctk:SettingsCard.Description>
-                                        <TextBlock x:Name="AutoTDPMinValue" Text="8W"/>
+                                        <TextBlock x:Name="AutoTDPMinValue" Text="5W"/>
                                     </ctk:SettingsCard.Description>
                                     <Slider x:Name="AutoTDPMinSlider"
                                             Style="{StaticResource ModernSliderStyle}"
@@ -1093,7 +1093,7 @@
                                         <TextBlock x:Uid="S_MaxTDP" Text="Max TDP"/>
                                     </ctk:SettingsCard.Header>
                                     <ctk:SettingsCard.Description>
-                                        <TextBlock x:Name="AutoTDPMaxValue" Text="30W"/>
+                                        <TextBlock x:Name="AutoTDPMaxValue" Text="35W"/>
                                     </ctk:SettingsCard.Description>
                                     <Slider x:Name="AutoTDPMaxSlider"
                                             Style="{StaticResource ModernSliderStyle}"

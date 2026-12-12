@@ -755,6 +755,8 @@ Attuale: {1}</value></data>
   <data name="CodeF_29" xml:space="preserve"><value>Selezionato: {0}
 Tocca un altro riquadro per scambiarli, o tocca di nuovo per mostrarlo o nasconderlo</value></data>
   <data name="CodeF_30" xml:space="preserve"><value>{0} selezionate</value></data>
+  <data name="CodeF_31" xml:space="preserve"><value>Impossibile ottenere l'elenco driver di Lenovo ({0}). Premi Cerca aggiornamenti per riprovare, oppure usa Apri la pagina driver Lenovo.</value></data>
+  <data name="CodeF_32" xml:space="preserve"><value>Lenovo non è raggiungibile al momento ({0}): questo è l'elenco precedente.</value></data>
   <data name="S_QuickDriverUpdatesView.Content" xml:space="preserve"><value>Vedi</value></data>
   <data name="S_QuickGoTweaksInstall.Content" xml:space="preserve"><value>Installa</value></data>
   <data name="S_SectionProfile.Text" xml:space="preserve"><value>Profilo</value></data>

@@ -755,6 +755,8 @@ Current: {1}</value></data>
   <data name="CodeF_29" xml:space="preserve"><value>Selected: {0}
 Tap another tile to swap, or tap again to toggle visibility</value></data>
   <data name="CodeF_30" xml:space="preserve"><value>{0} selected</value></data>
+  <data name="CodeF_31" xml:space="preserve"><value>Couldn't get Lenovo's driver list ({0}). Press Check for updates to try again, or use Open Lenovo driver page.</value></data>
+  <data name="CodeF_32" xml:space="preserve"><value>Lenovo couldn't be reached just now ({0}), so this is the previous list.</value></data>
   <data name="S_QuickDriverUpdatesView.Content" xml:space="preserve"><value>View</value></data>
   <data name="S_QuickGoTweaksInstall.Content" xml:space="preserve"><value>Install</value></data>
   <data name="S_SectionProfile.Text" xml:space="preserve"><value>Profile</value></data>
