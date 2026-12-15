@@ -329,7 +329,7 @@
   <data name="S_JoyConPairLR.Content" xml:space="preserve"><value>Coppia Joy-Con (L + R)</value></data>
   <data name="S_JoyConRight.Content" xml:space="preserve"><value>Joy-Con (destro)</value></data>
   <data name="S_JoystickAsMouse.Text" xml:space="preserve"><value>Joystick come mouse</value></data>
-  <data name="S_JumpToTheEstimatedWattage.Text" xml:space="preserve"><value>Salta al wattaggio stimato quando gli FPS sono lontani dall'obiettivo, poi affina</value></data>
+  <data name="S_JumpToTheEstimatedWattage.Text" xml:space="preserve"><value>Salta al wattaggio stimato quando gli FPS scendono molto sotto l'obiettivo, poi affina</value></data>
   <data name="S_KeyboardShortcut.Content" xml:space="preserve"><value>Scorciatoia</value></data>
   <data name="S_LEGIONBUTTONS.Text" xml:space="preserve"><value>TASTI LEGION</value></data>
   <data name="S_LS.Text" xml:space="preserve"><value>LS</value></data>

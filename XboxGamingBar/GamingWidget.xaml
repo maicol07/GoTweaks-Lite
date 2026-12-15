@@ -1116,7 +1116,7 @@
                                         <TextBlock x:Uid="S_FastResponse" Text="Fast response" TextWrapping="Wrap"/>
                                     </ctk:SettingsCard.Header>
                                     <ctk:SettingsCard.Description>
-                                        <TextBlock x:Uid="S_JumpToTheEstimatedWattage" Text="Jump to the estimated wattage when FPS is far off target, then fine-tune" TextWrapping="Wrap"/>
+                                        <TextBlock x:Uid="S_JumpToTheEstimatedWattage" Text="Jump to the estimated wattage when FPS drops far below target, then fine-tune" TextWrapping="Wrap"/>
                                     </ctk:SettingsCard.Description>
                                     <ToggleSwitch x:Name="AutoTDPFastResponseToggle"
                                                   Style="{StaticResource ModernToggleStyle}"

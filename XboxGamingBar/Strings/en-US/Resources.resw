@@ -329,7 +329,7 @@
   <data name="S_JoyConPairLR.Content" xml:space="preserve"><value>Joy-Con Pair (L + R)</value></data>
   <data name="S_JoyConRight.Content" xml:space="preserve"><value>Joy-Con (Right)</value></data>
   <data name="S_JoystickAsMouse.Text" xml:space="preserve"><value>Joystick as Mouse</value></data>
-  <data name="S_JumpToTheEstimatedWattage.Text" xml:space="preserve"><value>Jump to the estimated wattage when FPS is far off target, then fine-tune</value></data>
+  <data name="S_JumpToTheEstimatedWattage.Text" xml:space="preserve"><value>Jump to the estimated wattage when FPS drops far below target, then fine-tune</value></data>
   <data name="S_KeyboardShortcut.Content" xml:space="preserve"><value>Keyboard Shortcut</value></data>
   <data name="S_LEGIONBUTTONS.Text" xml:space="preserve"><value>LEGION BUTTONS</value></data>
   <data name="S_LS.Text" xml:space="preserve"><value>LS</value></data>
