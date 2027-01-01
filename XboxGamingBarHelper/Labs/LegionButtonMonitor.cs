@@ -571,11 +571,6 @@ namespace XboxGamingBarHelper.Labs
             return IsLegionGoSControllerVidPid(_detectedVid, _detectedPid);
         }
 
-        private bool IsTabletControllerDevice()
-        {
-            return IsLegionTabletControllerVidPid(_detectedVid, _detectedPid);
-        }
-
         private bool IsGo2TabletControllerDevice()
         {
             return IsLegionGo2TabletControllerVidPid(_detectedVid, _detectedPid);
@@ -1177,7 +1172,6 @@ namespace XboxGamingBarHelper.Labs
             // Close HID handle
             if (hidHandle != null && !hidHandle.IsInvalid)
             {
-                DisableHighQualityGyroReports(hidHandle);
                 hidHandle.Close();
                 hidHandle = null;
             }
@@ -1924,6 +1918,7 @@ namespace XboxGamingBarHelper.Labs
                     if (configured)
                     {
                         Logger.Info("LegionButtonMonitor: High-quality IMU mode enabled for both controllers");
+                        EnableXInputAlongsideVendorReports(handle);
                     }
                     else
                     {
@@ -1938,6 +1933,34 @@ namespace XboxGamingBarHelper.Labs
                 Logger.Error($"LegionButtonMonitor: Exception sending initialization command: {ex.Message}");
                 return false;
             }
+        }
+
+        // Latched controller registers (0x04 family). On newer firmware the init and IMU commands
+        // leave 04/0F at 0x02, vendor-exclusive: the physical pad stays listed but sends no XInput.
+        private static readonly byte[][] XInputCoexistenceCommands =
+        {
+            new byte[] { 0x05, 0x00, 0x04, 0x11, 0x00, 0x02 }, // initialized report format (04:00:A1)
+            // XInput on. Detached halves don't receive the global write, so address each one too.
+            new byte[] { 0x05, 0x00, 0x04, 0x0F, 0x00, 0x01 },
+            new byte[] { 0x05, 0x00, 0x04, 0x0F, LEGION_CONTROLLER_LEFT_ID, 0x01 },
+            new byte[] { 0x05, 0x00, 0x04, 0x0F, LEGION_CONTROLLER_RIGHT_ID, 0x01 },
+            new byte[] { 0x05, 0x00, 0x04, 0x10, LEGION_CONTROLLER_LEFT_ID, 0x01 }, // gyro reports on
+            new byte[] { 0x05, 0x00, 0x04, 0x10, LEGION_CONTROLLER_RIGHT_ID, 0x01 },
+        };
+
+        /// <summary>
+        /// Keeps the physical pad's XInput alive next to the vendor reports. Must follow the IMU
+        /// setup, and only once per connection: repeating it with the heartbeat slows the reports.
+        /// </summary>
+        private void EnableXInputAlongsideVendorReports(SafeFileHandle handle)
+        {
+            int sent = 0;
+            foreach (byte[] command in XInputCoexistenceCommands)
+            {
+                if (SendOutputReport(handle, command, "XInput coexistence")) sent++;
+                Thread.Sleep(20);
+            }
+            Logger.Info($"LegionButtonMonitor: XInput coexistence registers written ({sent}/{XInputCoexistenceCommands.Length})");
         }
 
         private bool ConfigureHighQualityGyroReports(SafeFileHandle handle)
@@ -2025,21 +2048,6 @@ namespace XboxGamingBarHelper.Labs
                 Logger.Info($"LegionButtonMonitor.SetAutoSleepTime minutes={minutes} ok={ok}");
                 return ok;
             }
-        }
-
-        private void DisableHighQualityGyroReports(SafeFileHandle handle)
-        {
-            if (handle == null || handle.IsInvalid || !_hasWriteAccess || !IsTabletControllerDevice())
-            {
-                return;
-            }
-
-            byte[] leftDisableHighQuality = { 0x05, 0x06, 0x6A, 0x07, LEGION_CONTROLLER_LEFT_ID, 0x01, 0x01 };
-            byte[] rightDisableHighQuality = { 0x05, 0x06, 0x6A, 0x07, LEGION_CONTROLLER_RIGHT_ID, 0x01, 0x01 };
-
-            SendOutputReport(handle, leftDisableHighQuality, "left gyro high-quality disable");
-            SendOutputReport(handle, rightDisableHighQuality, "right gyro high-quality disable");
-            _highQualityGyroConfigured = false;
         }
 
         /// <summary>
@@ -2340,7 +2348,6 @@ namespace XboxGamingBarHelper.Labs
                 // Ensure old handle is closed
                 if (hidHandle != null && !hidHandle.IsInvalid)
                 {
-                    DisableHighQualityGyroReports(hidHandle);
                     hidHandle.Close();
                     hidHandle = null;
                 }
@@ -2572,7 +2579,6 @@ namespace XboxGamingBarHelper.Labs
                                 // Close invalid handle and trigger reconnect
                                 if (hidHandle != null && !hidHandle.IsInvalid)
                                 {
-                                    DisableHighQualityGyroReports(hidHandle);
                                     hidHandle.Close();
                                 }
                                 hidHandle = null;
