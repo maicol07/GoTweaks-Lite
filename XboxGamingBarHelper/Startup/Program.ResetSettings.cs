@@ -194,7 +194,7 @@ namespace XboxGamingBarHelper
             void Set<T>(HelperProperty<T, LegionManager> property, T value)
             {
                 if (property == null) return;
-                try { property.SetValue(value, DateTime.Now.Ticks); }
+                try { property.SetValue(value, DateTime.UtcNow.Ticks); }
                 catch (Exception ex) { Logger.Warn($"ResetAllSettings: {property.GetType().Name} -> {value} failed: {ex.Message}"); }
             }
 

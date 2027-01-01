@@ -43,9 +43,9 @@ namespace Shared.Tests
         [Fact]
         public void ZeroIncoming_OnFreshProperty_IsAccepted_AndCoercedToNow()
         {
-            long before = System.DateTime.Now.Ticks;
+            long before = System.DateTime.UtcNow.Ticks;
             Assert.True(PropertyUpdateArbiter.TryResolveTimestamp(lastUpdatedTime: 0, incomingUpdatedTime: 0, out var effective));
-            long after = System.DateTime.Now.Ticks;
+            long after = System.DateTime.UtcNow.Ticks;
 
             // Coerced to "now" rather than left at 0.
             Assert.NotEqual(0, effective);

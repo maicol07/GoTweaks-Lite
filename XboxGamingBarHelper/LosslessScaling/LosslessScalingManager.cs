@@ -103,7 +103,7 @@ namespace XboxGamingBarHelper.LosslessScaling
             bool currentlyRunning = IsRunningCached();
             if (losslessScalingRunning.Value != currentlyRunning)
             {
-                losslessScalingRunning.SetValue(currentlyRunning, DateTime.Now.Ticks);
+                losslessScalingRunning.SetValue(currentlyRunning, DateTime.UtcNow.Ticks);
 
                 // LS exited → no scaling can be active. Reset the best-effort tracker so
                 // the next enable starts from a known state. (Toggles made via LS's own
@@ -132,7 +132,7 @@ namespace XboxGamingBarHelper.LosslessScaling
                 if (losslessScalingInstalled.Value != currentlyInstalled)
                 {
                     Logger.Info($"Lossless Scaling installation state changed → {currentlyInstalled}");
-                    losslessScalingInstalled.SetValue(currentlyInstalled, DateTime.Now.Ticks);
+                    losslessScalingInstalled.SetValue(currentlyInstalled, DateTime.UtcNow.Ticks);
                 }
             }
         }

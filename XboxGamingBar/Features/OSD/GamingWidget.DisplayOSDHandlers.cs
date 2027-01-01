@@ -118,7 +118,7 @@ namespace XboxGamingBar
                     { "Command", (int)Shared.Enums.Command.Set },
                     { "Function", (int)Shared.Enums.Function.OLEDConfig },
                     { "Content", configString },
-                    { "UpdatedTime", DateTimeOffset.Now.Ticks }
+                    { "UpdatedTime", DateTimeOffset.UtcNow.Ticks }
                 };
                 await App.SendMessageAsync(request);
 

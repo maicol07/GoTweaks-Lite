@@ -39,7 +39,7 @@ namespace Shared.Data
                 {
                     return false;
                 }
-                effectiveUpdatedTime = DateTime.Now.Ticks;
+                effectiveUpdatedTime = DateTime.UtcNow.Ticks;
             }
 
             if (effectiveUpdatedTime < lastUpdatedTime)

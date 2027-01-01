@@ -331,7 +331,7 @@ namespace Shared.Data
         {
             if (updatedTime == 0)
             {
-                updatedTime = DateTime.Now.Ticks;
+                updatedTime = DateTime.UtcNow.Ticks;
             }
 
             ValueType myTypeValue;
@@ -434,7 +434,7 @@ namespace Shared.Data
         public virtual void SetValueSilent(ValueType newValue)
         {
             value = newValue;
-            lastUpdatedTime = DateTime.Now.Ticks;
+            lastUpdatedTime = DateTime.UtcNow.Ticks;
             Logger.Debug($"Silent set {Function} to {newValue}");
         }
 
@@ -446,7 +446,7 @@ namespace Shared.Data
         {
             if (updatedTime == 0)
             {
-                updatedTime = DateTime.Now.Ticks;
+                updatedTime = DateTime.UtcNow.Ticks;
             }
 
             if (updatedTime < lastUpdatedTime)
@@ -490,7 +490,7 @@ namespace Shared.Data
         /// </summary>
         public bool ForceSetValue(ValueType newValue)
         {
-            var updatedTime = DateTime.Now.Ticks;
+            var updatedTime = DateTime.UtcNow.Ticks;
             lastUpdatedTime = updatedTime;
 
             // Always update the value - ForceSetValue should force the full value update

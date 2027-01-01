@@ -427,7 +427,7 @@ namespace XboxGamingBarHelper.AMD
         {
             base.Update();
 
-            var now = DateTime.Now.Ticks;
+            var now = DateTime.UtcNow.Ticks;
             Logger.Debug($"Time since last update: {now - lastUpdate}");
             if (now - lastUpdate < TimeSpan.TicksPerSecond * 2)
             {

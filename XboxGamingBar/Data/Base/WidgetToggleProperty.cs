@@ -38,7 +38,7 @@ namespace XboxGamingBar.Data
                 return;
             }
 
-            SetValue(UI.IsOn, DateTime.Now.Ticks);
+            SetValue(UI.IsOn, DateTime.UtcNow.Ticks);
         }
 
         protected override async void NotifyPropertyChanged(string propertyName = "")

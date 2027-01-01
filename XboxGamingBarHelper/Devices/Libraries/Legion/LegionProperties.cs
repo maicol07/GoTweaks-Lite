@@ -385,7 +385,7 @@ namespace XboxGamingBarHelper.Devices.Libraries.Legion
             // mode never reached the hardware.
             if (updatedTime == 0)
             {
-                updatedTime = DateTime.Now.Ticks;
+                updatedTime = DateTime.UtcNow.Ticks;
             }
 
             bool isSame = incoming == value;

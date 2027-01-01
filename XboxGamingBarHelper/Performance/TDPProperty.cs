@@ -20,7 +20,7 @@ namespace XboxGamingBarHelper.Performance
         public void SetProfileValue(int tdp)
         {
             // Use current time + 1 second buffer to ensure this beats any in-flight widget messages
-            long futureTimestamp = System.DateTime.Now.Ticks + System.TimeSpan.TicksPerSecond;
+            long futureTimestamp = System.DateTime.UtcNow.Ticks + System.TimeSpan.TicksPerSecond;
             profileAppliedTimestamp = futureTimestamp;
             Logger.Info($"Setting profile TDP: {tdp}W (timestamp: {futureTimestamp})");
             base.SetValue(tdp, futureTimestamp);
