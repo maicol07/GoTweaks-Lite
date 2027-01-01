@@ -89,6 +89,7 @@ namespace XboxGamingBarHelper.AutoTDP
         // rendered before it.
         private const double FrameWindowMs = 500;
         private uint lastFrameTimeBufPos = uint.MaxValue;
+        private const int StaleFpsMs = 3000;
 
         // Controller state
         private double integral = 0;
@@ -836,6 +837,11 @@ namespace XboxGamingBarHelper.AutoTDP
                 var entry = appEntries?.FirstOrDefault(e => e.ProcessId == processId);
                 if (entry != null)
                 {
+                    // RTSS keeps the last FPS of a game that stopped drawing (e.g. a loading screen).
+                    // Signed difference: the period can end just after the tick read here.
+                    if (unchecked(Environment.TickCount - (int)entry.MeasurementEndTick) >= StaleFpsMs)
+                        return 0;
+
                     int fps = (int)entry.InstantaneousFrames;
                     recentFPS = fps;
 

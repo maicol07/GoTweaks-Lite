@@ -48,6 +48,9 @@ namespace XboxGamingBarHelper.RTSS.Interop
         /// <summary>Frames per second over RTSS's last measurement period (1000 * frames / period).</summary>
         public uint InstantaneousFrames { get; internal set; }
 
+        /// <summary>GetTickCount value at the end of that period. Stops advancing when the app stops drawing.</summary>
+        public uint MeasurementEndTick { get; internal set; }
+
         /// <summary>Last frame time in microseconds.</summary>
         public uint InstantaneousFrameTime { get; internal set; }
 
@@ -185,6 +188,7 @@ namespace XboxGamingBarHelper.RTSS.Interop
                         Name = ReadAnsi(raw->szName, 260),
                         Flags = (AppFlags)raw->dwFlags,
                         InstantaneousFrameTime = raw->dwFrameTime,
+                        MeasurementEndTick = raw->dwTime1,
                     };
 
                     uint period = raw->dwTime1 - raw->dwTime0;
