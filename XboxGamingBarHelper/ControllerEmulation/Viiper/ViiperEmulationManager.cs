@@ -584,6 +584,7 @@ namespace XboxGamingBarHelper.ControllerEmulation.Viiper
             }
 
             // Clear stale imports before reusing this listener's bus IDs.
+            UsbipCli.StopReconnecting();
             if (!UsbipCli.DetachAll())
             {
                 Logger.Warn("VIIPER could not verify cleanup of previous USB/IP imports.");

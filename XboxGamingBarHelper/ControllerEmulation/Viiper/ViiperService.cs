@@ -157,6 +157,7 @@ namespace XboxGamingBarHelper.ControllerEmulation.Viiper
 
         public bool RemoveDevice(uint busId, uint deviceId)
         {
+            UsbipCli.WaitUntilSettled();
             _feedbackDelegates.Remove(Tuple.Create(busId, deviceId));
             var result = LibViiper.viiper_device_remove(busId, deviceId);
             if (result != 0)

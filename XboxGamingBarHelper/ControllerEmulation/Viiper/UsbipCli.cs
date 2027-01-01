@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace XboxGamingBarHelper.ControllerEmulation.Viiper
@@ -45,6 +46,24 @@ namespace XboxGamingBarHelper.ControllerEmulation.Viiper
             @"C:\Program Files (x86)\USBip\usbip.exe",
         };
 
+        // Serializes attach and detach, so a listed port can't be reused before it is detached.
+        private static readonly object AttachSync = new object();
+
+        // Detaching a controller Windows is still setting up can crash its USB emulation (udecx BSOD).
+        private const int SettleMs = 2000;
+        private static long lastAttachTick = -SettleMs;
+
+        // The usbip driver first retries a lost connection after 30 s.
+        private const int LateDuplicateCheckMs = 45000;
+        private static int lateCheckRunning;
+
+        /// <summary>Waits until Windows has had time to set up the last attached controller.</summary>
+        internal static void WaitUntilSettled()
+        {
+            long wait = Interlocked.Read(ref lastAttachTick) + SettleMs - Environment.TickCount64;
+            if (wait > 0) Thread.Sleep((int)wait);
+        }
+
         internal static string ResolveExe()
         {
             foreach (var p in ExePaths)
@@ -66,6 +85,19 @@ namespace XboxGamingBarHelper.ControllerEmulation.Viiper
         /// </summary>
         public static bool EnsureAttached(uint bus, uint device)
         {
+            lock (AttachSync)
+            {
+                // libviiper may have attached the device itself when it was added.
+                Interlocked.Exchange(ref lastAttachTick, Environment.TickCount64);
+                bool attached = EnsureAttachedLocked(bus, device);
+                Interlocked.Exchange(ref lastAttachTick, Environment.TickCount64);
+                if (attached) CheckForDuplicatesLater();
+                return attached;
+            }
+        }
+
+        private static bool EnsureAttachedLocked(uint bus, uint device)
+        {
             string exe = ResolveExe();
             if (exe == null)
             {
@@ -86,6 +118,69 @@ namespace XboxGamingBarHelper.ControllerEmulation.Viiper
 
         /// <summary>Detaches every UDE port imported from libviiper's loopback server. Best-effort.</summary>
         public static bool DetachAll()
+        {
+            lock (AttachSync)
+            {
+                WaitUntilSettled();
+                return DetachAllLocked();
+            }
+        }
+
+        /// <summary>
+        /// When a helper ends without detaching, the driver keeps trying to reconnect its
+        /// controllers and reaches the next helper's server, giving games a second pad. A detach
+        /// does not stop that. Call before adding a device. Devices are 1-1 and up; a Joy-Con
+        /// pair uses two.
+        /// </summary>
+        public static void StopReconnecting()
+        {
+            string exe = ResolveExe();
+            if (exe == null) return;
+
+            lock (AttachSync)
+            {
+                for (int device = 1; device <= 3; device++)
+                {
+                    Run(exe, $"-t {Port} attach -r {Host} -b 1-{device} --stop");
+                    Run(exe, $"-t {Port} attach -r localhost -b 1-{device} --stop"); // libviiper's own attach
+                }
+            }
+        }
+
+        /// <summary>Looks for a second import once more, in case a reconnect could not be stopped.</summary>
+        private static void CheckForDuplicatesLater()
+        {
+            if (Interlocked.Exchange(ref lateCheckRunning, 1) != 0) return;
+            Task.Run(async () =>
+            {
+                try
+                {
+                    await Task.Delay(LateDuplicateCheckMs);
+                    string exe = ResolveExe();
+                    if (exe == null) return;
+                    lock (AttachSync)
+                    {
+                        WaitUntilSettled();
+                        foreach (string port in DuplicatePorts(Run(exe, $"-t {Port} port")))
+                        {
+                            Logger.Warn($"Detaching duplicate VIIPER USB/IP port {port}.");
+                            Run(exe, $"detach -p {port}");
+                        }
+                    }
+                }
+                catch (Exception ex) { Logger.Warn(ex, "VIIPER duplicate check failed"); }
+                finally { Interlocked.Exchange(ref lateCheckRunning, 0); }
+            });
+        }
+
+        /// <summary>Every port but the first of each device that is imported more than once.</summary>
+        internal static List<string> DuplicatePorts(string output) => ReadViiperPorts(output)
+            .GroupBy(import => import.Value)
+            .SelectMany(device => device.Skip(1))
+            .Select(import => import.Key)
+            .ToList();
+
+        private static bool DetachAllLocked()
         {
             string exe = ResolveExe();
             if (exe == null) return false;
