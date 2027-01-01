@@ -352,6 +352,7 @@ namespace XboxGamingBarHelper
                     // profile reverts to whatever was last flushed.
                     try { Shared.Data.GameProfile.FlushAllPendingWrites(); }
                     catch (Exception ex) { Logger.Warn($"ProcessExit FlushAllPendingWrites threw: {ex.Message}"); }
+                    pipeServer?.WaitUntilSent(500);
                     LogManager.Flush();
                 }
                 catch { }

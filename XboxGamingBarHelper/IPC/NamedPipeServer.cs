@@ -26,6 +26,12 @@ namespace XboxGamingBarHelper.IPC
         public const string PipeName = "GoTweaksHelper";
 
         /// <summary>
+        /// Safety net: a suspended widget only accumulates the newest values, so this is not
+        /// reached in practice. Its connection is closed if it is.
+        /// </summary>
+        private const int MaxQueuedChars = 4_000_000;
+
+        /// <summary>
         /// Full pipe path for display/debugging
         /// </summary>
         public static readonly string FullPipePath = $"\\\\.\\pipe\\{PipeName}";
@@ -33,7 +39,7 @@ namespace XboxGamingBarHelper.IPC
         private NamedPipeServerStream _pipeServer;
         private StreamReader _reader;
         private StreamWriter _writer;
-        private readonly object _writeLock = new object();
+        private OutgoingQueue _outgoing;
         private CancellationTokenSource _cancellationTokenSource;
         private Task _listenerTask;
         private bool _isDisposed;
@@ -101,7 +107,7 @@ namespace XboxGamingBarHelper.IPC
         }
 
         /// <summary>
-        /// Sends a message to the connected widget
+        /// Queues a message for the connected widget. Never blocks, even if the widget is suspended.
         /// </summary>
         public bool SendMessage(string message)
         {
@@ -111,22 +117,25 @@ namespace XboxGamingBarHelper.IPC
                 return false;
             }
 
-            try
+            return _outgoing?.Add(message) == true;
+        }
+
+        /// <summary>Waits for queued messages to be written, for the last ones before an exit.</summary>
+        public void WaitUntilSent(int timeoutMs) => _outgoing?.WaitUntilSent(timeoutMs);
+
+        private OutgoingQueue CreateOutgoingQueue(StreamWriter writer) => new OutgoingQueue(
+            message =>
             {
-                lock (_writeLock)
-                {
-                    _writer?.WriteLine(message);
-                    _writer?.Flush();
-                }
-                return true;
-            }
-            catch (Exception ex)
+                writer.WriteLine(message);
+                writer.Flush();
+            },
+            ex =>
             {
                 Logger.Error($"Error sending message: {ex.Message}");
                 HandleDisconnection();
-                return false;
-            }
-        }
+            },
+            MaxQueuedChars,
+            (int)Shared.Enums.Function.TileHotkeyFired);
 
         /// <summary>
         /// Main listen loop - accepts connections and reads messages
@@ -156,9 +165,10 @@ namespace XboxGamingBarHelper.IPC
                         continue;
                     }
 
-                    _isConnected = true;
                     _reader = new StreamReader(_pipeServer, Encoding.UTF8);
                     _writer = new StreamWriter(_pipeServer, Encoding.UTF8) { AutoFlush = false };
+                    _outgoing = CreateOutgoingQueue(_writer);
+                    _isConnected = true;
 
                     Logger.Info("Widget connected via named pipe");
                     Connected?.Invoke(this, EventArgs.Empty);
@@ -336,12 +346,16 @@ namespace XboxGamingBarHelper.IPC
             _isConnected = false;
             Logger.Info("Widget disconnected");
 
+            _outgoing?.Close();
+            // The pipe first: it ends a write that waits for a suspended widget, which disposing
+            // the writer would otherwise flush and wait for.
+            try { _pipeServer?.Dispose(); } catch { }
             try { _reader?.Dispose(); } catch { }
             try { _writer?.Dispose(); } catch { }
-            try { _pipeServer?.Dispose(); } catch { }
 
             _reader = null;
             _writer = null;
+            _outgoing = null;
             _pipeServer = null;
 
             Disconnected?.Invoke(this, EventArgs.Empty);
